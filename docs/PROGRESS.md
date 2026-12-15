@@ -4,7 +4,7 @@
 Construire la v1 de Coco en suivant le plan ci-dessous, étape par étape.
 
 ## Prochaine étape
-- [ ] Étape 4.1 — `prompts/generate-questions.md` finalisé
+- [ ] Étape 4.5 — Test réel (BLOQUÉ : l'utilisateur doit ajouter le secret `CLAUDE_CODE_OAUTH_TOKEN`) ; en attendant, Phase 5
 
 ## Plan de développement
 Chaque étape se termine par : check + tests + build OK → commit + push → PROGRESS à jour.
@@ -42,11 +42,11 @@ Une étape = idéalement une session.
 - [x] 3.8 Rappel « choisis le thème du mois prochain » (à partir du 25)
 
 ### Phase 4 — Génération quotidienne
-- [ ] 4.1 `prompts/generate-questions.md` finalisé (agent `contenu`)
-- [ ] 4.2 `scripts/validate-questions.ts` (zod + anti-doublon + mise à jour history)
-- [ ] 4.3 `generate.yml` : Claude Code Action avec `CLAUDE_CODE_OAUTH_TOKEN`, recherche
+- [x] 4.1 `prompts/generate-questions.md` finalisé (agent `contenu`)
+- [x] 4.2 `scripts/validate-questions.ts` (zod + anti-doublon + mise à jour history)
+- [x] 4.3 `generate.yml` : Claude Code Action avec `CLAUDE_CODE_OAUTH_TOKEN`, recherche
        web autorisée, écriture du JSON, validation, commit + push. Retente 1 fois si invalide.
-- [ ] 4.4 `choose-theme.yml` + `scripts/choose-theme.ts`
+- [x] 4.4 `choose-theme.yml` + `scripts/choose-theme.ts`
 - [ ] 4.5 Test réel : lancer generate à la main, vérifier 3 jours de questions
 
 ### Phase 5 — Notifications
@@ -80,6 +80,8 @@ Une étape = idéalement une session.
 - Affichage verrouillé (demande utilisateur) : pas de zoom (viewport + `ui/viewport.ts`), écran fixe sans rebond (seuls les `.scroll` défilent), safe-areas iPhone, pas de sélection de texte (sauf champs de saisie, 16 px min).
 
 - Phase 3 : `app/app.svelte.ts` (état global, écrans, sauvegarde), `data/questions.ts` (fetch + zod), pages Home (route + Coco + bulle + bouton), Quiz (Traduire, feedback, explication), Result (pièce animée, coffre, confettis), Onboarding (prénom, mini-test d'anglais, notifications + tuto iPhone), Settings (sauvegarde code/fichier, restauration), Archive / MonthView / Recap ; décors parallaxe des 6 thèmes ; rappel du 25. Stockage v2 (`recapsSeen`, migration v1→v2 testée). Statut `off` = jours avant la première partie (pas comptés). Mise à jour PWA en mode `prompt` : rechargement reporté pendant un quiz. Parcours testés sous Playwright (iPhone 13), 0 erreur console.
+
+- Phase 4 (4.1–4.4) : prompt final (agent `contenu`) ; `scripts/prepare-day.ts` (thème tiré au sort si absent, difficulté, historique compact → `.cache/`), `validate-questions.ts` (zod + nom + thème du mois + anti-doublon Dice > 0.8 contre l'historique ET dans le fichier ; `--check` sans écrire, sinon met à jour `public/data/history/<theme>.json`), `choose-theme.ts` ; logique pure dans `scripts/lib/` (testée 100 %). Workflows `generate.yml` (cron 5h17 UTC, Claude Code Action + OAuth, 1 nouvel essai, données protégées, commit des seuls fichiers attendus, relance deploy) et `choose-theme.yml`. Relu par `relecteur` (push silencieux + injection d'inputs corrigés).
 
 ## Bugs connus
 -

@@ -62,7 +62,12 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       // Logique pure + stockage : testés à 100 % (CLAUDE.md).
-      include: ['src/lib/core/**/*.ts', 'src/lib/storage/**/*.ts'],
+      include: [
+        'src/lib/core/**/*.ts',
+        'src/lib/storage/**/*.ts',
+        'scripts/lib/history.ts',
+        'scripts/lib/day.ts',
+      ],
       thresholds: { statements: 100, branches: 100, functions: 100, lines: 100 },
       reporter: ['text-summary'],
     },

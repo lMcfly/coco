@@ -1,0 +1,125 @@
+name: generate
+
+# Questions du jour, chaque matin (prêtes vers 8h30 Paris, été comme hiver).
+# Auth : abonnement Claude via CLAUDE_CODE_OAUTH_TOKEN. JAMAIS de ANTHROPIC_API_KEY.
+on:
+  schedule:
+    - cron: '17 5 * * *' # 6h17 Paris l'hiver, 7h17 l'été (le cron GitHub peut prendre du retard)
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Date AAAA-MM-JJ (vide = aujourd’hui, heure de Paris)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write # commit des questions
+  actions: write # relance du déploiement (un push du GITHUB_TOKEN ne déclenche pas deploy)
+
+concurrency:
+  group: generate
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+
+      - name: Préparer le jour (thème, difficulté, historique)
+        id: day
+        env:
+          INPUT_DATE: ${{ inputs.date }}
+        run: npx tsx scripts/prepare-day.ts "$INPUT_DATE"
+
+      - name: Écrire le prompt
+        if: steps.day.outputs.exists == 'false'
+        env:
+          DATE: ${{ steps.day.outputs.date }}
+          DAY: ${{ steps.day.outputs.day }}
+          THEME: ${{ steps.day.outputs.theme }}
+          THEME_NAME: ${{ steps.day.outputs.theme_name }}
+          DIFFICULTY: ${{ steps.day.outputs.difficulty }}
+          HISTORY_FILE: ${{ steps.day.outputs.history_file }}
+        run: |
+          sed -e "s|{{DATE}}|$DATE|g" -e "s|{{DAY}}|$DAY|g" -e "s|{{THEME}}|$THEME|g" \
+              -e "s|{{THEME_NAME}}|$THEME_NAME|g" -e "s|{{DIFFICULTY}}|$DIFFICULTY|g" \
+              -e "s|{{HISTORY_FILE}}|$HISTORY_FILE|g" prompts/generate-questions.md > .cache/prompt.md
+          cp public/data/themes.json .cache/themes.json # copie de garde (voir « Protéger »)
+
+      - name: Générer (Claude Code)
+        id: claude
+        if: steps.day.outputs.exists == 'false'
+        continue-on-error: true
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: 'Lis le fichier .cache/prompt.md et suis ses instructions à la lettre.'
+          claude_args: >-
+            --max-turns 40
+            --permission-mode acceptEdits
+            --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Bash(npx tsx scripts/validate-questions.ts --check:*)"
+
+      - name: Valider
+        id: validate
+        if: steps.day.outputs.exists == 'false'
+        continue-on-error: true
+        env:
+          DATE: ${{ steps.day.outputs.date }}
+        run: npx tsx scripts/validate-questions.ts --check "public/questions/$DATE.json"
+
+      - name: Nouvel essai (Claude Code)
+        if: steps.day.outputs.exists == 'false' && steps.validate.outcome == 'failure'
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: >-
+            Lis le fichier .cache/prompt.md et suis ses instructions à la lettre.
+            Un premier essai a échoué : si public/questions/${{ steps.day.outputs.date }}.json
+            existe, corrige-le (lance la validation pour voir les erreurs), sinon écris-le.
+          claude_args: >-
+            --max-turns 40
+            --permission-mode acceptEdits
+            --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Bash(npx tsx scripts/validate-questions.ts --check:*)"
+
+      - name: Protéger les données (seul le fichier de questions vient de Claude)
+        if: steps.day.outputs.exists == 'false'
+        run: |
+          git checkout -- public/data/history 2>/dev/null || true
+          git clean -fdq public/data/history
+          cp .cache/themes.json public/data/themes.json
+
+      - name: Valider et mettre à jour l'historique
+        if: steps.day.outputs.exists == 'false'
+        env:
+          DATE: ${{ steps.day.outputs.date }}
+        run: npx tsx scripts/validate-questions.ts "public/questions/$DATE.json"
+
+      - name: Commit + push
+        env:
+          DATE: ${{ steps.day.outputs.date }}
+        run: |
+          git config user.name "coco-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Seuls les fichiers attendus partent (rien d'autre ne peut être modifié en douce).
+          git add "public/questions/$DATE.json" public/data/themes.json public/data/history 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Rien à publier"; exit 0; fi
+          git commit -m "content(questions): $DATE"
+          ok=0
+          for i in 1 2 3; do git pull --rebase -q origin main && git push origin HEAD:main && { ok=1; break; }; sleep 5; done
+          [ "$ok" = 1 ] || { echo "Push échoué"; exit 1; }
+          echo "published=true" >> "$GITHUB_ENV"
+
+      - name: Déployer
+        if: env.published == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy.yml --ref main

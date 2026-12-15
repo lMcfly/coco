@@ -2,6 +2,10 @@
 
 > Choix déjà tranchés. Ne pas les rediscuter sans raison nouvelle. Plus récent en haut.
 
+### 2026-12-15 — Génération quotidienne (Phase 4)
+- **Choix** : tout le déterministe est fait par des scripts (thème, difficulté, historique, validation, commit) ; Claude n'écrit que `public/questions/<date>.json`, avec des outils limités (lecture/écriture, recherche web, validation `--check`). `themes.json` et l'historique sont restaurés après Claude ; seuls les fichiers attendus sont commités. Le push par `GITHUB_TOKEN` ne déclenchant pas `deploy`, le workflow le lance par `gh workflow run`. Similarité = coefficient de Dice sur les mots normalisés. `tsx` ajouté (dev) pour lancer les scripts TS.
+- **Rejeté** : laisser Claude committer/pousser (moins sûr) ; jeton personnel (PAT) pour déclencher deploy (secret de plus).
+
 ### 2026-12-15 — Écrans (Phase 3)
 - **Choix** : pas de routeur — un état `screen` (union typée) dans `app.svelte.ts`, transitions par `{#key}` ; stockage v2 (`recapsSeen`) via migration ; jours avant la première partie = `off` (un nouveau joueur ne démarre pas avec 14 jours « manqués ») ; mise à jour PWA en mode `prompt` appliquée automatiquement sauf pendant un quiz (reportée à la fin).
 - **Rejeté** : svelte-routing / SvelteKit (inutile pour 8 écrans sans URL partageable).

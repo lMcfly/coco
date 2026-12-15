@@ -1,0 +1,56 @@
+name: choose-theme
+
+# Choix du thème du mois prochain (depuis l'app GitHub mobile : Actions → choose-theme → Run).
+# Le script refuse le mois en cours/passé et un thème identique à un mois voisin.
+on:
+  workflow_dispatch:
+    inputs:
+      theme:
+        description: 'Thème du mois'
+        required: true
+        type: choice
+        options: [anglais, finance, culture, histoire-geo, francais, pop]
+      month:
+        description: 'Mois AAAA-MM (vide = mois prochain)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: generate # pas d'écriture simultanée avec la génération
+  cancel-in-progress: false
+
+jobs:
+  choose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Choisir
+        env:
+          INPUT_THEME: ${{ inputs.theme }}
+          INPUT_MONTH: ${{ inputs.month }}
+        run: npx tsx scripts/choose-theme.ts "$INPUT_THEME" "$INPUT_MONTH"
+      - name: Commit + push + déployer
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_THEME: ${{ inputs.theme }}
+          INPUT_MONTH: ${{ inputs.month || 'mois prochain' }}
+        run: |
+          git config user.name "coco-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/themes.json
+          if git diff --cached --quiet; then echo "Déjà choisi"; exit 0; fi
+          git commit -m "content(themes): $INPUT_THEME $INPUT_MONTH"
+          ok=0
+          for i in 1 2 3; do git pull --rebase -q origin main && git push origin HEAD:main && { ok=1; break; }; sleep 5; done
+          [ "$ok" = 1 ] || { echo "Push échoué"; exit 1; }
+          gh workflow run deploy.yml --ref main

@@ -25,7 +25,8 @@ Téléphone (PWA installée)
 .github/workflows/     deploy.yml, generate.yml, notify.yml, choose-theme.yml
 docs/                  SPEC, ARCHITECTURE, PROGRESS, DECISIONS, LESSONS, REASONING
 prompts/               generate-questions.md (prompt du générateur quotidien)
-scripts/               validate-questions.ts, notify.ts, choose-theme.ts, lib/
+scripts/               prepare-day.ts, validate-questions.ts, choose-theme.ts, notify.ts,
+                       lib/ (history.ts, day.ts = logique pure testée ; files.ts = disque/outputs)
 public/
   questions/           AAAA-MM-JJ.json (un par jour)
   data/themes.json     thème de chaque mois
@@ -100,6 +101,7 @@ Migration v1→v2 : ajout de `recapsSeen: []`. Jours avant la première partie =
 - Ouverture : `dates.today()` (Paris) → fetch questions du jour → `road.build(mois)`.
 - Quiz : `quiz.ts` (état) → UI → `progress.saveDay()` → animation pièce.
 - Réparation : toucher pièce fissurée → `repair.canRepair()` → quiz du jour concerné.
+- Génération (chaque matin) : `prepare-day` → Claude écrit le JSON (`--check`) → données restaurées → `validate-questions` (+ historique) → commit → `deploy`.
 
 ## Conventions
 - Fichiers : `PascalCase.svelte`, `kebab-case.ts` ; fonctions `camelCase`.
