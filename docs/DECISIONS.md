@@ -8,7 +8,7 @@
 - **Rejeté** : clé API Anthropic (payante).
 
 ### 2026-12-15 — Notifications (Phase 5)
-- **Choix** : `web-push` (dev, utilisé seulement dans Actions) ; clé VAPID publique en **variable** de repo (lue au build par `VITE_VAPID_PUBLIC_KEY`), privée en **secret** ; gestionnaire `push` dans `public/push-sw.js` importé par le SW Workbox (`importScripts`) plutôt que de passer en `injectManifest` ; sujet VAPID = URL du repo (pas d'e-mail personnel).
+- **Choix** : `web-push` (dev, utilisé seulement dans Actions) ; clé VAPID publique dans le code (`core/push.ts`, publique par nature ; le proxy de session empêche de créer des variables GitHub), privée en **secret** `VAPID_PRIVATE_KEY` uniquement ; gestionnaire `push` dans `public/push-sw.js` importé par le SW Workbox (`importScripts`) plutôt que de passer en `injectManifest` ; sujet VAPID = URL du repo (pas d'e-mail personnel).
 
 ### 2026-12-15 — Génération quotidienne (Phase 4)
 - **Choix** : tout le déterministe est fait par des scripts (thème, difficulté, historique, validation, commit) ; Claude n'écrit que `public/questions/<date>.json`, avec des outils limités (lecture/écriture, recherche web, validation `--check`). `themes.json` et l'historique sont restaurés après Claude ; seuls les fichiers attendus sont commités. Le push par `GITHUB_TOKEN` ne déclenchant pas `deploy`, le workflow le lance par `gh workflow run`. Similarité = coefficient de Dice sur les mots normalisés. `tsx` ajouté (dev) pour lancer les scripts TS.

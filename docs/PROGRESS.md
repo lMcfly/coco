@@ -4,7 +4,7 @@
 Construire la v1 de Coco en suivant le plan ci-dessous, étape par étape.
 
 ## Prochaine étape
-- [ ] Étape 4.5 — Vérifier la 1re vraie génération par la tâche planifiée « Coco — questions du jour » (22/12, le stock couvre 15→21) ; 5.3 notifications (BLOQUÉ : clés VAPID + téléphones) ; 5.3 (BLOQUÉ : clés VAPID + téléphones, DEMARRAGE.md étape 6) ; v1 terminée côté code
+- [ ] Étape 4.5 — Vérifier la 1re vraie génération par la tâche planifiée « Coco — questions du jour » (22/12, le stock couvre 15→21) ; 5.3 notifications (clés générées ; BLOQUÉ : secret `VAPID_PRIVATE_KEY` + codes des téléphones dans `PUSH_SUBSCRIPTIONS`) ; 5.3 (BLOQUÉ : clés VAPID + téléphones, DEMARRAGE.md étape 6) ; v1 terminée côté code
 
 ## Plan de développement
 Chaque étape se termine par : check + tests + build OK → commit + push → PROGRESS à jour.

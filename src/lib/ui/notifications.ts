@@ -1,4 +1,4 @@
-import { base64UrlToBytes } from '../core/push';
+import { base64UrlToBytes, VAPID_PUBLIC_KEY } from '../core/push';
 
 /** Détection des capacités de notification (SPEC §9–10). */
 export function isIos(): boolean {
@@ -23,8 +23,7 @@ export async function askPermission(): Promise<boolean> {
   return (await Notification.requestPermission()) === 'granted';
 }
 
-/** Clé VAPID publique, injectée au build (variable de repo `VAPID_PUBLIC_KEY`). */
-export const VAPID_PUBLIC_KEY: string = import.meta.env.VITE_VAPID_PUBLIC_KEY ?? '';
+export { VAPID_PUBLIC_KEY } from '../core/push';
 
 /** Abonne l'appareil (ou reprend l'abonnement existant) et renvoie le code à copier. */
 export async function pushSubscriptionCode(): Promise<string> {

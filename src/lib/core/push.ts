@@ -3,6 +3,13 @@ import { parisParts } from './dates';
 
 /** Heure d'envoi (heure de Paris). Le cron tourne à 7h et 8h UTC ; un seul passage tombe à 9h. */
 export const NOTIFY_HOUR = 9;
+/**
+ * Clé VAPID PUBLIQUE (publique par nature : elle identifie l'expéditeur).
+ * La clé privée correspondante est UNIQUEMENT dans le secret GitHub VAPID_PRIVATE_KEY.
+ */
+export const VAPID_PUBLIC_KEY =
+  'BC4H_IGSKFJEtmuEmeG5KqPH1xnRUMb5N-4-ZRXJWQV3tnZkQ_kU6dKc6h3Nzt1tX0I_X1IiOi9_SULz0GDBlec';
+
 /** Nombre maximum d'appareils abonnés (2 joueurs). */
 export const MAX_SUBSCRIPTIONS = 2;
 

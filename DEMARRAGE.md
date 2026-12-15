@@ -40,19 +40,18 @@ Ensuite, à chaque nouvelle session :
 ⚠️ Ne crée JAMAIS de secret `ANTHROPIC_API_KEY` : ce serait l'API payante.
 
 ## Étape 6 — Notifications (à la Phase 5)
-1. Sur ton ordinateur : `npx web-push generate-vapid-keys` → deux clés s'affichent.
-2. Repo → **Settings → Secrets and variables → Actions** :
-   - onglet **Variables** → `VAPID_PUBLIC_KEY` = la clé publique (elle est publique : l'app
-     en a besoin au build) ;
-   - onglet **Secrets** → `VAPID_PRIVATE_KEY` = la clé privée (ne la montre à personne).
-3. Repo → **Actions → deploy → Run workflow** (pour que l'app reçoive la clé publique).
-4. Sur chaque téléphone : ouvre Coco → Réglages → Activer les notifications → **Copier le code**.
-5. Secret `PUSH_SUBSCRIPTIONS` = `[code1]` (ou `[code1, code2]` pour 2 téléphones).
-6. Test : **Actions → notify → Run workflow** en cochant « Envoyer maintenant »
-   (il faut que les questions du jour existent).
+Les clés VAPID sont générées par Claude ; la clé publique est dans le code
+(`src/lib/core/push.ts`). Seule la clé PRIVÉE est à mettre dans GitHub :
+1. Repo → **Settings → Secrets and variables → Actions → New repository secret** :
+   `VAPID_PRIVATE_KEY` = la clé privée (ne la montre à personne).
+2. Sur chaque téléphone : ouvre Coco → Réglages → Activer les notifications → **Copier le code**.
+3. Secret `PUSH_SUBSCRIPTIONS` = `[code1]` (ou `[code1, code2]` pour 2 téléphones).
+4. Test : **Actions → notify → Run workflow** en cochant « Envoyer maintenant ».
 Sur iPhone : ouvre l'app dans Safari → Partager → **Sur l'écran d'accueil**, puis ouvre-la
 depuis l'icône pour activer les notifications.
 Si un téléphone change (ou réinstalle l'app), recopie son code dans le secret.
+Clé privée perdue ou exposée : demande à Claude de regénérer la paire (les téléphones
+devront recopier leur code).
 
 ## Choisir le thème du mois
 Repo → onglet **Actions** → « choose-theme » → **Run workflow** → choisis le thème.

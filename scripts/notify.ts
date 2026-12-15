@@ -1,12 +1,12 @@
 /**
  * Notification du matin (workflow notify). N'envoie que s'il est 9h à Paris (ou --force)
- * et si les questions du jour existent. Secrets : VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY,
+ * et si les questions du jour existent. Secrets : VAPID_PRIVATE_KEY,
  * PUSH_SUBSCRIPTIONS. Aucun secret n'est jamais affiché.
  */
 import { existsSync } from 'node:fs';
 import { sendNotification, setVapidDetails } from 'web-push';
 import { todayKey } from '../src/lib/core/dates';
-import { isNotifyHour, notificationText } from '../src/lib/core/push';
+import { isNotifyHour, notificationText, VAPID_PUBLIC_KEY } from '../src/lib/core/push';
 import { questionsFile } from './lib/files';
 import { parseSubscriptions } from './lib/subscriptions';
 
@@ -24,7 +24,7 @@ if (!existsSync(questionsFile(today))) {
 }
 
 const subscriptions = parseSubscriptions(process.env.PUSH_SUBSCRIPTIONS);
-const publicKey = process.env.VAPID_PUBLIC_KEY;
+const publicKey = VAPID_PUBLIC_KEY;
 const privateKey = process.env.VAPID_PRIVATE_KEY;
 if (subscriptions.length === 0 || !publicKey || !privateKey) {
   console.log('Notifications non configurées (secrets absents) : rien à envoyer.');
