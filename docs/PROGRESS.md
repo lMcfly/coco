@@ -4,7 +4,7 @@
 Construire la v1 de Coco en suivant le plan ci-dessous, étape par étape.
 
 ## Prochaine étape
-- [ ] Étape 0.2 — Workflow `deploy.yml` 
+- [ ] Étape 0.3 — PWA : manifest, icônes pièce, service worker (vite-plugin-pwa)
 
 ## Plan de développement
 Chaque étape se termine par : check + tests + build OK → commit + push → PROGRESS à jour.
@@ -12,7 +12,7 @@ Une étape = idéalement une session.
 
 ### Phase 0 — Fondations
 - [x] 0.1 Projet Svelte 5 + Vite + TS strict, Vitest, ESLint/Prettier, scripts npm
-- [ ] 0.2 Workflow `deploy.yml` : build + publication GitHub Pages à chaque push sur main
+- [x] 0.2 Workflow `deploy.yml` : build + publication GitHub Pages à chaque push sur main
 - [ ] 0.3 PWA : manifest (nom « Coco », icônes pièce), service worker, installable
 - [ ] 0.4 `styles/tokens.css` : palette de base + palettes des 6 thèmes, typo, rayons, durées
 
@@ -65,6 +65,7 @@ Une étape = idéalement une session.
 
 ## Fait
 - 0.1 : Svelte 5.61 + Vite 8 + TS 6 strict, Vitest 5, ESLint 10 + Prettier ; scripts `dev`, `build`, `check`, `test`, `lint`, `format`.
+- 0.2 : `.github/workflows/deploy.yml` (check + lint + test + build → Pages, base via `configure-pages`). Site : https://lmcfly.github.io/coco/
 
 ## Bugs connus
 -
@@ -78,4 +79,4 @@ Une étape = idéalement une session.
 
 ## Dernière session
 - Date : 2026-12-15
-- Résumé : kit découpé en fichiers ; étape 0.1 faite (check + tests + lint + build OK).
+- Résumé : kit découpé en fichiers ; étapes 0.1 et 0.2 faites ; repo relié à github.com/lMcfly/coco.
