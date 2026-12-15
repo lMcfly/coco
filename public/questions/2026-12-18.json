@@ -17,7 +17,8 @@
         "fingerprint": "hakuna matata roi lion",
         "news": false,
         "translation": null,
-        "wiki": "Lion"
+        "wiki": "Le Roi lion (film, 1994)",
+        "photo": "The Lion King musical"
       },
       {
         "id": "2026-12-18-2",
@@ -33,7 +34,8 @@
         "fingerprint": "adele album 21",
         "news": false,
         "translation": null,
-        "wiki": "21 (album d'Adele)"
+        "wiki": "21 (album d'Adele)",
+        "photo": "Adele singer concert"
       },
       {
         "id": "2026-12-18-3",
@@ -49,7 +51,8 @@
         "fingerprint": "pikachu numero 25 pokedex",
         "news": false,
         "translation": null,
-        "wiki": "Game Boy"
+        "wiki": "Pikachu",
+        "photo": "Pikachu balloon"
       },
       {
         "id": "2026-12-18-4",
@@ -65,7 +68,8 @@
         "fingerprint": "walter white professeur de chimie",
         "news": false,
         "translation": null,
-        "wiki": "Breaking Bad"
+        "wiki": "Breaking Bad",
+        "photo": "Breaking Bad Walter White"
       },
       {
         "id": "2026-12-18-5",
@@ -81,7 +85,8 @@
         "fingerprint": "twitch rachete par amazon",
         "news": false,
         "translation": null,
-        "wiki": "Twitch"
+        "wiki": "Twitch",
+        "photo": "TwitchCon"
       }
     ]
   }

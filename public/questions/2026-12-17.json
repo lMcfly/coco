@@ -17,7 +17,8 @@
         "fingerprint": "pere de luke skywalker",
         "news": false,
         "translation": null,
-        "wiki": "Dark Vador"
+        "wiki": "Dark Vador",
+        "photo": "Darth Vader costume"
       },
       {
         "id": "2026-12-17-2",
@@ -33,7 +34,8 @@
         "fingerprint": "abba dancing queen suede",
         "news": false,
         "translation": null,
-        "wiki": "ABBA"
+        "wiki": "ABBA",
+        "photo": "ABBA 1974"
       },
       {
         "id": "2026-12-17-3",
@@ -49,7 +51,8 @@
         "fingerprint": "link heros de zelda",
         "news": false,
         "translation": null,
-        "wiki": "Shigeru Miyamoto"
+        "wiki": "The Legend of Zelda",
+        "photo": "Link Legend of Zelda cosplay"
       },
       {
         "id": "2026-12-17-4",
@@ -65,7 +68,8 @@
         "fingerprint": "cafe central perk friends",
         "news": false,
         "translation": null,
-        "wiki": "Friends"
+        "wiki": "Friends",
+        "photo": "Central Perk Friends"
       },
       {
         "id": "2026-12-17-5",
@@ -81,7 +85,8 @@
         "fingerprint": "facebook fonde a harvard en 2004",
         "news": false,
         "translation": null,
-        "wiki": "Facebook"
+        "wiki": "Facebook",
+        "photo": "Facebook headquarters Menlo Park"
       }
     ]
   }

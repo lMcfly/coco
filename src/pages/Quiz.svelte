@@ -55,7 +55,7 @@
   const current = $derived(quiz ? questions[quiz.index] : undefined);
   // Toutes les photos du jour se chargent dès le début (déjà prêtes au moment des réponses).
   $effect(() => {
-    questions.forEach((q) => preloadIllustration(q.wiki, q.choices[q.answer]));
+    questions.forEach((q) => preloadIllustration(q.wiki, q.choices[q.answer], q.photo));
   });
   const correct = $derived(quiz ? isCurrentCorrect(quiz) : null);
   const combo = $derived(quiz ? comboOf(quiz) : 0);

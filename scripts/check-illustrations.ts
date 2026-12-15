@@ -8,7 +8,14 @@ import { todayKey } from '../src/lib/core/dates';
 import { fetchIllustration } from '../src/lib/data/illustration';
 import { readJson } from './lib/files';
 
-type Q = { id: string; question: string; choices: string[]; answer: number; wiki?: string };
+type Q = {
+  id: string;
+  question: string;
+  choices: string[];
+  answer: number;
+  wiki?: string;
+  photo?: string;
+};
 
 // Wikimedia demande un User-Agent explicite aux robots (générique : aucune donnée perso)
 // et limite le débit : on patiente et on réessaie sur 429.
@@ -41,21 +48,24 @@ for (const file of files) {
   const day = readJson(`public/questions/${file}`, {}) as { sets?: Record<string, Q[]> };
   for (const q of Object.values(day.sets ?? {}).flat()) {
     total += 1;
-    const ill = await fetchIllustration(q.wiki, q.choices[q.answer]);
+    const answer = q.choices[q.answer];
+    const ill = await fetchIllustration(q.wiki, answer, q.photo);
     await sleep(700);
-    if (ill?.image) continue;
-    missing += 1;
-    const why = ill ? 'article sans photo' : 'article introuvable';
-    rows.push(`| ${q.id} | ${q.wiki ?? '—'} | ${q.choices[q.answer]} | ${why} |`);
+    // Nom du fichier retenu : permet de juger d'un coup d'œil si la photo colle à la réponse.
+    const picture = ill?.image
+      ? decodeURIComponent(ill.image.fileUrl.split(/File:|Fichier:/).pop() ?? '')
+      : '';
+    if (!picture) missing += 1;
+    rows.push(`| ${q.id} | ${answer} | ${q.photo ?? '—'} | ${picture || '❌ aucune'} |`);
   }
 }
 
 const report = [
   `### Illustrations : ${total - missing}/${total} questions avec photo`,
   '',
-  ...(missing
-    ? ['| Question | wiki | Réponse | Problème |', '|---|---|---|---|', ...rows]
-    : ['Toutes les questions ont une photo.']),
+  '| Question | Réponse | photo (recherche) | Image retenue |',
+  '|---|---|---|---|',
+  ...rows,
 ].join('\n');
 console.log(report);
 if (limited)

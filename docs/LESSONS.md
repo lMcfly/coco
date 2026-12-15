@@ -25,3 +25,7 @@
 - **Erreur** : 25 questions sur 35 « sans photo » au 1er contrôle.
 - **Causes** : (1) Wikipédia limite le débit (429) : le contrôle confondait refus et article absent ; (2) les articles de personnages, films, jeux et albums n'ont souvent aucune image (affiches et logos protégés, non hébergés).
 - **Règle** : contrôle lent avec nouvelles tentatives sur 429 et compteur des refus ; `wiki` = personne réelle, lieu, objet ou animal quand le sujet est une œuvre de fiction.
+
+### 2026-12-15 — Photos hors sujet
+- **Erreur** : l'image d'un article Wikipédia (ex. un film) montrait un acteur ou un lieu sans rapport visible avec la question.
+- **Règle** : chaque question porte des mots-clés `photo` concrets (réponse + contexte) cherchés sur Commons ; le rapport `illustrations` liste le fichier retenu pour vérifier à l'œil.

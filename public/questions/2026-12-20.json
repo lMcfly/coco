@@ -17,7 +17,8 @@
         "fingerprint": "totoro studio ghibli",
         "news": false,
         "translation": null,
-        "wiki": "Studio Ghibli"
+        "wiki": "Studio Ghibli",
+        "photo": "Ghibli Museum Mitaka"
       },
       {
         "id": "2026-12-20-2",
@@ -33,7 +34,8 @@
         "fingerprint": "bohemian rhapsody queen",
         "news": false,
         "translation": null,
-        "wiki": "Bohemian Rhapsody"
+        "wiki": "Bohemian Rhapsody",
+        "photo": "Queen Freddie Mercury concert"
       },
       {
         "id": "2026-12-20-3",
@@ -49,7 +51,8 @@
         "fingerprint": "tetris cree en urss",
         "news": false,
         "translation": null,
-        "wiki": "Tetris"
+        "wiki": "Tetris",
+        "photo": "Alexey Pajitnov Tetris"
       },
       {
         "id": "2026-12-20-4",
@@ -65,7 +68,8 @@
         "fingerprint": "sheldon cooper big bang theory",
         "news": false,
         "translation": null,
-        "wiki": "The Big Bang Theory"
+        "wiki": "The Big Bang Theory",
+        "photo": "The Big Bang Theory cast"
       },
       {
         "id": "2026-12-20-5",
@@ -81,7 +85,8 @@
         "fingerprint": "sigle gif graphics interchange format",
         "news": false,
         "translation": null,
-        "wiki": "Graphics Interchange Format"
+        "wiki": "Graphics Interchange Format",
+        "photo": "animated GIF"
       }
     ]
   }

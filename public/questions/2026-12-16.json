@@ -17,7 +17,8 @@
         "fingerprint": "gandalf le gris seigneur des anneaux",
         "news": false,
         "translation": null,
-        "wiki": "Gandalf"
+        "wiki": "Gandalf",
+        "photo": "Gandalf costume"
       },
       {
         "id": "2026-12-16-2",
@@ -33,7 +34,8 @@
         "fingerprint": "michael jackson roi de la pop",
         "news": false,
         "translation": null,
-        "wiki": "Michael Jackson"
+        "wiki": "Michael Jackson",
+        "photo": "Michael Jackson concert"
       },
       {
         "id": "2026-12-16-3",
@@ -49,7 +51,8 @@
         "fingerprint": "creeper minecraft monstre explosif",
         "news": false,
         "translation": null,
-        "wiki": "Minecraft"
+        "wiki": "Minecraft",
+        "photo": "Minecraft Creeper"
       },
       {
         "id": "2026-12-16-4",
@@ -65,7 +68,8 @@
         "fingerprint": "stranger things ville hawkins",
         "news": false,
         "translation": null,
-        "wiki": "Stranger Things"
+        "wiki": "Stranger Things",
+        "photo": "Stranger Things Hawkins"
       },
       {
         "id": "2026-12-16-5",
@@ -81,7 +85,8 @@
         "fingerprint": "toy story pixar premier long metrage numerique",
         "news": false,
         "translation": null,
-        "wiki": "Toy Story"
+        "wiki": "Toy Story",
+        "photo": "Pixar Animation Studios Luxo"
       }
     ]
   }

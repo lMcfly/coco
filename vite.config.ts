@@ -48,7 +48,8 @@ export default defineConfig({
             // Illustrations (résumés Wikipédia + photos) : gardées pour rejouer hors ligne.
             urlPattern: ({ url }) =>
               url.hostname === 'upload.wikimedia.org' ||
-              (url.hostname === 'fr.wikipedia.org' && url.pathname.startsWith('/api/rest_v1/')),
+              (url.hostname === 'fr.wikipedia.org' && url.pathname.startsWith('/api/rest_v1/')) ||
+              (url.hostname === 'commons.wikimedia.org' && url.pathname === '/w/api.php'),
             handler: 'CacheFirst',
             options: {
               cacheName: 'coco-illustrations',

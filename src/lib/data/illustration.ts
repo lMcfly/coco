@@ -1,5 +1,7 @@
 import {
   candidateTitles,
+  commonsSearchUrl,
+  parseCommonsSearch,
   IMG_SIZES,
   srcsetFor,
   mediaListUrl,
@@ -38,25 +40,50 @@ async function resolve(titles: string[]): Promise<Illustration | null> {
   return firstText;
 }
 
+/** Photo trouvée par recherche Commons (null si rien de convenable). */
+async function fromCommons(query: string | undefined): Promise<Illustration['image']> {
+  return query ? parseCommonsSearch(await getJson(commonsSearchUrl(query))) : null;
+}
+
 /**
- * Illustration d'une question (photo + résumé Wikipédia), chargée par le téléphone
- * (CORS autorisé, mise en cache par le service worker). Null si rien ou hors ligne.
+ * Photo + texte d'une question. Ordre : la photo ciblée (`photo`, recherche Commons),
+ * sinon la photo de l'article `wiki` ou de la réponse, sinon une recherche Commons sur la
+ * réponse. Le texte « Le savais-tu ? » vient toujours de l'article Wikipédia.
  */
-export function fetchIllustration(wiki?: string, answer?: string): Promise<Illustration | null> {
+async function resolveAll(
+  photo: string | undefined,
+  titles: string[],
+  answer: string | undefined,
+): Promise<Illustration | null> {
+  const [picked, ill] = await Promise.all([fromCommons(photo), resolve(titles)]);
+  const image = picked ?? ill?.image ?? (await fromCommons(answer));
+  if (!image) return ill;
+  return { ...(ill ?? { title: answer ?? '', extract: '', pageUrl: '' }), image };
+}
+
+/**
+ * Illustration d'une question (photo + résumé), chargée par le téléphone (CORS autorisé,
+ * mise en cache par le service worker). Null si rien ou hors ligne.
+ */
+export function fetchIllustration(
+  wiki?: string,
+  answer?: string,
+  photo?: string,
+): Promise<Illustration | null> {
   const titles = candidateTitles(wiki, answer);
-  const key = titles.join('|');
-  if (!key) return Promise.resolve(null);
+  const key = [photo ?? '', ...titles].join('|');
+  if (!titles.length && !photo) return Promise.resolve(null);
   let pending = cache.get(key);
   if (!pending) {
-    pending = resolve(titles);
+    pending = resolveAll(photo, titles, answer);
     cache.set(key, pending);
   }
   return pending;
 }
 
 /** Précharge la photo (pour qu'elle soit déjà là au moment de la réponse). */
-export function preloadIllustration(wiki?: string, answer?: string): void {
-  void fetchIllustration(wiki, answer).then((ill) => {
+export function preloadIllustration(wiki?: string, answer?: string, photo?: string): void {
+  void fetchIllustration(wiki, answer, photo).then((ill) => {
     if (!ill?.image) return;
     // Mêmes srcset/sizes que l'affichage : le téléphone télécharge une seule fois la bonne taille.
     const img = new Image();

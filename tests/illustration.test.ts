@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   candidateTitles,
+  commonsSearchUrl,
+  parseCommonsSearch,
   fileDescriptionUrl,
   isTall,
   mediaListUrl,
@@ -170,5 +172,55 @@ describe('plan B', () => {
     expect(candidateTitles('Abbey Road', 'Abbey Road')).toEqual(['Abbey Road']);
     expect(candidateTitles(undefined, '1969')).toEqual([]);
     expect(candidateTitles(' ', 'x'.repeat(61))).toEqual([]);
+  });
+});
+
+describe('photo ciblée (Commons)', () => {
+  it('URL de recherche', () => {
+    const url = new URL(commonsSearchUrl(' Pikachu balloon '));
+    expect(url.origin).toBe('https://commons.wikimedia.org');
+    expect(url.searchParams.get('gsrsearch')).toBe('Pikachu balloon filetype:bitmap');
+    expect(url.searchParams.get('origin')).toBe('*');
+  });
+  it('prend le premier résultat convenable dans l’ordre de pertinence', () => {
+    const info = (over: Record<string, unknown>) => [
+      {
+        mime: 'image/jpeg',
+        thumburl: `${UP}/thumb/a/ab/P.jpg/960px-P.jpg`,
+        thumbwidth: 960,
+        thumbheight: 640,
+        descriptionurl: 'https://commons.wikimedia.org/wiki/File:P.jpg',
+        ...over,
+      },
+    ];
+    const data = {
+      query: {
+        pages: {
+          9: { index: 6, imageinfo: info({}) },
+          1: { index: 1, imageinfo: info({ mime: 'image/svg+xml' }) },
+          2: { index: 2, imageinfo: info({ thumbwidth: 200 }) },
+          3: { index: 3, imageinfo: info({ thumburl: 'https://evil.example/x.jpg' }) },
+          4: { index: 4 },
+          5: { index: 5, imageinfo: info({ thumbheight: 'x' }) },
+          6: {
+            imageinfo: info({ descriptionurl: 3, thumburl: `${UP}/thumb/a/ab/Q.jpg/960px-Q.jpg` }),
+          },
+        },
+      },
+    };
+    expect(parseCommonsSearch(data)).toEqual({
+      src: `${UP}/thumb/a/ab/P.jpg/960px-P.jpg`,
+      width: 960,
+      height: 640,
+      fileUrl: 'https://commons.wikimedia.org/wiki/File:P.jpg',
+      maxWidth: 0,
+    });
+    delete (data.query.pages as Record<string, unknown>)[9];
+    expect(parseCommonsSearch(data)?.fileUrl).toBe('https://commons.wikimedia.org/wiki/File:Q.jpg');
+  });
+  it('rien de convenable', () => {
+    expect(parseCommonsSearch({ query: { pages: {} } })).toBeNull();
+    expect(parseCommonsSearch({})).toBeNull();
+    expect(parseCommonsSearch(null)).toBeNull();
   });
 });

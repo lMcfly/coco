@@ -32,7 +32,7 @@
   let tall = $state(false);
 
   onMount(async () => {
-    ill = await fetchIllustration(question.wiki, question.choices[question.answer]);
+    ill = await fetchIllustration(question.wiki, question.choices[question.answer], question.photo);
     status = ill?.image ? 'ready' : 'none';
     if (ill?.image) tall = isTall(ill.image.width, ill.image.height);
   });

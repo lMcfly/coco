@@ -22,12 +22,12 @@ Tu écris les questions du jour de Coco, un quiz grand public, léger et clair.
 { "date": "{{DATE}}", "theme": "{{THEME}}",
   "sets": { "default": [ { "id": "{{DATE}}-1", "question": "…", "choices": ["…","…","…","…"],
     "answer": 2, "explanation": "…", "fingerprint": "plafond depots livret a",
-    "news": false, "translation": null, "wiki": "Livret A" } ] } }
+    "news": false, "translation": null, "wiki": "Livret A", "photo": "Livret A passbook" } ] } }
 ```
 - Hors anglais : `sets` = `{ "default": [5 questions] }`, ids `{{DATE}}-1` … `{{DATE}}-5`.
 - Anglais : `sets` = `beginner`, `intermediate`, `advanced` (5 chacun), ids `{{DATE}}-b1`…`-b5`,
   `-i1`…`-i5`, `-a1`…`-a5`. Les 15 empreintes sont toutes différentes.
-- Champs exacts, aucun champ en plus (`wiki` est le seul facultatif). `answer` = index 0–3 de la bonne réponse.
+- Champs exacts, aucun champ en plus (`wiki` et `photo` sont facultatifs mais mets-les toujours). `answer` = index 0–3 de la bonne réponse.
 - JSON valide : guillemets droits échappés, pas de commentaire, pas de virgule finale.
 
 ## Règles de contenu
@@ -41,6 +41,10 @@ Tu écris les questions du jour de Coco, un quiz grand public, léger et clair.
 - `fingerprint` : le fait testé (pas la question), 8 mots max, minuscules, sans ponctuation.
 - `translation` : `null` hors anglais. En anglais : traduction française de la question seule
   (pas des réponses), fidèle ; les questions et réponses sont en anglais, `explanation` en français.
+- `photo` : 2 à 5 mots-clés en ANGLAIS pour chercher sur Wikimedia Commons une photo qui
+  montre LA RÉPONSE dans le contexte de la question (c'est l'image affichée en priorité).
+  Ex. « Pikachu balloon », « Moe's Tavern Universal Studios », « Darth Vader costume ».
+  Concret et visible : objet, lieu, personne, costume, scène réelle ; jamais un mot abstrait.
 - `wiki` : titre EXACT d'un article de Wikipédia en français qui illustre la RÉPONSE avec une
   belle photo (l'app affiche sa photo et son résumé après la réponse). Préfère l'article de la
   bonne réponse ou de l'œuvre/lieu/personne en jeu (ex. « James Cameron », « Abbey Road »).

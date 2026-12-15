@@ -32,8 +32,9 @@
 8. Photos : le workflow `illustrations` tourne après ton push. Attends-le, puis lis son rapport :
    `gh run view <id> -R lMcfly/coco --log | grep -E "Illustrations :|\| 20"`
    (id via `gh run list -R lMcfly/coco -w illustrations.yml -L 1`). Pour chaque question
-   sans photo, remplace SEULEMENT sa valeur `wiki` par un article voisin qui a une photo libre
-   (personne réelle, lieu, objet, animal — voir la règle `wiki` du prompt), puis commit
+   sans photo OU dont l'« image retenue » (nom du fichier) ne montre pas la réponse, corrige
+   SEULEMENT ses mots-clés `photo` (plus concrets, en anglais) et au besoin `wiki` (article
+   avec photo libre — voir les règles du prompt), puis commit
    `content(questions): photos <date>` et push. Une seule passe : ne boucle pas.
    Réponds en 2 lignes : date, thème, déploiement OK ou non, photos X/5.
 

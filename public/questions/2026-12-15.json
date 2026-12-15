@@ -17,7 +17,8 @@
         "fingerprint": "realisateur de titanic",
         "news": false,
         "translation": null,
-        "wiki": "James Cameron"
+        "wiki": "James Cameron",
+        "photo": "James Cameron"
       },
       {
         "id": "2026-12-15-2",
@@ -33,7 +34,8 @@
         "fingerprint": "frere de mario luigi",
         "news": false,
         "translation": null,
-        "wiki": "Charles Martinet"
+        "wiki": "Luigi",
+        "photo": "Luigi Nintendo plush"
       },
       {
         "id": "2026-12-15-3",
@@ -49,7 +51,8 @@
         "fingerprint": "abbey road album des beatles",
         "news": false,
         "translation": null,
-        "wiki": "Abbey Road"
+        "wiki": "Abbey Road",
+        "photo": "The Beatles 1964"
       },
       {
         "id": "2026-12-15-4",
@@ -65,7 +68,8 @@
         "fingerprint": "maison stark loup game of thrones",
         "news": false,
         "translation": null,
-        "wiki": "Maison Stark"
+        "wiki": "Maison Stark",
+        "photo": "House Stark banner Game of Thrones"
       },
       {
         "id": "2026-12-15-5",
@@ -81,7 +85,8 @@
         "fingerprint": "wikipedia encyclopedie lancee en 2001",
         "news": false,
         "translation": null,
-        "wiki": "Wikipédia"
+        "wiki": "Wikipédia",
+        "photo": "Wikipedia puzzle globe"
       }
     ]
   }

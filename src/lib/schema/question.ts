@@ -33,6 +33,8 @@ export const questionSchema = z
     translation: text(300).nullable(),
     /** Titre d'un article Wikipédia FR qui illustre la réponse (photo + texte, facultatif). */
     wiki: text(120).optional(),
+    /** Mots-clés (anglais) d'une photo Wikimedia Commons montrant la réponse (facultatif). */
+    photo: text(80).optional(),
   })
   .refine((q) => new Set(q.choices.map((c) => c.toLowerCase())).size === q.choices.length, {
     message: 'Les 4 choix doivent être différents',

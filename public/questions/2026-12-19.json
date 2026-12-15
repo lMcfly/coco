@@ -17,7 +17,8 @@
         "fingerprint": "matrix pilule rouge 1999",
         "news": false,
         "translation": null,
-        "wiki": "Keanu Reeves"
+        "wiki": "Matrix (film)",
+        "photo": "Matrix digital rain"
       },
       {
         "id": "2026-12-19-2",
@@ -33,7 +34,8 @@
         "fingerprint": "like a prayer madonna",
         "news": false,
         "translation": null,
-        "wiki": "Madonna"
+        "wiki": "Madonna",
+        "photo": "Madonna concert"
       },
       {
         "id": "2026-12-19-3",
@@ -49,7 +51,8 @@
         "fingerprint": "pacman jeu arcade 1980",
         "news": false,
         "translation": null,
-        "wiki": "Pac-Man"
+        "wiki": "Pac-Man",
+        "photo": "Pac-Man arcade cabinet"
       },
       {
         "id": "2026-12-19-4",
@@ -65,7 +68,8 @@
         "fingerprint": "bar de homer chez moe",
         "news": false,
         "translation": null,
-        "wiki": "Les Simpson"
+        "wiki": "Les Simpson",
+        "photo": "Moe's Tavern Universal Studios"
       },
       {
         "id": "2026-12-19-5",
@@ -81,7 +85,8 @@
         "fingerprint": "emoji inventes au japon",
         "news": false,
         "translation": null,
-        "wiki": "Emoji"
+        "wiki": "Emoji",
+        "photo": "Shigetaka Kurita emoji"
       }
     ]
   }

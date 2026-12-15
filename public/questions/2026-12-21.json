@@ -17,7 +17,8 @@
         "fingerprint": "pulp fiction realisateur tarantino",
         "news": false,
         "translation": null,
-        "wiki": "Pulp Fiction"
+        "wiki": "Pulp Fiction",
+        "photo": "Quentin Tarantino Cannes"
       },
       {
         "id": "2026-12-21-2",
@@ -33,7 +34,8 @@
         "fingerprint": "dark side of the moon pink floyd",
         "news": false,
         "translation": null,
-        "wiki": "The Dark Side of the Moon"
+        "wiki": "The Dark Side of the Moon",
+        "photo": "Dark Side of the Moon prism"
       },
       {
         "id": "2026-12-21-3",
@@ -49,7 +51,8 @@
         "fingerprint": "sonic cree par sega",
         "news": false,
         "translation": null,
-        "wiki": "Sonic the Hedgehog (personnage)"
+        "wiki": "Sonic the Hedgehog (personnage)",
+        "photo": "Sonic the Hedgehog Sega"
       },
       {
         "id": "2026-12-21-4",
@@ -65,7 +68,8 @@
         "fingerprint": "tardis doctor who",
         "news": false,
         "translation": null,
-        "wiki": "TARDIS"
+        "wiki": "TARDIS",
+        "photo": "TARDIS police box"
       },
       {
         "id": "2026-12-21-5",
@@ -81,7 +85,8 @@
         "fingerprint": "premiere video youtube elephants",
         "news": false,
         "translation": null,
-        "wiki": "Me at the zoo"
+        "wiki": "Me at the zoo",
+        "photo": "San Diego Zoo elephants"
       }
     ]
   }

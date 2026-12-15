@@ -87,3 +87,8 @@
 ### 2026-12-15 — Stack : Svelte 5 + Vite + TypeScript, PWA
 - **Choix** : Svelte (léger, animations natives fluides), TS strict, vite-plugin-pwa.
 - **Rejeté** : React (plus lourd pour ce besoin), app native (stores, compte développeur).
+
+### 2026-12-15 — Champ `photo` dans les JSON de questions (demande utilisateur)
+- **Choix** : `photo` facultatif (≤ 80 car.) = mots-clés anglais cherchés sur Wikimedia Commons ; l'image trouvée passe avant celle de l'article `wiki`.
+- **Pourquoi** : la photo d'un article Wikipédia montre souvent autre chose que la réponse ; l'utilisateur veut une image en lien avec la réponse ET le sujet.
+- **Compatibilité** : facultatif → les anciens JSON restent valides ; sans `photo`, chaîne précédente (wiki → recherche de la réponse).

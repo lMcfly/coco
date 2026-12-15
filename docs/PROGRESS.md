@@ -118,6 +118,9 @@ Une étape = idéalement une session.
 - Hypothèse : réparer un jour du mois Anglais utilise le niveau ACTUEL du joueur (s'il l'a changé entre-temps).
 - À prévoir : jour sans fichier de questions (génération ratée) = compté comme manqué pour l'instant.
 
+## Photos ciblées (2026-12-15)
+- Champ `photo` (mots-clés Commons) sur les 35 questions du stock ; affiché en priorité ; rapport `illustrations` = fichier retenu par question.
+
 ## À faire plus tard
 
 ## Idées (v2)
