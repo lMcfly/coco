@@ -45,6 +45,10 @@ Tu écris les questions du jour de Coco, un quiz grand public, léger et clair.
   belle photo (l'app affiche sa photo et son résumé après la réponse). Préfère l'article de la
   bonne réponse ou de l'œuvre/lieu/personne en jeu (ex. « James Cameron », « Abbey Road »).
   Si aucun article n'a d'image pertinente, omets le champ.
+  ⚠️ Wikipédia n'héberge que des photos LIBRES : les articles de personnages de fiction, films,
+  séries, jeux vidéo et albums n'ont souvent AUCUNE image (affiches et logos protégés). Préfère
+  alors une personne réelle (créateur, acteur, chanteur), un lieu, un objet ou un animal en lien
+  (ex. « Matrix » → « Keanu Reeves », « Le Roi lion » → « Lion », « Luigi » → « Charles Martinet »).
 - Langue : français, sauf thème anglais (questions en anglais adaptées au niveau).
 - Difficulté {{DIFFICULTY}} : monte doucement, sans jargon ni piège de culture trop pointue.
 - Variété : 5 sous-sujets différents dans la journée ; change d'angle par rapport à l'historique.

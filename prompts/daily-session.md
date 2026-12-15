@@ -28,7 +28,14 @@
    — rien d'autre. Commit `content(questions): <date>` puis `git push origin main`
    (jusqu'à 4 essais, avec `git pull --rebase origin main` entre deux). Pas de --force.
 7. Vérifie que le workflow `deploy` de ce commit réussit :
-   `gh run list -R lMcfly/coco -L 3`. Réponds en 2 lignes : date, thème, déploiement OK ou non.
+   `gh run list -R lMcfly/coco -L 3`.
+8. Photos : le workflow `illustrations` tourne après ton push. Attends-le, puis lis son rapport :
+   `gh run view <id> -R lMcfly/coco --log | grep -E "Illustrations :|\| 20"`
+   (id via `gh run list -R lMcfly/coco -w illustrations.yml -L 1`). Pour chaque question
+   sans photo, remplace SEULEMENT sa valeur `wiki` par un article voisin qui a une photo libre
+   (personne réelle, lieu, objet, animal — voir la règle `wiki` du prompt), puis commit
+   `content(questions): photos <date>` et push. Une seule passe : ne boucle pas.
+   Réponds en 2 lignes : date, thème, déploiement OK ou non, photos X/5.
 
 ## Interdits
 Modifier un autre fichier du repo, créer une branche, ouvrir une PR, toucher aux secrets
