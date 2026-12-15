@@ -88,7 +88,9 @@ chacune sur son propre appareil (iPhone ou Android).
 - Émotions (états SVG) : neutre, content, très content (5/5, saute), triste (rouge doux),
   pensif (pendant la question), endormi (avant 8h30 / quiz déjà fait).
 - Phrases courtes et variées de Coco (fichier `src/lib/ui/coco/phrases.ts`),
-  ton complice et encourageant, jamais culpabilisant.
+  **humour décalé, parfois limite** (demande utilisateur du 2026-12-15) : Coco se moque
+  surtout de lui-même (une pièce qui parle), peut piquer après une erreur, mais **chaque pique finit par rassurer** (« tqt », « c'est ok »,
+  « abandonne pas »). Jamais blessant.
 
 ## 7. Décor de la route par thème
 Fond et éléments SVG légers qui défilent avec la route (parallaxe douce) :

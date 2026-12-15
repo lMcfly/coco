@@ -4,7 +4,7 @@
 Construire la v1 de Coco en suivant le plan ci-dessous, étape par étape.
 
 ## Prochaine étape
-- [ ] Étape 2.1 — Coco SVG (pièce d'or) découpé en parties, 6 émotions
+- [ ] Étape 3.1 — Route : pièces en zigzag, états, défilement fluide, Coco sur la pièce du jour
 
 ## Plan de développement
 Chaque étape se termine par : check + tests + build OK → commit + push → PROGRESS à jour.
@@ -26,10 +26,10 @@ Une étape = idéalement une session.
 - [x] 1.7 `storage/progress.ts` (versionné) + `backup.ts` (export/import)
 
 ### Phase 2 — Coco
-- [ ] 2.1 Coco SVG (pièce d'or) découpé en parties, 6 émotions
-- [ ] 2.2 Animations (respiration au repos, saut, tristesse, clignement des yeux)
-- [ ] 2.3 Les 6 accessoires de thème + `phrases.ts`
-- [ ] 2.4 Page de démo interne `/dev/coco` pour tout visualiser (retirée en prod)
+- [x] 2.1 Coco SVG (pièce d'or) découpé en parties, 6 émotions
+- [x] 2.2 Animations (respiration au repos, saut, tristesse, clignement des yeux)
+- [x] 2.3 Les 6 accessoires de thème + `phrases.ts`
+- [x] 2.4 Page de démo interne `/dev/coco` pour tout visualiser (retirée en prod)
 
 ### Phase 3 — Écrans
 - [ ] 3.1 Route : pièces en zigzag, états, défilement fluide, Coco sur la pièce du jour
@@ -75,6 +75,7 @@ Une étape = idéalement une session.
 - 1.5 : `core/streak.ts` (série en cours / meilleure ; réparation ne compte pas ; vivante tant que le jour n'est pas raté) + `core/chests.ts` (coffres après les jours 7/14/21/28, ouverts à 5 pièces gagnées réparées incluses, perdus si inatteignable).
 - 1.6 : `core/themes.ts` (noms, allowedThemes = sans les mois voisins, refusalReason/chooseTheme pour le workflow, drawTheme avec hasard injectable, rappel à partir du 25, scheduleProblems). `public/data/themes.json` créé vide `{}`.
 - 1.7 : `storage/progress.ts` (format validé, un essai par jour, réparation, coffres vus, lecture/écriture sûres), `migrations.ts`, `backup.ts` (code + JSON, import = remplacement). Couverture 100 % étendue à `src/lib/storage/`. **Phase 1 terminée.**
+- Phase 2 : `ui/coco/` — Coco.svelte (corps, bras, jambes, accessoires), CocoFace.svelte (6 émotions), Accessory.svelte (6 thèmes, parties back/body/face/head/hand), animations CSS (respiration, clignement, saut, larme, tête pensive, zzz), `phrases.ts` (humour décalé, piques toujours suivies d'un « tqt / c'est ok / abandonne pas », vérifié par test). Démo dev : `#/dev/coco` (absente du build prod). Aperçu : `docs/coco.png`.
 - Mises à jour PWA : vérification au retour au premier plan + toutes les heures, rechargement automatique (testé en simulation).
 - Affichage verrouillé (demande utilisateur) : pas de zoom (viewport + `ui/viewport.ts`), écran fixe sans rebond (seuls les `.scroll` défilent), safe-areas iPhone, pas de sélection de texte (sauf champs de saisie, 16 px min).
 
@@ -101,4 +102,4 @@ Une étape = idéalement une session.
 
 ## Dernière session
 - Date : 2026-12-15
-- Résumé : kit découpé en fichiers ; Phase 0 terminée ; Phase 1 terminée (1.1 à 1.7) ; affichage verrouillé ; repo relié à github.com/lMcfly/coco.
+- Résumé : kit découpé en fichiers ; Phase 0 terminée ; Phases 1 et 2 terminées ; « fais tout » demandé par l'utilisateur ; affichage verrouillé ; repo relié à github.com/lMcfly/coco.
