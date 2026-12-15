@@ -10,7 +10,7 @@ export const subscriptionSchema = z.object({
 export type Subscription = z.infer<typeof subscriptionSchema>;
 
 /**
- * Secret `PUSH_SUBSCRIPTIONS` : tableau JSON (ou un seul abonnement) de 2 entrées max.
+ * Secret `PUSH_SUBSCRIPTIONS` : tableau JSON (ou un seul abonnement), MAX_SUBSCRIPTIONS entrées max.
  * Les messages d'erreur ne citent jamais le contenu (c'est un secret).
  */
 export function parseSubscriptions(raw: string | undefined): Subscription[] {

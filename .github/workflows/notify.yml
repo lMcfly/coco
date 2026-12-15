@@ -15,6 +15,8 @@ on:
 
 permissions:
   contents: read
+  # Jeton OIDC : prouve au relais d'abonnements que c'est bien ce workflow (aucun secret).
+  id-token: write
 
 jobs:
   notify:

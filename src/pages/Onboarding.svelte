@@ -12,7 +12,7 @@
   import { pickPhrase } from '../lib/ui/coco/phrases';
   import type { Emotion } from '../lib/ui/coco/types';
   import { DUR, ms } from '../lib/ui/motion';
-  import { askPermission, canNotify, isInstalled, isIos } from '../lib/ui/notifications';
+  import { askPermission, canNotify, isInstalled, isIos, syncPush } from '../lib/ui/notifications';
   import IosInstallTip from '../lib/ui/onboarding/IosInstallTip.svelte';
 
   type Step = 'welcome' | 'name' | 'level' | 'test' | 'result' | 'notifications';
@@ -56,6 +56,7 @@
   async function finish(withNotifications: boolean) {
     const granted = withNotifications ? await askPermission() : false;
     app.update((p) => setNotifications(setPlayer(p, cleanName, level), granted));
+    syncPush(granted);
     app.go({ name: 'home' });
   }
 </script>

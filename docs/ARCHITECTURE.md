@@ -13,6 +13,8 @@ GitHub repo (public)
 │                                 └─ scripts/validate-questions.ts (zod + anti-doublon)
 │                                      → commit + push → déploiement auto
 ├─ cron 7h & 8h UTC ───────► workflow notify   → scripts/notify.ts (Web Push, 9h Paris)
+│                                      ← liste des téléphones : relais Cloudflare (OIDC)
+├─ app (activer notifs) ───► relais Cloudflare (relay/worker.js, KV) : inscription auto
 └─ manuel (appli GitHub) ──► workflow choose-theme → scripts/choose-theme.ts
 
 Téléphone (PWA installée)
@@ -22,6 +24,7 @@ Téléphone (PWA installée)
 ## Arborescence
 ```
 .claude/agents/        explorateur, relecteur, contenu
+relay/                 worker.js + oidc.js : relais d’abonnements (Cloudflare Workers)
 .github/workflows/     deploy.yml, generate.yml, notify.yml, choose-theme.yml
 docs/                  SPEC, ARCHITECTURE, PROGRESS, DECISIONS, LESSONS, REASONING
 prompts/               generate-questions.md (prompt du générateur), daily-session.md

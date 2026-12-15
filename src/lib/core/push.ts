@@ -10,8 +10,14 @@ export const NOTIFY_HOUR = 9;
 export const VAPID_PUBLIC_KEY =
   'BC4H_IGSKFJEtmuEmeG5KqPH1xnRUMb5N-4-ZRXJWQV3tnZkQ_kU6dKc6h3Nzt1tX0I_X1IiOi9_SULz0GDBlec';
 
-/** Nombre maximum d'appareils abonnés (2 joueurs). */
-export const MAX_SUBSCRIPTIONS = 2;
+/** Nombre maximum d'appareils abonnés (même limite que le relais). */
+export const MAX_SUBSCRIPTIONS = 50;
+
+/**
+ * Relais d'abonnements (Cloudflare Worker, `relay/`) : l'app y inscrit le téléphone,
+ * le workflow notify y lit la liste. Vide = inscription manuelle (secret PUSH_SUBSCRIPTIONS).
+ */
+export const RELAY_URL = '';
 
 /** Titre de la notification : l'iPhone affiche déjà « Coco » (nom de l'app) au-dessus. */
 export const NOTIFY_TITLE = 'Quiz du jour prêt 🪙';

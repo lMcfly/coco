@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { MAX_SUBSCRIPTIONS } from '../src/lib/core/push';
 import { parseSubscriptions } from '../scripts/lib/subscriptions';
 
 const sub = (n: number) => ({
@@ -16,10 +17,9 @@ describe('parseSubscriptions', () => {
     expect(parseSubscriptions(JSON.stringify([sub(1), sub(2)]))).toHaveLength(2);
     expect(parseSubscriptions(JSON.stringify(sub(1)))).toHaveLength(1);
   });
-  it('refuse plus de 2 appareils', () => {
-    expect(() => parseSubscriptions(JSON.stringify([sub(1), sub(2), sub(3)]))).toThrow(
-      /2 appareils/,
-    );
+  it('refuse trop d’appareils', () => {
+    const many = Array.from({ length: MAX_SUBSCRIPTIONS + 1 }, (_, i) => sub(i));
+    expect(() => parseSubscriptions(JSON.stringify(many))).toThrow(/appareils maximum/);
   });
   it('refuse un JSON illisible sans en citer le contenu', () => {
     expect(() => parseSubscriptions('{secret')).toThrow('PUSH_SUBSCRIPTIONS : JSON illisible');

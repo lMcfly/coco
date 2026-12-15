@@ -16,6 +16,7 @@
     "svelte.config.js",
     "eslint.config.js",
     "pwa-assets.config.ts",
-    "scripts/**/*.ts"
+    "scripts/**/*.ts",
+    "relay/**/*.js"
   ]
 }

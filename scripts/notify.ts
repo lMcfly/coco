@@ -1,7 +1,8 @@
 /**
  * Notification du matin (workflow notify). N'envoie que s'il est 9h à Paris (ou --force)
- * et si les questions du jour existent. Secrets : VAPID_PRIVATE_KEY,
- * PUSH_SUBSCRIPTIONS. Aucun secret n'est jamais affiché.
+ * et si les questions du jour existent. Destinataires : téléphones inscrits sur le relais
+ * (jeton OIDC GitHub) + secret PUSH_SUBSCRIPTIONS (facultatif). Secret : VAPID_PRIVATE_KEY.
+ * Aucun secret n'est jamais affiché.
  */
 import { existsSync } from 'node:fs';
 import { sendNotification, setVapidDetails } from 'web-push';
@@ -10,10 +11,17 @@ import {
   isNotifyHour,
   notificationText,
   NOTIFY_TITLE,
+  RELAY_URL,
   VAPID_PUBLIC_KEY,
 } from '../src/lib/core/push';
 import { questionsFile } from './lib/files';
-import { parseSubscriptions } from './lib/subscriptions';
+import { parseSubscriptions, type Subscription } from './lib/subscriptions';
+import {
+  fetchRelaySubscriptions,
+  githubOidcToken,
+  mergeSubscriptions,
+  removeFromRelay,
+} from './lib/relay';
 
 const REPO_URL = 'https://github.com/lMcfly/coco';
 
@@ -28,7 +36,17 @@ if (!existsSync(questionsFile(today))) {
   process.exit(0);
 }
 
-const subscriptions = parseSubscriptions(process.env.PUSH_SUBSCRIPTIONS);
+async function relaySubscriptions(): Promise<Subscription[]> {
+  if (!RELAY_URL) return [];
+  const token = await githubOidcToken(process.env);
+  if (!token) return [];
+  return fetchRelaySubscriptions(RELAY_URL, token);
+}
+
+const subscriptions = mergeSubscriptions(
+  await relaySubscriptions(),
+  parseSubscriptions(process.env.PUSH_SUBSCRIPTIONS),
+);
 const publicKey = VAPID_PUBLIC_KEY;
 const privateKey = process.env.VAPID_PRIVATE_KEY;
 if (subscriptions.length === 0 || !publicKey || !privateKey) {
@@ -42,16 +60,17 @@ const results = await Promise.allSettled(
   subscriptions.map((s) => sendNotification(s, payload, { TTL: 6 * 60 * 60, urgency: 'normal' })),
 );
 let sent = 0;
+const expired: string[] = [];
 results.forEach((r, i) => {
   if (r.status === 'fulfilled') sent += 1;
   else {
     const code = (r.reason as { statusCode?: number }).statusCode;
-    const hint =
-      code === 404 || code === 410
-        ? ' (abonnement expiré : réactive les notifications dans l’app)'
-        : '';
+    const gone = code === 404 || code === 410;
+    if (gone) expired.push(subscriptions[i]!.endpoint);
+    const hint = gone ? ' (abonnement expiré : retiré du relais)' : '';
     console.error(`Appareil n°${i + 1} : échec ${code ?? ''}${hint}`);
   }
 });
+if (RELAY_URL) await Promise.allSettled(expired.map((e) => removeFromRelay(RELAY_URL, e)));
 console.log(`${sent}/${subscriptions.length} notification(s) envoyée(s).`);
 if (sent === 0) process.exit(1);

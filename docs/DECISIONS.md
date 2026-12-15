@@ -2,6 +2,13 @@
 
 > Choix déjà tranchés. Ne pas les rediscuter sans raison nouvelle. Plus récent en haut.
 
+### 2026-12-15 — Relais d'abonnements Cloudflare (demande utilisateur)
+- **Contexte** : coller chaque code de téléphone dans un secret GitHub ne passe pas à l'échelle (« je ne pourrai pas l'avoir pour tous les joueurs »).
+- **Choix** : petit Worker Cloudflare gratuit (`relay/`, stockage KV) : l'app y inscrit le téléphone en activant les notifications ; le workflow notify lit la liste avec un jeton OIDC GitHub (aucun secret partagé) et retire les abonnements expirés. Limite : 50 téléphones, services de notification connus seulement, CORS limité au site.
+- **Exception assumée** à « zéro serveur » : offre gratuite sans carte, aucune donnée personnelle (adresses techniques de notification seulement).
+- **Rejeté** : écrire les secrets depuis l'app (jeton exposé), Firebase/Supabase (plus lourd).
+- **Conséquence** : le secret `PUSH_SUBSCRIPTIONS` reste accepté (fusionné) mais devient facultatif. Déploiement du relais : `scripts/relay-deploy.ts` (jeton Cloudflare, jamais dans le repo).
+
 ### 2026-12-15 — Illustrations et refonte visuelle (demande utilisateur)
 - **Choix** : chaque question peut avoir `wiki` (titre d'un article Wikipédia FR, facultatif : anciens fichiers valides). C'est le TÉLÉPHONE qui charge le résumé (`/api/rest_v1/page/summary`, CORS ouvert) : photo + court texte « Le savais-tu ? », crédit = lien vers la page du fichier (auteur + licence). Mis en cache (Workbox CacheFirst, 60 j). Photo montrée APRÈS la réponse (elle trahirait la réponse avant). Sans photo : Coco du thème à la place.
 - **Pourquoi** : Wikimedia et Openverse renvoient 429 aux serveurs cloud (sessions et Actions) ; les téléphones ne sont pas bloqués. Aucune clé, aucun coût.

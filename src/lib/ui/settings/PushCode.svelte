@@ -1,12 +1,12 @@
 <script lang="ts">
-  // Code d'abonnement aux notifications (SPEC §10) : pas de serveur, donc l'appareil
-  // affiche son abonnement, que l'on colle dans le secret GitHub PUSH_SUBSCRIPTIONS.
+  // Abonnement aux notifications (SPEC §10) : inscription automatique sur le relais ;
+  // si le relais est injoignable, le code reste affiché pour le secret PUSH_SUBSCRIPTIONS.
   import { onMount } from 'svelte';
   import Button from '../common/Button.svelte';
-  import { pushSubscriptionCode, VAPID_PUBLIC_KEY } from '../notifications';
+  import { subscribePush, VAPID_PUBLIC_KEY } from '../notifications';
 
   let code = $state('');
-  let status = $state<'loading' | 'ready' | 'no-key' | 'error'>('loading');
+  let status = $state<'loading' | 'ready' | 'registered' | 'no-key' | 'error'>('loading');
   let copied = $state(false);
 
   onMount(async () => {
@@ -15,8 +15,9 @@
       return;
     }
     try {
-      code = await pushSubscriptionCode();
-      status = 'ready';
+      const setup = await subscribePush();
+      code = setup.code;
+      status = setup.registered ? 'registered' : 'ready';
     } catch {
       status = 'error';
     }
@@ -40,6 +41,8 @@
     <p>Préparation de l’abonnement…</p>
   {:else if status === 'no-key'}
     <p>Notifications autorisées. L’envoi n’est pas encore configuré (clés VAPID à ajouter).</p>
+  {:else if status === 'registered'}
+    <p class="ok">✓ Ce téléphone recevra le rappel de Coco chaque matin à 9h.</p>
   {:else if status === 'error'}
     <p>Impossible de créer l’abonnement sur cet appareil. Réessaie plus tard.</p>
   {:else}
@@ -74,6 +77,9 @@
     word-break: break-all;
     user-select: text;
     -webkit-user-select: text;
+  }
+  .ok {
+    font-weight: 600;
   }
   .push {
     display: grid;

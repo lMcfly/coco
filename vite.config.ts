@@ -81,6 +81,8 @@ export default defineConfig({
         'scripts/lib/history.ts',
         'scripts/lib/day.ts',
         'scripts/lib/subscriptions.ts',
+        'scripts/lib/relay.ts',
+        'relay/**/*.js',
       ],
       thresholds: { statements: 100, branches: 100, functions: 100, lines: 100 },
       reporter: ['text-summary'],
