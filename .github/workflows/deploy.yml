@@ -35,6 +35,7 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+          VITE_VAPID_PUBLIC_KEY: ${{ vars.VAPID_PUBLIC_KEY }} # clé PUBLIQUE (variable, pas secret)
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

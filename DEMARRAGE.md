@@ -40,11 +40,19 @@ Ensuite, à chaque nouvelle session :
 ⚠️ Ne crée JAMAIS de secret `ANTHROPIC_API_KEY` : ce serait l'API payante.
 
 ## Étape 6 — Notifications (à la Phase 5)
-Claude te guidera : génération des clés VAPID (`npx web-push generate-vapid-keys`),
-secrets `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, puis `PUSH_SUBSCRIPTIONS` avec le code
-affiché par l'app sur chaque téléphone.
+1. Sur ton ordinateur : `npx web-push generate-vapid-keys` → deux clés s'affichent.
+2. Repo → **Settings → Secrets and variables → Actions** :
+   - onglet **Variables** → `VAPID_PUBLIC_KEY` = la clé publique (elle est publique : l'app
+     en a besoin au build) ;
+   - onglet **Secrets** → `VAPID_PRIVATE_KEY` = la clé privée (ne la montre à personne).
+3. Repo → **Actions → deploy → Run workflow** (pour que l'app reçoive la clé publique).
+4. Sur chaque téléphone : ouvre Coco → Réglages → Activer les notifications → **Copier le code**.
+5. Secret `PUSH_SUBSCRIPTIONS` = `[code1]` (ou `[code1, code2]` pour 2 téléphones).
+6. Test : **Actions → notify → Run workflow** en cochant « Envoyer maintenant »
+   (il faut que les questions du jour existent).
 Sur iPhone : ouvre l'app dans Safari → Partager → **Sur l'écran d'accueil**, puis ouvre-la
 depuis l'icône pour activer les notifications.
+Si un téléphone change (ou réinstalle l'app), recopie son code dans le secret.
 
 ## Choisir le thème du mois
 Repo → onglet **Actions** → « choose-theme » → **Run workflow** → choisis le thème.

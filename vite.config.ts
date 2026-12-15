@@ -41,6 +41,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
+        importScripts: ['push-sw.js'], // notifications (public/push-sw.js)
         // Questions et données du jour : toujours le réseau d'abord (contenu quotidien).
         runtimeCaching: [
           {
@@ -67,6 +68,7 @@ export default defineConfig({
         'src/lib/storage/**/*.ts',
         'scripts/lib/history.ts',
         'scripts/lib/day.ts',
+        'scripts/lib/subscriptions.ts',
       ],
       thresholds: { statements: 100, branches: 100, functions: 100, lines: 100 },
       reporter: ['text-summary'],

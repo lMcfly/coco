@@ -1,0 +1,36 @@
+name: notify
+
+# Notification du matin (SPEC §10). Deux passages (7h et 8h UTC) pour l'heure d'été :
+# le script n'envoie que s'il est 9h à Paris, et seulement si les questions du jour existent.
+on:
+  schedule:
+    - cron: '2 7 * * *'
+    - cron: '2 8 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Envoyer maintenant (test), même s’il n’est pas 9h'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Envoyer
+        env:
+          VAPID_PUBLIC_KEY: ${{ vars.VAPID_PUBLIC_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          PUSH_SUBSCRIPTIONS: ${{ secrets.PUSH_SUBSCRIPTIONS }}
+          FORCE: ${{ inputs.force && '--force' || '' }}
+        run: npx tsx scripts/notify.ts $FORCE

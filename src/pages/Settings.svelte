@@ -7,7 +7,13 @@
   import Button from '../lib/ui/common/Button.svelte';
   import PageHeader from '../lib/ui/common/PageHeader.svelte';
   import Sheet from '../lib/ui/common/Sheet.svelte';
-  import { askPermission, canNotify, isInstalled, isIos } from '../lib/ui/notifications';
+  import {
+    askPermission,
+    canNotify,
+    isInstalled,
+    isIos,
+    unsubscribePush,
+  } from '../lib/ui/notifications';
   import IosInstallTip from '../lib/ui/onboarding/IosInstallTip.svelte';
   import PushCode from '../lib/ui/settings/PushCode.svelte';
 
@@ -34,6 +40,7 @@
     const granted = enable ? await askPermission() : false;
     app.update((p) => setNotifications(p, granted));
     if (enable && !granted) message = 'Autorisation refusée (réglages du téléphone).';
+    if (!enable) await unsubscribePush().catch(() => undefined);
   }
 
   async function copyCode() {

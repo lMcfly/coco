@@ -26,16 +26,17 @@ Téléphone (PWA installée)
 docs/                  SPEC, ARCHITECTURE, PROGRESS, DECISIONS, LESSONS, REASONING
 prompts/               generate-questions.md (prompt du générateur quotidien)
 scripts/               prepare-day.ts, validate-questions.ts, choose-theme.ts, notify.ts,
-                       lib/ (history.ts, day.ts = logique pure testée ; files.ts = disque/outputs)
+                       lib/ (history.ts, day.ts, subscriptions.ts = logique pure testée ; files.ts = disque/outputs)
 public/
   questions/           AAAA-MM-JJ.json (un par jour)
   data/themes.json     thème de chaque mois
   data/history/        <theme>.json (empreintes anti-répétition)
   icons/               icônes PWA
+  push-sw.js           réception des notifications (importé par le service worker)
 src/
   lib/core/            LOGIQUE PURE, testée : quiz.ts, road.ts, repair.ts,
                        themes.ts, streak.ts, chests.ts, dates.ts (fuseau Europe/Paris),
-                       contrast.ts, archive.ts (mois passés, récap), english-test.ts
+                       contrast.ts, archive.ts (mois passés, récap), english-test.ts, push.ts
   lib/storage/         progress.ts (localStorage + versions + migrations), backup.ts
   lib/app/             app.svelte.ts (état global en runes : écran, progression, thème),
                        config.ts (URL du repo, heure des questions)

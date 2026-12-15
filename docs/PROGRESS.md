@@ -4,7 +4,7 @@
 Construire la v1 de Coco en suivant le plan ci-dessous, étape par étape.
 
 ## Prochaine étape
-- [ ] Étape 4.5 — Test réel (BLOQUÉ : l'utilisateur doit ajouter le secret `CLAUDE_CODE_OAUTH_TOKEN`) ; en attendant, Phase 5
+- [ ] Étape 4.5 — Test réel (BLOQUÉ : secret `CLAUDE_CODE_OAUTH_TOKEN` à ajouter) ; 5.3 (BLOQUÉ : clés VAPID + téléphones, DEMARRAGE.md étape 6) ; en attendant, Phase 6
 
 ## Plan de développement
 Chaque étape se termine par : check + tests + build OK → commit + push → PROGRESS à jour.
@@ -50,9 +50,9 @@ Une étape = idéalement une session.
 - [ ] 4.5 Test réel : lancer generate à la main, vérifier 3 jours de questions
 
 ### Phase 5 — Notifications
-- [ ] 5.1 Génération des clés VAPID (guide pour l'utilisateur), abonnement dans l'app,
+- [x] 5.1 Génération des clés VAPID (guide pour l'utilisateur), abonnement dans l'app,
        code à copier vers le secret `PUSH_SUBSCRIPTIONS`
-- [ ] 5.2 `scripts/notify.ts` + `notify.yml` (9h Paris, 10 textes variés)
+- [x] 5.2 `scripts/notify.ts` + `notify.yml` (9h Paris, 10 textes variés)
 - [ ] 5.3 Test sur iPhone et Android
 
 ### Phase 6 — Finition
@@ -82,6 +82,8 @@ Une étape = idéalement une session.
 - Phase 3 : `app/app.svelte.ts` (état global, écrans, sauvegarde), `data/questions.ts` (fetch + zod), pages Home (route + Coco + bulle + bouton), Quiz (Traduire, feedback, explication), Result (pièce animée, coffre, confettis), Onboarding (prénom, mini-test d'anglais, notifications + tuto iPhone), Settings (sauvegarde code/fichier, restauration), Archive / MonthView / Recap ; décors parallaxe des 6 thèmes ; rappel du 25. Stockage v2 (`recapsSeen`, migration v1→v2 testée). Statut `off` = jours avant la première partie (pas comptés). Mise à jour PWA en mode `prompt` : rechargement reporté pendant un quiz. Parcours testés sous Playwright (iPhone 13), 0 erreur console.
 
 - Phase 4 (4.1–4.4) : prompt final (agent `contenu`) ; `scripts/prepare-day.ts` (thème tiré au sort si absent, difficulté, historique compact → `.cache/`), `validate-questions.ts` (zod + nom + thème du mois + anti-doublon Dice > 0.8 contre l'historique ET dans le fichier ; `--check` sans écrire, sinon met à jour `public/data/history/<theme>.json`), `choose-theme.ts` ; logique pure dans `scripts/lib/` (testée 100 %). Workflows `generate.yml` (cron 5h17 UTC, Claude Code Action + OAuth, 1 nouvel essai, données protégées, commit des seuls fichiers attendus, relance deploy) et `choose-theme.yml`. Relu par `relecteur` (push silencieux + injection d'inputs corrigés).
+
+- Phase 5 (5.1–5.2) : `core/push.ts` (10 textes, 9h Paris, décodage de clé), `public/push-sw.js` (push + clic, importé par le SW), `PushCode.svelte` (abonnement → code à copier ; message si clé absente), désabonnement en désactivant ; `scripts/notify.ts` + `scripts/lib/subscriptions.ts` (zod, 2 appareils max, aucun secret affiché) ; `notify.yml` (cron 7h02 et 8h02 UTC, `force` pour tester). Clé publique = variable de repo `VAPID_PUBLIC_KEY` injectée au build. Testé : script (hors 9h, sans questions, envoi en échec), écran Réglages sans clé (Playwright, 0 erreur).
 
 ## Bugs connus
 -
