@@ -93,7 +93,10 @@
 
     <div class="stage">
       <div class="coin" class:flip={revealed} class:crack={revealed && !won}>
-        <Coin coin={revealed ? finalCoin : { ...finalCoin, status: 'today', repaired: false }} />
+        <Coin
+          bare
+          coin={revealed ? finalCoin : { ...finalCoin, status: 'today', repaired: false }}
+        />
       </div>
       <Coco {emotion} theme={app.theme} size={150} />
     </div>

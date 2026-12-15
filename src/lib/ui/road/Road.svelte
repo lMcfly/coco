@@ -6,6 +6,8 @@
   import Chest from './Chest.svelte';
   import Coin from './Coin.svelte';
   import Decor from './Decor.svelte';
+  import RoadPath from './RoadPath.svelte';
+  import { DUR, ms } from '../motion';
 
   /**
    * Route verticale en zigzag : le jour 1 en bas, on monte au fil du mois.
@@ -20,6 +22,7 @@
     daysLeft,
     onCoin,
     celebrate = null,
+    openingChest = null,
   }: {
     coins: readonly CoinData[];
     chests: readonly ChestData[];
@@ -30,16 +33,15 @@
     onCoin?: (coin: CoinData) => void;
     /** Pièce qui vient d'être gagnée : pirouette + éclats. */
     celebrate?: string | null;
+    /** Coffre qui vient d'être gagné : il s'ouvre sous les yeux du joueur. */
+    openingChest?: string | null;
   } = $props();
-
-  const uid = $props.id();
 
   const SPACING = 112;
   const PAD_TOP = 190;
   const PAD_BOTTOM = 130;
 
   let width = $state(360);
-  let viewport = $state(600);
   let scroll = $state(0);
   let scroller: HTMLDivElement | undefined = $state();
 
@@ -55,6 +57,24 @@
   /** Dernière pièce atteinte : la route est dorée jusque-là (chemin parcouru). */
   const reached = $derived(coins.filter((c) => c.status !== 'locked').length - 1);
   const litPath = $derived(reached > 0 ? smoothPath(points.slice(0, reached + 1)) : '');
+  /** Étincelles entre les pièces atteintes, en quinconce de part et d'autre du pavé. */
+  const sparks = $derived(
+    points.slice(0, Math.max(0, reached)).map((p, j) => {
+      const q = points[j + 1]!;
+      return { x: (p.x + q.x) / 2 + (j % 2 ? 11 : -11), y: (p.y + q.y) / 2 };
+    }),
+  );
+  /** Places du décor : entre deux pièces, du côté libre de la route (pas sous un coffre). */
+  const decorSpots = $derived(
+    points.flatMap((p, i) => {
+      const q = points[i + 1];
+      if (!q || (i + 1) % 7 === 0) return [];
+      const roadX = (p.x + q.x) / 2;
+      const jitter = (((i * 37) % 5) - 2) * 7; // décalage régulier mais irrégulier à l'œil
+      const x = (roadX > width / 2 ? width * 0.15 : width * 0.85) + jitter;
+      return [{ x, y: (p.y + q.y) / 2 + (((i * 53) % 3) - 1) * 10, k: i }];
+    }),
+  );
   const focus = $derived(
     Math.max(
       0,
@@ -89,11 +109,18 @@
     return d;
   }
 
-  // Au premier affichage : centrer la pièce du jour (ou la dernière pièce jouable).
+  // À l'arrivée sur la route : on part un peu plus bas et on remonte en douceur
+  // jusqu'à la pièce du jour (instantané si mouvement réduit). Une seule fois.
+  let arrived = false;
   $effect(() => {
-    if (!scroller) return;
+    const el = scroller;
     const target = markerPoint ?? points[0];
-    if (target) scroller.scrollTop = target.y - viewport * 0.55;
+    if (!el || !target || arrived) return;
+    arrived = true;
+    const top = target.y - el.clientHeight * 0.55;
+    const glide = ms(DUR.slow) > 0;
+    el.scrollTo({ top: glide ? top + 320 : top, behavior: 'instant' });
+    if (glide) requestAnimationFrame(() => el.scrollTo({ top, behavior: 'smooth' }));
   });
 
   let frame = 0;
@@ -103,38 +130,11 @@
   }
 </script>
 
-<div
-  class="scroll road"
-  bind:this={scroller}
-  bind:clientWidth={width}
-  bind:clientHeight={viewport}
-  onscroll={onScroll}
->
+<div class="scroll road" bind:this={scroller} bind:clientWidth={width} onscroll={onScroll}>
   <div class="track" style:height="{height}px">
-    {#if theme}<Decor {theme} {height} {scroll} />{/if}
+    {#if theme}<Decor {theme} {height} {scroll} spots={decorSpots} />{/if}
 
-    <svg class="path" {width} {height} aria-hidden="true">
-      <defs>
-        <linearGradient
-          id="{uid}-lit"
-          gradientUnits="userSpaceOnUse"
-          x1="0"
-          y1={height}
-          x2="0"
-          y2="0"
-        >
-          <stop offset="0" stop-color="#ffe680" />
-          <stop offset="1" stop-color="#f0a81c" />
-        </linearGradient>
-      </defs>
-      <path class="edge" d={roadPath} />
-      <path class="band" d={roadPath} />
-      <path class="dash" d={roadPath} />
-      {#if litPath}
-        <path class="glow" d={litPath} />
-        <path class="lit" d={litPath} pathLength="1" stroke="url(#{uid}-lit)" />
-      {/if}
-    </svg>
+    <RoadPath d={roadPath} lit={litPath} {sparks} {width} {height} />
 
     {#if finish}
       <div
@@ -159,7 +159,7 @@
 
     {#each chestSpots as spot (spot.chest.id)}
       <div class="spot chest" style:left="{spot.x}px" style:top="{spot.y}px">
-        <Chest chest={spot.chest} />
+        <Chest chest={spot.chest} opening={spot.chest.id === openingChest} />
       </div>
     {/each}
 
@@ -204,37 +204,6 @@
     position: relative;
     overflow: hidden;
   }
-  .path {
-    position: absolute;
-    inset: 0;
-  }
-  .edge {
-    fill: none;
-    stroke: color-mix(in srgb, var(--c-decor-soft) 70%, #000 22%);
-    stroke-width: 40;
-    stroke-linecap: round;
-    translate: 0 5px;
-  }
-  .band {
-    fill: none;
-    stroke: var(--c-decor-soft);
-    stroke-width: 34;
-    stroke-linecap: round;
-  }
-  .glow {
-    fill: none;
-    stroke: rgb(255 214 80 / 30%);
-    stroke-width: 22;
-    stroke-linecap: round;
-    filter: blur(6px);
-  }
-  .lit {
-    fill: none;
-    stroke-width: 8;
-    stroke-linecap: round;
-    stroke-dasharray: 1;
-    animation: draw var(--dur-slow) var(--ease-out) 120ms both;
-  }
   /* Les pièces apparaissent en cascade autour de celle du jour (premier affichage). */
   .coin-spot {
     animation: pop-in var(--dur-slow) var(--ease-bounce) both;
@@ -269,14 +238,6 @@
     font-size: var(--fs-xs);
     font-weight: var(--fw-bold);
   }
-  @keyframes draw {
-    from {
-      stroke-dashoffset: 1;
-    }
-    to {
-      stroke-dashoffset: 0;
-    }
-  }
   @keyframes pop-in {
     from {
       opacity: 0;
@@ -289,19 +250,10 @@
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .lit,
     .coin-spot,
     .flag {
       animation: none;
     }
-  }
-  .dash {
-    fill: none;
-    stroke: var(--c-surface);
-    stroke-width: 4;
-    stroke-dasharray: 2 14;
-    stroke-linecap: round;
-    opacity: 0.9;
   }
   .coins {
     list-style: none;
