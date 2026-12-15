@@ -1,6 +1,6 @@
 /* Notifications Web Push de Coco (importé par le service worker généré). */
 self.addEventListener('push', (event) => {
-  let data = { title: 'Coco', body: 'Le quiz du jour t’attend 🪙' };
+  let data = { title: 'Quiz du jour prêt 🪙', body: '5 questions t’attendent.' };
   try {
     if (event.data) data = { ...data, ...event.data.json() };
   } catch {

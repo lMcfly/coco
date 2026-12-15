@@ -6,7 +6,12 @@
 import { existsSync } from 'node:fs';
 import { sendNotification, setVapidDetails } from 'web-push';
 import { todayKey } from '../src/lib/core/dates';
-import { isNotifyHour, notificationText, VAPID_PUBLIC_KEY } from '../src/lib/core/push';
+import {
+  isNotifyHour,
+  notificationText,
+  NOTIFY_TITLE,
+  VAPID_PUBLIC_KEY,
+} from '../src/lib/core/push';
 import { questionsFile } from './lib/files';
 import { parseSubscriptions } from './lib/subscriptions';
 
@@ -32,7 +37,7 @@ if (subscriptions.length === 0 || !publicKey || !privateKey) {
 }
 setVapidDetails(REPO_URL, publicKey, privateKey);
 
-const payload = JSON.stringify({ title: 'Coco', body: notificationText(today) });
+const payload = JSON.stringify({ title: NOTIFY_TITLE, body: notificationText(today) });
 const results = await Promise.allSettled(
   subscriptions.map((s) => sendNotification(s, payload, { TTL: 6 * 60 * 60, urgency: 'normal' })),
 );

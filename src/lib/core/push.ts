@@ -13,16 +13,19 @@ export const VAPID_PUBLIC_KEY =
 /** Nombre maximum d'appareils abonnés (2 joueurs). */
 export const MAX_SUBSCRIPTIONS = 2;
 
+/** Titre de la notification : l'iPhone affiche déjà « Coco » (nom de l'app) au-dessus. */
+export const NOTIFY_TITLE = 'Quiz du jour prêt 🪙';
+
 export const NOTIFY_TEXTS: readonly string[] = [
-  'Op op op ! Le quiz du jour t’attend 🪙',
-  'Coco a fait chauffer 5 questions. Encore tièdes 🪙',
+  'Op op op ! 5 questions toutes fraîches.',
+  'Coco a fait chauffer 5 questions. Encore tièdes.',
   'Ta pièce du jour brille déjà. Viens la chercher !',
   'Debout la tête ! 5 questions et tu retournes à ta vie.',
   'Coco s’ennuie. Viens jouer, c’est 2 minutes chrono.',
   'Nouvelle pièce sur la route. Elle porte ton nom (presque).',
   'Pas de pression… mais Coco a déjà mis ses chaussures.',
   'Le quiz est servi. Café en option ☕',
-  'Une pièce de plus ou un caillou de plus ? À toi de voir 🪙',
+  'Une pièce de plus ou un caillou de plus ? À toi de voir.',
   'Coco a révisé toute la nuit. À ton tour !',
 ];
 

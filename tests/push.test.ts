@@ -4,11 +4,13 @@ import {
   isNotifyHour,
   notificationText,
   NOTIFY_TEXTS,
+  NOTIFY_TITLE,
 } from '../src/lib/core/push';
 
 describe('notificationText', () => {
   it('propose 10 textes', () => {
     expect(NOTIFY_TEXTS).toHaveLength(10);
+    expect(NOTIFY_TITLE).not.toMatch(/coco/i);
   });
   it('est déterministe et change d’un jour à l’autre', () => {
     expect(notificationText('2026-12-15')).toBe(notificationText('2026-12-15'));
