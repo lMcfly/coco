@@ -2,9 +2,9 @@ name: generate
 
 # Questions du jour, chaque matin (prêtes vers 8h30 Paris, été comme hiver).
 # Auth : abonnement Claude via CLAUDE_CODE_OAUTH_TOKEN. JAMAIS de ANTHROPIC_API_KEY.
+# Planification désactivée : la génération passe par une tâche planifiée Claude Code
+# (prompts/daily-session.md). Garder ce workflow en secours, lancé à la main.
 on:
-  schedule:
-    - cron: '17 5 * * *' # 6h17 Paris l'hiver, 7h17 l'été (le cron GitHub peut prendre du retard)
   workflow_dispatch:
     inputs:
       date:
