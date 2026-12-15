@@ -59,5 +59,12 @@ export default defineConfig({
   test: {
     include: ['tests/**/*.test.ts', 'src/**/*.test.ts'],
     environment: 'node',
+    coverage: {
+      provider: 'v8',
+      // La logique pure doit rester testée à 100 % (CLAUDE.md).
+      include: ['src/lib/core/**/*.ts'],
+      thresholds: { statements: 100, branches: 100, functions: 100, lines: 100 },
+      reporter: ['text-summary'],
+    },
   },
 });

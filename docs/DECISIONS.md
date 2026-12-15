@@ -2,6 +2,10 @@
 
 > Choix déjà tranchés. Ne pas les rediscuter sans raison nouvelle. Plus récent en haut.
 
+### 2026-12-15 — Dates et couverture
+- **Choix** : jours = chaînes `AAAA-MM-JJ` calculées via `Intl` (Europe/Paris) ; arithmétique en jours UTC purs (insensible à l'heure d'été) ; aucune lib de dates. `npm test` = Vitest + couverture v8 avec seuil 100 % sur `src/lib/core/`.
+- **Rejeté** : date-fns-tz / Temporal polyfill (poids inutile pour ce besoin).
+
 ### 2026-12-15 — Tokens et thèmes
 - **Choix** : thème appliqué par `data-theme` sur <html> ; police système arrondie (`ui-rounded`, aucun fichier de police à charger) ; contrastes vérifiés par test sur `tokens.css` (source unique).
 - **Rejeté** : police web auto-hébergée (poids en plus, gain faible).

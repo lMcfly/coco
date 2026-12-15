@@ -4,7 +4,7 @@
 Construire la v1 de Coco en suivant le plan ci-dessous, étape par étape.
 
 ## Prochaine étape
-- [ ] Étape 1.1 — `core/dates.ts` (fuseau Paris, jours du mois)
+- [ ] Étape 1.2 — `schema/question.ts` (zod) + fichiers d'exemple (format JSON à valider avec l'utilisateur)
 
 ## Plan de développement
 Chaque étape se termine par : check + tests + build OK → commit + push → PROGRESS à jour.
@@ -17,7 +17,7 @@ Une étape = idéalement une session.
 - [x] 0.4 `styles/tokens.css` : palette de base + palettes des 6 thèmes, typo, rayons, durées
 
 ### Phase 1 — Cœur logique (100 % testé)
-- [ ] 1.1 `core/dates.ts` (fuseau Paris, jours du mois)
+- [x] 1.1 `core/dates.ts` (fuseau Paris, jours du mois)
 - [ ] 1.2 `schema/question.ts` (zod) + fichiers d'exemple dans `public/questions/`
 - [ ] 1.3 `core/quiz.ts` (déroulé, score)
 - [ ] 1.4 `core/road.ts` + `core/repair.ts` (statuts des pièces, règle des 7 jours)
@@ -68,6 +68,7 @@ Une étape = idéalement une session.
 - 0.2 : `.github/workflows/deploy.yml` (check + lint + test + build → Pages, base via `configure-pages`). Site : https://lmcfly.github.io/coco/
 - 0.3 : PWA (vite-plugin-pwa, autoUpdate) ; icône Coco SVG maison → PNG via `npm run icons` ; JSON questions/données en NetworkFirst. Vérifié : installable, SW actif, 0 erreur (Chromium).
 - 0.4 : `src/styles/tokens.css` (base + 6 thèmes via `data-theme` sur <html>, Pop = seul thème sombre), `core/contrast.ts` ; `tests/tokens.test.ts` vérifie contrastes ≥ 4.5 (texte) / ≥ 3 (accent), durées 150–400 ms, cible 44 px. Aperçu : `docs/palettes.png`.
+- 1.1 : `core/dates.ts` (todayKey Paris, isParisTimeReached, addDays, daysBetween, datesOfMonth, addMonths, validation des clés). `npm test` impose 100 % de couverture sur `src/lib/core/`. Relu par `relecteur` (OK, points mineurs corrigés).
 
 ## Bugs connus
 -
@@ -84,4 +85,4 @@ Une étape = idéalement une session.
 
 ## Dernière session
 - Date : 2026-12-15
-- Résumé : kit découpé en fichiers ; Phase 0 terminée (0.1 à 0.4) ; repo relié à github.com/lMcfly/coco.
+- Résumé : kit découpé en fichiers ; Phase 0 terminée ; 1.1 faite ; repo relié à github.com/lMcfly/coco.
