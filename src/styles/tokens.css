@@ -1,0 +1,172 @@
+/*
+ * Tokens de design de Coco : SEUL endroit où vivent couleurs, typo, rayons, ombres, durées.
+ * Thème actif : attribut `data-theme` sur <html> (anglais, finance, culture, histoire-geo,
+ * francais, pop). Sans attribut : palette de base.
+ * Contraste texte ≥ 4.5:1 vérifié par tests/tokens.test.ts — toute nouvelle couleur de
+ * texte doit y passer.
+ */
+
+:root {
+  /* — Pièce (Coco, route) : communes à tous les thèmes — */
+  --coin-gold-light: #ffe27a;
+  --coin-gold: #f7c331;
+  --coin-gold-deep: #e09a12;
+  --coin-rim: #b8740a;
+  --coin-ink: #3b2410;
+  --coin-cheek: #ff8a8a;
+  --coin-cracked: #c9a25a;
+  --coin-locked: #c9c6bf;
+  --coin-lost: #a29f98;
+
+  /* — Retours de réponse (doux) — */
+  --c-success: #1e7a46;
+  --c-success-bg: #dff5e7;
+  --c-error: #b3261e;
+  --c-error-bg: #fde4e1;
+  --c-streak: #e08a00;
+
+  /* — Palette de base (aussi utilisée par l'onboarding) — */
+  --c-bg: #fff8e7;
+  --c-surface: #ffffff;
+  --c-text: #2e2214;
+  --c-text-soft: #6b5843;
+  --c-accent: #9a5a00;
+  --c-accent-text: #ffffff;
+  --c-decor: #f5b301;
+  --c-decor-soft: #fde9b0;
+  --c-overlay: rgb(30 20 10 / 45%);
+
+  /* — Typographie — */
+  --font-ui: ui-rounded, 'SF Pro Rounded', 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  --font-num: ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-md: 1.0625rem;
+  --fs-lg: 1.3125rem;
+  --fs-xl: 1.75rem;
+  --fs-2xl: 2.5rem;
+  --fw-regular: 500;
+  --fw-bold: 750;
+  --lh-tight: 1.2;
+  --lh-text: 1.45;
+
+  /* — Espacements (base 4 px) — */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+
+  /* — Formes — */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  --tap-min: 44px;
+
+  /* — Ombres (chaudes, jamais noires) — */
+  --shadow-sm: 0 1px 2px rgb(60 40 10 / 10%), 0 2px 6px rgb(60 40 10 / 8%);
+  --shadow-md: 0 4px 14px rgb(60 40 10 / 14%);
+  --shadow-lg: 0 10px 30px rgb(60 40 10 / 18%);
+  --shadow-press: 0 2px 0 rgb(60 40 10 / 22%);
+
+  /* — Mouvement : 150–400 ms — */
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 400ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  color-scheme: light;
+}
+
+/* Anglais : bleu marine, rouge bus, gris pluie. */
+[data-theme='anglais'] {
+  --c-bg: #f1f4fa;
+  --c-surface: #ffffff;
+  --c-text: #14213d;
+  --c-text-soft: #46526b;
+  --c-accent: #c8102e;
+  --c-accent-text: #ffffff;
+  --c-decor: #1d3a8a;
+  --c-decor-soft: #d6def0;
+}
+
+/* Finance – Banque : vert sapin, or des lingots. */
+[data-theme='finance'] {
+  --c-bg: #eef6f1;
+  --c-surface: #ffffff;
+  --c-text: #0f2e24;
+  --c-text-soft: #3f5a50;
+  --c-accent: #0b7a4b;
+  --c-accent-text: #ffffff;
+  --c-decor: #c9a227;
+  --c-decor-soft: #d3eadc;
+}
+
+/* Culture G : violet curieux, jaune ampoule. */
+[data-theme='culture'] {
+  --c-bg: #f5f1fd;
+  --c-surface: #ffffff;
+  --c-text: #2a1b4a;
+  --c-text-soft: #5a4d75;
+  --c-accent: #6a3fc8;
+  --c-accent-text: #ffffff;
+  --c-decor: #f2b705;
+  --c-decor-soft: #e4dbf7;
+}
+
+/* Histoire – Géo : parchemin, brique, vert carte. */
+[data-theme='histoire-geo'] {
+  --c-bg: #f8f0e0;
+  --c-surface: #fffbf2;
+  --c-text: #3a2614;
+  --c-text-soft: #6a5038;
+  --c-accent: #9a4a1c;
+  --c-accent-text: #ffffff;
+  --c-decor: #5c7a3a;
+  --c-decor-soft: #ead9b8;
+}
+
+/* Français : papier rosé, encre bordeaux, bleu plume. */
+[data-theme='francais'] {
+  --c-bg: #fbf3f0;
+  --c-surface: #ffffff;
+  --c-text: #2b1a26;
+  --c-text-soft: #5e4a58;
+  --c-accent: #8c2f5c;
+  --c-accent-text: #ffffff;
+  --c-decor: #2b3f9e;
+  --c-decor-soft: #f1dbe3;
+}
+
+/* Pop Culture : nuit néon, rose et turquoise. Seul thème sombre. */
+[data-theme='pop'] {
+  --c-bg: #1b1530;
+  --c-surface: #2a2148;
+  --c-text: #f6f2ff;
+  --c-text-soft: #c3b8e0;
+  --c-accent: #ff5c9f;
+  --c-accent-text: #1b1530;
+  --c-decor: #3de0d0;
+  --c-decor-soft: #352a5c;
+  --c-overlay: rgb(5 2 15 / 60%);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 30%), 0 2px 6px rgb(0 0 0 / 25%);
+  --shadow-md: 0 4px 14px rgb(0 0 0 / 35%);
+  --shadow-lg: 0 10px 30px rgb(0 0 0 / 45%);
+  --shadow-press: 0 2px 0 rgb(0 0 0 / 40%);
+
+  color-scheme: dark;
+}
+
+/* Mouvement réduit : les animations deviennent quasi instantanées. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 1ms;
+    --dur-base: 1ms;
+    --dur-slow: 1ms;
+  }
+}

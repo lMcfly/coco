@@ -2,6 +2,10 @@
 
 > Choix déjà tranchés. Ne pas les rediscuter sans raison nouvelle. Plus récent en haut.
 
+### 2026-12-15 — Tokens et thèmes
+- **Choix** : thème appliqué par `data-theme` sur <html> ; police système arrondie (`ui-rounded`, aucun fichier de police à charger) ; contrastes vérifiés par test sur `tokens.css` (source unique).
+- **Rejeté** : police web auto-hébergée (poids en plus, gain faible).
+
 ### 2026-12-15 — PWA : mise à jour et cache
 - **Choix** : `registerType: autoUpdate` (pas de bouton « mettre à jour ») ; app précachée ; `questions/` et `data/` en NetworkFirst (timeout 5 s, 45 jours max) pour toujours avoir les questions du jour en ligne et rester utilisable hors ligne sur les jours déjà vus. Icônes générées par `@vite-pwa/assets-generator` (dev) depuis `public/icons/coco.svg`.
 

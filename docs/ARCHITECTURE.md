@@ -33,7 +33,7 @@ public/
   icons/               icônes PWA
 src/
   lib/core/            LOGIQUE PURE, testée : quiz.ts, road.ts, repair.ts,
-                       themes.ts, streak.ts, dates.ts (fuseau Europe/Paris)
+                       themes.ts, streak.ts, dates.ts (fuseau Europe/Paris), contrast.ts
   lib/storage/         progress.ts (localStorage + versions + migrations), backup.ts
   lib/data/            questions.ts (fetch + validation zod côté client)
   lib/schema/          question.ts (schéma zod PARTAGÉ app + scripts)
@@ -43,8 +43,10 @@ src/
     quiz/              Question.svelte, Feedback.svelte, Result.svelte
     common/            Button, Sheet, Toast…
   routes/ (ou pages/)  Home, Quiz, Onboarding, Settings, Archive
-  styles/              tokens.css (couleurs par thème, rayons, ombres, durées)
-tests/                 miroir de src/lib/core + scripts
+  styles/              tokens.css (couleurs par thème via data-theme, rayons, ombres,
+                       durées), global.css (reset + reduced-motion)
+tests/                 miroir de src/lib/core + scripts (+ tokens.test.ts) ; typés via
+                       tsconfig.node.json (types Node)
 ```
 
 ## Format d'un fichier de questions (`public/questions/2026-12-15.json`)

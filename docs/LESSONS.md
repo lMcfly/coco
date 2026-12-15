@@ -11,4 +11,4 @@
 - [données] Changer le format de stockage sans migration efface la progression → toujours versionner + migrer.
 
 ## Apprises en cours de route
--
+- [ts] Les tests utilisent `node:*` → ils sont typés par tsconfig.node.json, pas par tsconfig.json (app sans types Node).
