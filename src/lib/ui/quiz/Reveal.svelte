@@ -3,7 +3,7 @@
   import { onMount } from 'svelte';
   import { fade, fly } from 'svelte/transition';
   import type { ThemeId } from '../../core/themes';
-  import type { Illustration } from '../../core/illustration';
+  import { IMG_SIZES, isTall, srcsetFor, type Illustration } from '../../core/illustration';
   import { fetchIllustration } from '../../data/illustration';
   import type { Question } from '../../schema/question';
   import Coco from '../coco/Coco.svelte';
@@ -29,11 +29,19 @@
   let ill = $state<Illustration | null>(null);
   let status = $state<'loading' | 'ready' | 'none'>('loading');
   let imgLoaded = $state(false);
+  let tall = $state(false);
 
   onMount(async () => {
-    ill = await fetchIllustration(question.wiki);
+    ill = await fetchIllustration(question.wiki, question.choices[question.answer]);
     status = ill?.image ? 'ready' : 'none';
+    if (ill?.image) tall = isTall(ill.image.width, ill.image.height);
   });
+
+  function loaded(e: Event) {
+    const img = e.currentTarget as HTMLImageElement;
+    tall = isTall(img.naturalWidth, img.naturalHeight);
+    imgLoaded = true;
+  }
 </script>
 
 <div class="backdrop" transition:fade={{ duration: ms(DUR.base) }} aria-hidden="true"></div>
@@ -53,14 +61,29 @@
       </div>
     </header>
 
-    <figure class:loaded={imgLoaded}>
+    <figure class:loaded={imgLoaded} class:tall>
       {#if status === 'ready' && ill?.image}
+        {@const srcset = srcsetFor(ill.image.src, ill.image.maxWidth)}
+        {#if tall}
+          <img
+            class="blur"
+            src={ill.image.src}
+            {srcset}
+            sizes={IMG_SIZES}
+            alt=""
+            aria-hidden="true"
+          />
+        {/if}
         <img
+          class="photo"
           src={ill.image.src}
-          width={ill.image.width}
-          height={ill.image.height}
+          {srcset}
+          sizes={IMG_SIZES}
+          width={ill.image.width || undefined}
+          height={ill.image.height || undefined}
           alt={ill.title}
-          onload={() => (imgLoaded = true)}
+          decoding="async"
+          onload={loaded}
           onerror={() => (status = 'none')}
         />
         <figcaption>
@@ -204,6 +227,18 @@
   }
   .loaded img {
     opacity: 1;
+  }
+  /* Photo en hauteur : entière, posée sur un fond flou d'elle-même (pas de visage coupé). */
+  .tall .photo {
+    object-fit: contain;
+  }
+  .blur {
+    object-fit: cover;
+    filter: blur(22px) saturate(1.3);
+    transform: scale(1.15);
+  }
+  .loaded .blur {
+    opacity: 0.75;
   }
   figcaption {
     position: absolute;

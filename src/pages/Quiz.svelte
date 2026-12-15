@@ -52,7 +52,10 @@
   onDestroy(() => setBusy(false));
 
   const current = $derived(quiz ? questions[quiz.index] : undefined);
-  $effect(() => preloadIllustration(current?.wiki));
+  // Toutes les photos du jour se chargent dès le début (déjà prêtes au moment des réponses).
+  $effect(() => {
+    questions.forEach((q) => preloadIllustration(q.wiki, q.choices[q.answer]));
+  });
   const correct = $derived(quiz ? isCurrentCorrect(quiz) : null);
   const picked = $derived(quiz?.phase === 'feedback' ? (quiz.picks[quiz.index] ?? null) : null);
   const isLast = $derived(quiz ? quiz.index === quiz.key.length - 1 : false);

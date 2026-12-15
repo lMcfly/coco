@@ -1,0 +1,33 @@
+name: illustrations
+
+# Contrôle informatif : chaque question à venir a-t-elle une photo Wikipédia ?
+# (Les serveurs GitHub accèdent à Wikipédia ; rapport dans le résumé du run.)
+on:
+  workflow_dispatch:
+    inputs:
+      from:
+        description: 'Date de départ (AAAA-MM-JJ), vide = aujourd’hui'
+        type: string
+        default: ''
+  push:
+    branches: [main]
+    paths: ['public/questions/**']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Vérifier
+        env:
+          FROM: ${{ inputs.from }}
+        run: npx tsx scripts/check-illustrations.ts $FROM

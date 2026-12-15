@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import {
+  candidateTitles,
   fileDescriptionUrl,
+  isTall,
+  mediaListUrl,
+  parseMediaList,
+  srcsetFor,
+  thumbAt,
   parseSummary,
   shortExtract,
   summaryUrl,
@@ -62,6 +68,7 @@ describe('parseSummary', () => {
       width: THUMB_WIDTH,
       height: 720,
       fileUrl: 'https://commons.wikimedia.org/wiki/File:Abbey.jpg',
+      maxWidth: 3000,
     });
     expect(ill?.pageUrl).toContain('Abbey_Road');
     expect(ill?.extract).toContain('Beatles');
@@ -72,6 +79,8 @@ describe('parseSummary', () => {
   });
   it('garde l’image si la vignette est absente ou atypique', () => {
     expect(parseSummary(summary({ thumbnail: undefined }))?.image?.width).toBe(3000);
+    const thumbOnly = parseSummary(summary({ originalimage: undefined }))?.image;
+    expect(thumbOnly?.maxWidth).toBe(THUMB_WIDTH);
     const odd = { source: `${UP}/4/42/Abbey.jpg`, width: 320, height: 240 };
     expect(parseSummary(summary({ thumbnail: odd, originalimage: undefined }))?.image?.width).toBe(
       320,
@@ -98,5 +107,68 @@ describe('parseSummary', () => {
     expect(parseSummary(summary({ title: 5 }))).toBeNull();
     expect(parseSummary(null)).toBeNull();
     expect(parseSummary('x')).toBeNull();
+  });
+});
+
+const T = `${UP}/thumb/4/42/Abbey.jpg/320px-Abbey.jpg`;
+
+describe('tailles d’image', () => {
+  it('vignette à une largeur donnée', () => {
+    expect(thumbAt(T, 500)).toBe(`${UP}/thumb/4/42/Abbey.jpg/500px-Abbey.jpg`);
+    expect(thumbAt(`${UP}/4/42/Abbey.jpg`, 500)).toBeNull();
+  });
+  it('srcset limité à la taille de l’original', () => {
+    expect(srcsetFor(T, 1000)).toBe(
+      `${UP}/thumb/4/42/Abbey.jpg/500px-Abbey.jpg 500w, ${UP}/thumb/4/42/Abbey.jpg/960px-Abbey.jpg 960w`,
+    );
+    expect(srcsetFor(T, 0)).toBe('');
+    expect(srcsetFor(`${UP}/4/42/Abbey.jpg`, 3000)).toBe('');
+  });
+  it('photo en hauteur', () => {
+    expect(isTall(600, 900)).toBe(true);
+    expect(isTall(900, 600)).toBe(false);
+    expect(isTall(0, 0)).toBe(false);
+  });
+});
+
+describe('plan B', () => {
+  it('URL de la galerie', () => {
+    expect(mediaListUrl('Abbey Road')).toBe(
+      'https://fr.wikipedia.org/api/rest_v1/page/media-list/Abbey_Road',
+    );
+  });
+  it('prend la plus grande version de la première photo de galerie', () => {
+    const item = (over: Record<string, unknown>) => ({
+      type: 'image',
+      showInGallery: true,
+      srcset: [{ src: '//upload.wikimedia.org/a/320px-x.jpg' }, { src: T }],
+      ...over,
+    });
+    const data = {
+      items: [
+        item({ type: 'video' }),
+        item({ showInGallery: false }),
+        item({ srcset: 'x' }),
+        item({ srcset: [{ src: 3 }] }),
+        item({ srcset: [{ src: 'https://evil.example/x.jpg' }] }),
+        item({ srcset: [{ src: '//upload.wikimedia.org/wikipedia/commons/4/42/Abbey.jpg' }] }),
+      ],
+    };
+    expect(parseMediaList(data)).toEqual({
+      src: `${UP}/4/42/Abbey.jpg`,
+      width: 0,
+      height: 0,
+      fileUrl: 'https://commons.wikimedia.org/wiki/File:Abbey.jpg',
+      maxWidth: 0,
+    });
+    expect(parseMediaList({ items: [item({})] })?.src).toBe(T);
+    expect(parseMediaList({ items: [] })).toBeNull();
+    expect(parseMediaList(null)).toBeNull();
+  });
+  it('titres à essayer : wiki puis réponse, sans doublon ni nombre', () => {
+    expect(candidateTitles('Abbey Road', 'The Beatles')).toEqual(['Abbey Road', 'The Beatles']);
+    expect(candidateTitles('Abbey Road', 'Abbey Road')).toEqual(['Abbey Road']);
+    expect(candidateTitles(undefined, '1969')).toEqual([]);
+    expect(candidateTitles(' ', 'x'.repeat(61))).toEqual([]);
   });
 });

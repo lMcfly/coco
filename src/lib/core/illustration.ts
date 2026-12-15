@@ -12,7 +12,8 @@ export interface Illustration {
   title: string;
   extract: string;
   pageUrl: string;
-  image: { src: string; width: number; height: number; fileUrl: string } | null;
+  /** `maxWidth` : largeur de l'original (0 = pas de vignettes à d'autres tailles). */
+  image: { src: string; width: number; height: number; fileUrl: string; maxWidth: number } | null;
 }
 
 /** URL de l'API pour un titre d'article (« Abbey Road » → …/Abbey_Road). */
@@ -55,21 +56,24 @@ function readPic(value: unknown): { source: string; width: number; height: numbe
   return { source: pic.source, width: pic.width, height: pic.height };
 }
 
+function plain(pic: NonNullable<ReturnType<typeof readPic>>) {
+  return { src: pic.source, width: pic.width, height: pic.height, maxWidth: 0 };
+}
+
 /** Image affichée : vignette agrandie à THUMB_WIDTH, ou l'original s'il est plus petit. */
 function pickImage(original: ReturnType<typeof readPic>, thumb: ReturnType<typeof readPic>) {
   const base = original ?? thumb;
   if (!base) return null;
   const fileUrl = fileDescriptionUrl(base.source);
-  if (original && original.width <= THUMB_WIDTH)
-    return { src: original.source, width: original.width, height: original.height, fileUrl };
-  if (!thumb || !/\/\d+px-/.test(thumb.source))
-    return { src: base.source, width: base.width, height: base.height, fileUrl };
-  const ratio = thumb.height / thumb.width;
+  if (original && original.width <= THUMB_WIDTH) return { ...plain(original), fileUrl };
+  const sized = thumb && thumbAt(thumb.source, THUMB_WIDTH);
+  if (!thumb || !sized) return { ...plain(base), fileUrl };
   return {
-    src: thumb.source.replace(/\/\d+px-/, `/${THUMB_WIDTH}px-`),
+    src: sized,
     width: THUMB_WIDTH,
-    height: Math.round(THUMB_WIDTH * ratio),
+    height: Math.round((THUMB_WIDTH * thumb.height) / thumb.width),
     fileUrl,
+    maxWidth: original?.width ?? THUMB_WIDTH,
   };
 }
 
@@ -86,4 +90,60 @@ export function parseSummary(data: unknown): Illustration | null {
     pageUrl,
     image: pickImage(readPic(d.originalimage), readPic(d.thumbnail)),
   };
+}
+
+/* ---------- Plan B : autres photos de l'article, autres titres ---------- */
+
+export const WIKI_MEDIA_URL = 'https://fr.wikipedia.org/api/rest_v1/page/media-list/';
+/** Largeurs standard de Wikimedia (vignettes déjà prêtes côté serveur). */
+export const SRCSET_WIDTHS = [500, 960, 1280] as const;
+
+export function mediaListUrl(title: string): string {
+  return WIKI_MEDIA_URL + encodeURIComponent(title.trim().replace(/ /g, '_'));
+}
+
+/** Vignette Wikimedia à une largeur donnée (null si l'URL n'est pas une vignette). */
+export function thumbAt(src: string, width: number): string | null {
+  return /\/\d+px-/.test(src) ? src.replace(/\/\d+px-/, `/${width}px-`) : null;
+}
+
+/** Place prise par la photo : toute la largeur du téléphone, 600 px au plus. */
+export const IMG_SIZES = '(max-width: 640px) 100vw, 600px';
+
+/** `srcset` adapté à l'écran : le téléphone choisit la taille utile (nette sans gaspiller). */
+export function srcsetFor(src: string, maxWidth: number): string {
+  if (maxWidth <= 0 || !thumbAt(src, 1)) return '';
+  return SRCSET_WIDTHS.filter((w) => w <= maxWidth)
+    .map((w) => `${thumbAt(src, w)} ${w}w`)
+    .join(', ');
+}
+
+type MediaItem = { type?: unknown; showInGallery?: unknown; srcset?: unknown; title?: unknown };
+
+/** Première photo de galerie d'un article (`page/media-list`), ou null. */
+export function parseMediaList(data: unknown): Illustration['image'] {
+  const items = (data as { items?: unknown } | null)?.items;
+  if (!Array.isArray(items)) return null;
+  for (const raw of items as MediaItem[]) {
+    if (raw.type !== 'image' || raw.showInGallery !== true || !Array.isArray(raw.srcset)) continue;
+    const last = (raw.srcset.at(-1) as { src?: unknown } | undefined)?.src;
+    if (typeof last !== 'string') continue;
+    const src = last.startsWith('//') ? `https:${last}` : last;
+    if (!src.startsWith('https://upload.wikimedia.org/')) continue;
+    return { src, width: 0, height: 0, fileUrl: fileDescriptionUrl(src), maxWidth: 0 };
+  }
+  return null;
+}
+
+/** Titres à essayer, dans l'ordre : `wiki` de la question, puis le texte de la bonne réponse. */
+export function candidateTitles(wiki: string | undefined, answer: string | undefined): string[] {
+  const titles = [wiki, answer]
+    .map((t) => t?.trim() ?? '')
+    .filter((t) => t.length >= 2 && t.length <= 60 && !/^[\d\s.,%€$-]+$/.test(t));
+  return [...new Set(titles)];
+}
+
+/** Photo en hauteur (portrait, affiche) : affichée entière sur fond flou plutôt que rognée. */
+export function isTall(width: number, height: number): boolean {
+  return width > 0 && height / width > 0.85;
 }
