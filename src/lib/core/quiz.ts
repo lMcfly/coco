@@ -83,3 +83,17 @@ export function quizResult(state: QuizState): QuizResult | null {
   const score = currentScore(state);
   return { score, total: state.key.length, won: isWinningScore(score) };
 }
+
+/** Une case par question : juste (true), fausse (false) ou pas encore répondue (null). */
+export function answerTrail(state: QuizState): (boolean | null)[] {
+  return state.key.map((answer, i) => (i < state.picks.length ? state.picks[i] === answer : null));
+}
+
+/** Bonnes réponses d'affilée, en finissant par la dernière réponse donnée. */
+export function comboOf(state: QuizState): number {
+  let combo = 0;
+  for (let i = state.picks.length - 1; i >= 0 && state.picks[i] === state.key[i]; i -= 1) {
+    combo += 1;
+  }
+  return combo;
+}

@@ -91,27 +91,6 @@
         <path class="seam" d="M32 26 L44 40 L37 50 L53 61 L47 76" />
       {/if}
     </g>
-
-    {#if coin.status === 'won' && !coin.repaired}
-      <g class="emblem">
-        <circle cx="82" cy="20" r="11" fill="#fff" />
-        <path
-          d="M82 12.5 l2.3 4.8 5.2 .7 -3.8 3.6 .9 5.2 -4.6 -2.5 -4.6 2.5 .9 -5.2 -3.8 -3.6 5.2 -.7 Z"
-          fill="#f2a20c"
-        />
-      </g>
-    {:else if coin.status === 'locked'}
-      <g class="emblem">
-        <circle cx="82" cy="20" r="10" fill="rgb(255 255 255 / 85%)" />
-        <path
-          d="M77.5 19 h9 v7 h-9 Z M79.5 19 v-2.5 a2.5 2.5 0 0 1 5 0 v2.5"
-          fill="none"
-          stroke="#6b6f7b"
-          stroke-width="2"
-          stroke-linejoin="round"
-        />
-      </g>
-    {/if}
   </svg>
   {#if celebrate}<Burst />{/if}
   {#if coin.repairable && daysLeft !== null}
@@ -198,9 +177,6 @@
     stroke-width: 3;
     stroke-linejoin: round;
     filter: drop-shadow(0 0 3px #ffd84a);
-  }
-  .emblem {
-    filter: drop-shadow(0 2px 2px rgb(0 0 0 / 22%));
   }
   .today .token {
     animation: bob 2.2s var(--ease-in-out) infinite;

@@ -72,7 +72,9 @@
     display: grid;
     gap: var(--sp-4);
   }
+  /* Carte question en relief, avec un liseré du thème en haut. */
   .qbox {
+    position: relative;
     display: grid;
     justify-items: center;
     gap: var(--sp-3);
@@ -80,10 +82,19 @@
     border-radius: var(--radius-lg);
     background: var(--surface-raised);
     text-align: center;
+    overflow: hidden;
     box-shadow:
       inset 0 1px 0 var(--c-sheen),
       0 0 0 1px var(--c-hairline),
+      0 6px 0 color-mix(in srgb, var(--c-decor-soft) 70%, var(--c-text) 16%),
       var(--shadow-md);
+  }
+  .qbox::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 6px;
+    background: linear-gradient(90deg, var(--c-accent), var(--c-decor));
   }
   .chip {
     padding: 2px var(--sp-3);
@@ -140,16 +151,21 @@
     box-shadow:
       inset 0 1px 0 var(--c-sheen),
       0 0 0 1px var(--c-hairline),
-      0 3px 0 color-mix(in srgb, var(--c-decor-soft) 80%, var(--c-text) 8%),
-      var(--shadow-sm);
+      0 5px 0 color-mix(in srgb, var(--c-decor-soft) 70%, var(--c-text) 16%),
+      0 8px 14px rgb(0 0 0 / 10%);
     transition:
       transform var(--dur-fast) var(--ease-out),
       background var(--dur-base),
       opacity var(--dur-base),
       box-shadow var(--dur-base);
   }
+  /* Bouton en relief : on l'enfonce vraiment (la tranche disparaît). */
   .choice:active:not(:disabled) {
-    transform: translateY(2px) scale(0.99);
+    transform: translateY(4px);
+    box-shadow:
+      inset 0 1px 0 var(--c-sheen),
+      0 0 0 1px var(--c-hairline),
+      0 1px 0 color-mix(in srgb, var(--c-decor-soft) 70%, var(--c-text) 16%);
   }
   .letter {
     position: absolute;

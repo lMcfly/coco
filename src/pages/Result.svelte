@@ -15,6 +15,7 @@
   import { DUR, haptic, ms } from '../lib/ui/motion';
   import Chest from '../lib/ui/road/Chest.svelte';
   import Coin from '../lib/ui/road/Coin.svelte';
+  import CoinTrack from '../lib/ui/quiz/CoinTrack.svelte';
 
   let {
     date,
@@ -23,6 +24,7 @@
     repair,
     repaired,
     chest,
+    answers = [],
   }: {
     date: string;
     score: number;
@@ -30,6 +32,7 @@
     repair: boolean;
     repaired: boolean;
     chest: ChestData | null;
+    answers?: boolean[];
   } = $props();
 
   const won = $derived(isWinningScore(score));
@@ -89,17 +92,20 @@
   <main>
     <p class="score" in:scale={{ start: 0.5, duration: ms(DUR.slow) }}>
       <strong>{shown}</strong><span>/{total}</span>
+      <small>bonnes réponses</small>
     </p>
 
-    <div class="stage">
-      <div class="coin" class:flip={revealed} class:crack={revealed && !won}>
+    <div class="stage" class:won={revealed && won}>
+      <div class="coin" class:drop={revealed && !won}>
         <Coin
-          bare
           coin={revealed ? finalCoin : { ...finalCoin, status: 'today', repaired: false }}
+          celebrate={revealed && won}
         />
       </div>
-      <Coco {emotion} theme={app.theme} size={150} />
+      <Coco {emotion} theme={app.theme} size={140} />
     </div>
+
+    {#if answers.length}<CoinTrack results={answers} size={26} stagger />{/if}
 
     <Bubble text={phrase} />
 
@@ -147,14 +153,41 @@
     align-items: flex-end;
     gap: var(--sp-3);
   }
+  .score small {
+    display: block;
+    margin-top: var(--sp-1);
+    color: var(--c-text-soft);
+    font-family: var(--font-ui);
+    font-size: var(--fs-sm);
+  }
+  .stage {
+    position: relative;
+  }
+  /* Halo doré, discret, derrière la pièce gagnée. */
+  .stage::before {
+    content: '';
+    position: absolute;
+    left: 18%;
+    top: 50%;
+    width: 220px;
+    height: 220px;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(255 214 80 / 45%), transparent 65%);
+    opacity: 0;
+    transition: opacity var(--dur-slow) var(--ease-out);
+    pointer-events: none;
+  }
+  .stage.won::before {
+    opacity: 1;
+  }
   .coin {
+    position: relative;
     transform: scale(1.3);
-    transition: transform var(--dur-slow) var(--ease-bounce);
+    transform-origin: 50% 100%;
+    margin: 0 var(--sp-3) 0 var(--sp-2);
   }
-  .coin.flip {
-    animation: flip 0.7s var(--ease-out);
-  }
-  .coin.crack {
+  .coin.drop {
     animation: drop 0.6s var(--ease-bounce);
   }
   .chest {
@@ -174,17 +207,6 @@
   .soft {
     color: var(--c-text-soft);
     font-size: var(--fs-sm);
-  }
-  @keyframes flip {
-    0% {
-      transform: scale(1.3) rotateY(0);
-    }
-    60% {
-      transform: scale(1.5) rotateY(540deg);
-    }
-    100% {
-      transform: scale(1.3) rotateY(720deg);
-    }
   }
   @keyframes drop {
     0% {

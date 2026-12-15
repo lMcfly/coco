@@ -9,8 +9,8 @@
 
   /**
    * Décor du thème, en deux plans :
-   * - au fond, un paysage doux (collines, bulles de lumière) qui défile plus lentement (parallaxe) ;
-   * - au sol, des objets 2.5D posés du côté où la route laisse de la place (`spots`).
+   * - au fond, des collines douces qui défilent plus lentement (parallaxe) ;
+   * - au sol, quelques objets 2.5D (1 toutes les 3 pièces) du côté libre de la route (`spots`).
    */
   let {
     theme,
@@ -43,14 +43,6 @@
       w: 230 + ((i * 53) % 90),
     })),
   );
-  const clouds = $derived(
-    Array.from({ length: Math.ceil(height / 300) }, (_, i) => ({
-      top: i * 300 + ((i * 71) % 120),
-      left: (i * 41) % 80,
-      w: 70 + ((i * 29) % 60),
-      delay: (i % 5) * 1.3,
-    })),
-  );
 </script>
 
 <div class="decor" aria-hidden="true">
@@ -68,20 +60,6 @@
         <path class="front" d="M0 120 Q60 50 120 70 T200 80 V120 Z" />
       </svg>
     {/each}
-    {#each clouds as c, i (i)}
-      <svg
-        class="cloud"
-        viewBox="0 0 120 50"
-        style:top="{c.top}px"
-        style:left="{c.left}%"
-        style:width="{c.w}px"
-        style:animation-delay="{c.delay}s"
-      >
-        <path
-          d="M14 46 Q0 46 2 34 Q4 24 18 26 Q20 8 42 10 Q56 0 70 12 Q92 6 96 26 Q118 24 118 38 Q118 46 104 46 Z"
-        />
-      </svg>
-    {/each}
   </div>
 
   {#each spots as s (s.k)}
@@ -90,7 +68,7 @@
       viewBox="0 0 100 100"
       style:left="{s.x}px"
       style:top="{s.y}px"
-      style:--size="{92 + ((s.k * 7) % 20)}px"
+      style:--size="{84 + ((s.k * 7) % 12)}px"
     >
       <Item kind={s.k % KINDS} />
     </svg>
@@ -118,12 +96,6 @@
   .front {
     fill: color-mix(in srgb, var(--c-decor) 32%, var(--c-bg));
   }
-  .cloud {
-    position: absolute;
-    fill: color-mix(in srgb, var(--c-surface) 80%, transparent);
-    opacity: 0.7;
-    animation: drift 9s var(--ease-in-out) infinite alternate;
-  }
   .prop {
     position: absolute;
     width: var(--size);
@@ -131,15 +103,5 @@
     translate: -50% -60%;
     overflow: visible;
     filter: drop-shadow(0 6px 6px rgb(0 0 0 / 14%));
-  }
-  @keyframes drift {
-    to {
-      transform: translateX(24px);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .cloud {
-      animation: none;
-    }
   }
 </style>

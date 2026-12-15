@@ -59,16 +59,16 @@
   const litPath = $derived(reached > 0 ? smoothPath(points.slice(0, reached + 1)) : '');
   /** Étincelles entre les pièces atteintes, en quinconce de part et d'autre du pavé. */
   const sparks = $derived(
-    points.slice(0, Math.max(0, reached)).map((p, j) => {
+    points.slice(0, Math.max(0, reached)).flatMap((p, j) => {
       const q = points[j + 1]!;
-      return { x: (p.x + q.x) / 2 + (j % 2 ? 11 : -11), y: (p.y + q.y) / 2 };
+      return j % 3 === 0 ? [{ x: (p.x + q.x) / 2 + (j % 2 ? 11 : -11), y: (p.y + q.y) / 2 }] : [];
     }),
   );
   /** Places du décor : entre deux pièces, du côté libre de la route (pas sous un coffre). */
   const decorSpots = $derived(
     points.flatMap((p, i) => {
       const q = points[i + 1];
-      if (!q || (i + 1) % 7 === 0) return [];
+      if (!q || i % 3 !== 1 || (i + 1) % 7 === 0) return []; // sobre : 1 objet / 3 pièces
       const roadX = (p.x + q.x) / 2;
       const jitter = (((i * 37) % 5) - 2) * 7; // décalage régulier mais irrégulier à l'œil
       const x = (roadX > width / 2 ? width * 0.15 : width * 0.85) + jitter;

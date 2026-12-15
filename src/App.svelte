@@ -25,6 +25,9 @@
     if (DevPage) return;
     if (app.theme) document.documentElement.dataset.theme = app.theme;
     else delete document.documentElement.dataset.theme;
+    // Android : la barre du navigateur prend la couleur du fond du thème.
+    const bg = getComputedStyle(document.documentElement).getPropertyValue('--c-bg').trim();
+    if (bg) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg);
   });
 
   const screenKey = $derived(JSON.stringify(app.screen));

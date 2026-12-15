@@ -7,10 +7,11 @@
   import { buildChests } from '../lib/core/chests';
   import { monthOf } from '../lib/core/dates';
   import {
+    answerTrail,
+    comboOf,
     isCurrentCorrect,
     nextQuestion,
     pickAnswer,
-    progress,
     quizResult,
     startQuiz,
     type QuizState,
@@ -23,7 +24,7 @@
   import Sheet from '../lib/ui/common/Sheet.svelte';
   import Coco from '../lib/ui/coco/Coco.svelte';
   import { pickPhrase } from '../lib/ui/coco/phrases';
-  import ProgressBar from '../lib/ui/quiz/ProgressBar.svelte';
+  import CoinTrack from '../lib/ui/quiz/CoinTrack.svelte';
   import Reveal from '../lib/ui/quiz/Reveal.svelte';
   import QuestionCard from '../lib/ui/quiz/QuestionCard.svelte';
 
@@ -57,6 +58,7 @@
     questions.forEach((q) => preloadIllustration(q.wiki, q.choices[q.answer]));
   });
   const correct = $derived(quiz ? isCurrentCorrect(quiz) : null);
+  const combo = $derived(quiz ? comboOf(quiz) : 0);
   const picked = $derived(quiz?.phase === 'feedback' ? (quiz.picks[quiz.index] ?? null) : null);
   const isLast = $derived(quiz ? quiz.index === quiz.key.length - 1 : false);
 
@@ -68,10 +70,10 @@
     if (!quiz) return;
     quiz = nextQuestion(quiz);
     const result = quizResult(quiz);
-    if (result) finish(result.score, result.total);
+    if (result) finish(result.score, result.total, answerTrail(quiz).map(Boolean));
   }
 
-  function finish(score: number, total: number) {
+  function finish(score: number, total: number, answers: boolean[]) {
     const month = monthOf(date);
     const before = buildChests(month, buildRoad(month, app.today, app.progress.days));
     let repaired = false;
@@ -94,7 +96,7 @@
           before[i]?.status !== 'open' &&
           !app.progress.chestsSeen.includes(c.id),
       ) ?? null;
-    app.go({ name: 'result', date, score, total, repair, repaired, chest });
+    app.go({ name: 'result', date, score, total, repair, repaired, chest, answers });
   }
 </script>
 
@@ -110,8 +112,21 @@
         />
       </svg>
     </Button>
-    {#if quiz}<ProgressBar {...progress(quiz)} />{/if}
+    {#if quiz}
+      <CoinTrack
+        results={answerTrail(quiz)}
+        current={quiz.phase === 'question' ? quiz.index : -1}
+      />
+      <span class="combo" class:on={combo >= 2} aria-live="polite">
+        {#if combo >= 2}{#key combo}<span class="pop">🔥 ×{combo}</span>{/key}{/if}
+      </span>
+    {/if}
   </header>
+
+  <svg class="ground" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+    <path class="g1" d="M0 120 V60 Q90 20 190 50 T400 40 V120 Z" />
+    <path class="g2" d="M0 120 V86 Q120 56 240 80 T400 74 V120 Z" />
+  </svg>
 
   <div class="scroll body">
     {#if error}
@@ -168,6 +183,38 @@
     height: 100%;
     display: grid;
     grid-template-rows: auto 1fr;
+  }
+  .ground {
+    position: absolute;
+    inset: auto 0 0;
+    width: 100%;
+    height: 22%;
+    pointer-events: none;
+  }
+  .g1 {
+    fill: color-mix(in srgb, var(--c-decor) 14%, var(--c-bg));
+  }
+  .g2 {
+    fill: color-mix(in srgb, var(--c-decor) 24%, var(--c-bg));
+  }
+  .body {
+    position: relative;
+  }
+  .combo {
+    min-width: 56px;
+    text-align: right;
+    font-weight: var(--fw-bold);
+    color: var(--c-streak);
+  }
+  .pop {
+    display: inline-block;
+    animation: combo var(--dur-slow) var(--ease-bounce);
+  }
+  @keyframes combo {
+    from {
+      transform: scale(0.3) rotate(-20deg);
+      opacity: 0;
+    }
   }
   .peek {
     display: grid;

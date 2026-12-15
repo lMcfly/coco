@@ -27,6 +27,8 @@ export type Screen =
       repair: boolean;
       repaired: boolean;
       chest: Chest | null;
+      /** Juste / faux pour chaque question (bilan en mini-pièces). */
+      answers?: boolean[];
     }
   | { name: 'settings' }
   | { name: 'archive' }

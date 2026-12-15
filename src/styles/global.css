@@ -45,6 +45,21 @@ body {
   overflow: hidden;
 }
 
+/*
+ * iPhone (app installée) : l'app passe sous la barre d'état (« black-translucent », texte blanc).
+ * On peint cette bande dans une couleur profonde du thème : haut et bas restent cohérents.
+ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top);
+  background: var(--c-status);
+  z-index: 100;
+  pointer-events: none;
+  transition: background var(--dur-slow) var(--ease-in-out);
+}
+
 #app {
   height: 100%;
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
