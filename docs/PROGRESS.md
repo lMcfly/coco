@@ -97,7 +97,7 @@ Une étape = idéalement une session.
 - Affichage : vérifier sur iPhone/Android que le pincement ne zoome pas et que rien ne se sélectionne à l'appui long.
 
 ## Bloquants / questions ouvertes
-- BLOQUANT avant le 22/12 : la tâche planifiée « Coco — questions du jour » n'a pas le droit d'écrire sur le dépôt (testé le 15/12 : lecture OK, push refusé, `add_repo` absent dans ses sessions). L'utilisateur doit ajouter lMcfly/coco aux dépôts de la tâche : https://claude.ai/code/routines/trig_01BRZ4TQK6fq6XRaBitdpkxh
+- Tâche planifiée « Coco — questions du jour » : accès en écriture au dépôt ajouté et vérifié le 15/12 (push --dry-run OK). Première vraie génération le 22/12.
 - Hypothèse : base Vite `/coco/` (nom du repo) ; surchargeable via `BASE_PATH`.
 - Hypothèse : une pièce ratée le jour même n'est réparable qu'à partir du lendemain (un seul essai par jour, SPEC §4.5).
 - Hypothèse : jours 29–31 sans coffre (pas de bloc de 7) ; les pièces réparées comptent pour les coffres.
