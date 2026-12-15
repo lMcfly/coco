@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   buildRoad,
   coinStatus,
+  firstDay,
   monthScore,
   todayCoin,
   type DayRecords,
@@ -63,9 +64,31 @@ describe('buildRoad', () => {
   });
 
   it('changement de mois : le 1er manqué reste réparable', () => {
-    const jan = buildRoad('2027-01', '2027-01-02', {});
+    const jan = buildRoad('2027-01', '2027-01-02', { '2026-12-31': { score: 4 } });
     expect(jan[0]?.status).toBe('missed');
     expect(jan[1]?.status).toBe('today');
+  });
+});
+
+describe('arrivée du joueur (jours « off »)', () => {
+  it('firstDay', () => {
+    expect(firstDay({}, TODAY)).toBe(TODAY);
+    expect(firstDay({ '2026-12-10': { score: 1 }, '2026-12-12': { score: 5 } }, TODAY)).toBe(
+      '2026-12-10',
+    );
+    expect(firstDay({ '2026-12-20': { score: 5 } }, TODAY)).toBe(TODAY); // horloge incohérente
+  });
+  it('nouveau joueur : les jours d’avant sont neutres, non comptés, non réparables', () => {
+    const road = buildRoad('2026-12', TODAY, {});
+    expect(road[13]).toMatchObject({ status: 'off', repairable: false });
+    expect(road[14]?.status).toBe('today');
+    expect(monthScore(road)).toEqual({ won: 0, elapsed: 0 });
+  });
+  it('joueur arrivé le 10 : avant le 10 neutre, après compté', () => {
+    const road = buildRoad('2026-12', TODAY, { '2026-12-10': { score: 4 } });
+    expect(road[8]?.status).toBe('off');
+    expect(road[10]?.status).toBe('missed');
+    expect(monthScore(road)).toEqual({ won: 1, elapsed: 5 });
   });
 });
 
@@ -83,7 +106,8 @@ describe('monthScore', () => {
     });
   });
   it('mois passé : tous les jours comptent ; mois futur : aucun', () => {
-    expect(monthScore(buildRoad('2026-11', TODAY, {}))).toEqual({ won: 0, elapsed: 30 });
+    const old = { '2026-11-01': { score: 4 } };
+    expect(monthScore(buildRoad('2026-11', TODAY, old))).toEqual({ won: 1, elapsed: 30 });
     expect(monthScore(buildRoad('2027-01', TODAY, {}))).toEqual({ won: 0, elapsed: 0 });
   });
 });

@@ -11,7 +11,7 @@ import { ENGLISH_LEVELS, type EnglishLevel } from '../core/themes';
 import { migrateToCurrent } from './migrations';
 
 export const STORAGE_KEY = 'coco:progress';
-export const CURRENT_VERSION = 1;
+export const CURRENT_VERSION = 2;
 export const NAME_MAX_LENGTH = 30;
 
 const dateKey = z.string().refine(isDateKey, { message: 'Date invalide' });
@@ -32,6 +32,8 @@ export const progressSchema = z.strictObject({
     .nullable(),
   days: z.record(dateKey, dayRecordSchema),
   chestsSeen: z.array(z.string().min(1)),
+  /** Mois dont le récap de fin de mois a déjà été montré (v2). */
+  recapsSeen: z.array(z.string().min(1)),
   settings: z.strictObject({ notifications: z.boolean() }),
 });
 
@@ -47,6 +49,7 @@ export function emptyProgress(): Progress {
     player: null,
     days: {},
     chestsSeen: [],
+    recapsSeen: [],
     settings: { notifications: false },
   };
 }
@@ -92,6 +95,10 @@ export function recordRepair(
 
 export function markChestSeen(p: Progress, chestId: string): Progress {
   return p.chestsSeen.includes(chestId) ? p : { ...p, chestsSeen: [...p.chestsSeen, chestId] };
+}
+
+export function markRecapSeen(p: Progress, month: string): Progress {
+  return p.recapsSeen.includes(month) ? p : { ...p, recapsSeen: [...p.recapsSeen, month] };
 }
 
 export function setNotifications(p: Progress, enabled: boolean): Progress {

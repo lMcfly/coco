@@ -10,7 +10,8 @@ export type CoinStatus =
   | 'won' // gagnée (≥ 3/5, le jour même ou réparée)
   | 'failed' // ratée (< 3/5), fissurée
   | 'missed' // jour passé sans quiz, fissurée
-  | 'lost'; // fissurée depuis plus de 7 jours : grise définitivement
+  | 'lost' // fissurée depuis plus de 7 jours : grise définitivement
+  | 'off'; // avant l'arrivée du joueur : neutre, ne compte pas
 
 export interface Coin {
   readonly date: DateKey;
@@ -38,17 +39,28 @@ export function coinStatus(
   return age === 0 ? 'today' : 'missed';
 }
 
+/**
+ * Premier jour du joueur : son plus ancien jour joué, ou aujourd'hui s'il n'a rien joué.
+ * Les jours d'avant ne sont ni manqués ni réparables (un nouveau venu ne part pas en retard).
+ */
+export function firstDay(records: DayRecords, today: DateKey): DateKey {
+  const played = Object.keys(records).sort()[0];
+  return played !== undefined && played < today ? played : today;
+}
+
 /** Toutes les pièces du mois, dans l'ordre des jours. */
 export function buildRoad(month: MonthKey, today: DateKey, records: DayRecords): Coin[] {
+  const start = firstDay(records, today);
   return datesOfMonth(month).map((date) => {
     const record = records[date];
-    const status = coinStatus(date, today, record);
+    const off = date < start;
+    const status = off ? 'off' : coinStatus(date, today, record);
     return {
       date,
       day: dayOfMonth(date),
       status,
       repaired: status === 'won' && record?.repairedOn !== undefined,
-      repairable: canRepair(date, today, record),
+      repairable: !off && canRepair(date, today, record),
     };
   });
 }
@@ -63,6 +75,8 @@ export function todayCoin(road: readonly Coin[], today: DateKey): Coin | undefin
  * Jours écoulés = jours passés + aujourd'hui seulement s'il est déjà joué.
  */
 export function monthScore(road: readonly Coin[]): { won: number; elapsed: number } {
-  const counted = road.filter((c) => c.status !== 'locked' && c.status !== 'today');
+  const counted = road.filter(
+    (c) => c.status !== 'locked' && c.status !== 'today' && c.status !== 'off',
+  );
   return { won: counted.filter((c) => c.status === 'won').length, elapsed: counted.length };
 }

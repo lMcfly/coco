@@ -34,17 +34,23 @@ public/
 src/
   lib/core/            LOGIQUE PURE, testée : quiz.ts, road.ts, repair.ts,
                        themes.ts, streak.ts, chests.ts, dates.ts (fuseau Europe/Paris),
-                       contrast.ts
+                       contrast.ts, archive.ts (mois passés, récap), english-test.ts
   lib/storage/         progress.ts (localStorage + versions + migrations), backup.ts
-  lib/data/            questions.ts (fetch + validation zod côté client)
+  lib/app/             app.svelte.ts (état global en runes : écran, progression, thème),
+                       config.ts (URL du repo, heure des questions)
+  lib/data/            questions.ts (fetch + validation zod côté client), fetchSchedule
   lib/schema/          question.ts (schéma zod PARTAGÉ app + scripts)
   lib/ui/
     coco/              Coco.svelte, parties SVG, accessoires, phrases.ts
-    road/              Road.svelte, Coin.svelte, Chest.svelte, decors/<theme>.svelte
-    quiz/              Question.svelte, Feedback.svelte, Result.svelte
-    common/            Button, Sheet, Toast…
+    road/              Road.svelte, Coin.svelte, Chest.svelte, Decor.svelte, decors/<theme>.svelte
+    quiz/              ProgressBar.svelte, QuestionCard.svelte
+    common/            Button, Sheet, Bubble, Confetti, PageHeader
+    onboarding/, settings/  IosInstallTip, PushCode
     viewport.ts        verrouillage du zoom (appelé dans main.ts)
-  routes/ (ou pages/)  Home, Quiz, Onboarding, Settings, Archive
+    motion.ts, format.ts, notifications.ts  durées/haptique, libellés de dates, permissions
+  pages/               Home, Quiz, Result, Onboarding, Settings, Archive, MonthView, Recap
+                       (+ dev/DevCoco, seulement en dev via #/dev/coco)
+  pwa.ts               enregistrement du SW (mode prompt, rechargement reporté pendant un quiz)
   styles/              tokens.css (couleurs par thème via data-theme, rayons, ombres,
                        durées), global.css (reset + reduced-motion)
 tests/                 miroir de src/lib/core + scripts (+ tokens.test.ts) ;
@@ -78,16 +84,17 @@ Mois Anglais : `sets` contient `beginner`, `intermediate`, `advanced` (5 chacun)
 
 ## Modèle de progression locale (localStorage `coco:progress`, validé le 2026-12-15)
 ```ts
-{ version: 1,
+{ version: 2,
   player: { name, englishLevel } | null,
   days: { "2026-12-15": { score: 4, playedAt: "<ISO>", repairedOn?: "2026-12-18" } },
-  chestsSeen: ["2026-12-W1"], settings: { notifications: false } }
+  chestsSeen: ["2026-12-W1"], recapsSeen: ["2026-11"], settings: { notifications: false } }
 ```
 Schéma zod + migrations : `storage/progress.ts`, `storage/migrations.ts` ; sauvegarde :
 `storage/backup.ts` (code `COCO1.<base64url>` ou fichier JSON). Statuts des pièces et
 série ne sont PAS stockés (recalculés). Données illisibles → copiées sous
 `coco:progress:corrupt:<date>` avant de repartir à zéro ; version plus récente → écriture refusée.
-Statut d'une pièce = fonction pure `coinStatus(date, today, dayRecord)` dans `core/road.ts`.
+Migration v1→v2 : ajout de `recapsSeen: []`. Jours avant la première partie = statut `off`
+(ni comptés, ni réparables). Statut d'une pièce = fonction pure `coinStatus(date, today, dayRecord)` dans `core/road.ts`.
 
 ## Flux principaux
 - Ouverture : `dates.today()` (Paris) → fetch questions du jour → `road.build(mois)`.

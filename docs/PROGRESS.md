@@ -4,7 +4,7 @@
 Construire la v1 de Coco en suivant le plan ci-dessous, étape par étape.
 
 ## Prochaine étape
-- [ ] Étape 3.1 — Route : pièces en zigzag, états, défilement fluide, Coco sur la pièce du jour
+- [ ] Étape 4.1 — `prompts/generate-questions.md` finalisé
 
 ## Plan de développement
 Chaque étape se termine par : check + tests + build OK → commit + push → PROGRESS à jour.
@@ -32,14 +32,14 @@ Une étape = idéalement une session.
 - [x] 2.4 Page de démo interne `/dev/coco` pour tout visualiser (retirée en prod)
 
 ### Phase 3 — Écrans
-- [ ] 3.1 Route : pièces en zigzag, états, défilement fluide, Coco sur la pièce du jour
-- [ ] 3.2 Décors de route des 6 thèmes (parallaxe douce)
-- [ ] 3.3 Quiz : question, réponse, feedback, explication, bouton Traduire (anglais)
-- [ ] 3.4 Résultat : score, animation de la pièce, coffre
-- [ ] 3.5 Réparation d'une pièce fissurée
-- [ ] 3.6 Onboarding (prénom, test d'anglais, notifications + tuto iPhone)
-- [ ] 3.7 Réglages, sauvegarde, « Mes routes » (archives), récap de fin de mois
-- [ ] 3.8 Rappel « choisis le thème du mois prochain » (à partir du 25)
+- [x] 3.1 Route : pièces en zigzag, états, défilement fluide, Coco sur la pièce du jour
+- [x] 3.2 Décors de route des 6 thèmes (parallaxe douce)
+- [x] 3.3 Quiz : question, réponse, feedback, explication, bouton Traduire (anglais)
+- [x] 3.4 Résultat : score, animation de la pièce, coffre
+- [x] 3.5 Réparation d'une pièce fissurée
+- [x] 3.6 Onboarding (prénom, test d'anglais, notifications + tuto iPhone)
+- [x] 3.7 Réglages, sauvegarde, « Mes routes » (archives), récap de fin de mois
+- [x] 3.8 Rappel « choisis le thème du mois prochain » (à partir du 25)
 
 ### Phase 4 — Génération quotidienne
 - [ ] 4.1 `prompts/generate-questions.md` finalisé (agent `contenu`)
@@ -79,6 +79,8 @@ Une étape = idéalement une session.
 - Mises à jour PWA : vérification au retour au premier plan + toutes les heures, rechargement automatique (testé en simulation).
 - Affichage verrouillé (demande utilisateur) : pas de zoom (viewport + `ui/viewport.ts`), écran fixe sans rebond (seuls les `.scroll` défilent), safe-areas iPhone, pas de sélection de texte (sauf champs de saisie, 16 px min).
 
+- Phase 3 : `app/app.svelte.ts` (état global, écrans, sauvegarde), `data/questions.ts` (fetch + zod), pages Home (route + Coco + bulle + bouton), Quiz (Traduire, feedback, explication), Result (pièce animée, coffre, confettis), Onboarding (prénom, mini-test d'anglais, notifications + tuto iPhone), Settings (sauvegarde code/fichier, restauration), Archive / MonthView / Recap ; décors parallaxe des 6 thèmes ; rappel du 25. Stockage v2 (`recapsSeen`, migration v1→v2 testée). Statut `off` = jours avant la première partie (pas comptés). Mise à jour PWA en mode `prompt` : rechargement reporté pendant un quiz. Parcours testés sous Playwright (iPhone 13), 0 erreur console.
+
 ## Bugs connus
 -
 
@@ -95,9 +97,10 @@ Une étape = idéalement une session.
 - À prévoir : jour sans fichier de questions (génération ratée) = compté comme manqué pour l'instant.
 
 ## À faire plus tard
-- 3.3 : ne pas recharger l'app pour une mise à jour pendant un quiz (reporter le rechargement à la fin).
+- Phase 6 (demande utilisateur) : refaire le rendu des accessoires de Coco, mieux adaptés à sa forme (taille, placement, intégration).
 
 ## Idées (v2)
+- Blender (demande utilisateur) : rendu 3D figé pour l'icône de l'app / écran de démarrage (Phase 6). Coco animé reste en SVG 2,5D (animations, poids, retouches).
 - Sons, partage du score, défi entre les 2 joueurs, widget.
 
 ## Dernière session

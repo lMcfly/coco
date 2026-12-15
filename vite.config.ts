@@ -18,7 +18,7 @@ export default defineConfig({
   plugins: [
     svelte(),
     VitePWA({
-      registerType: 'autoUpdate',
+      registerType: 'prompt',
       includeAssets: ['icons/favicon.ico', 'icons/apple-touch-icon-180x180.png', 'icons/coco.svg'],
       manifest: {
         id: base,

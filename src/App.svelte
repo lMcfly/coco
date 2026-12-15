@@ -1,41 +1,63 @@
 <script lang="ts">
   import type { Component } from 'svelte';
-  import { APP_NAME } from './lib/core/app';
-  import Coco from './lib/ui/coco/Coco.svelte';
+  import { fade } from 'svelte/transition';
+  import { app } from './lib/app/app.svelte';
+  import { DUR, ms } from './lib/ui/motion';
+  import Archive from './pages/Archive.svelte';
+  import Home from './pages/Home.svelte';
+  import MonthView from './pages/MonthView.svelte';
+  import Onboarding from './pages/Onboarding.svelte';
+  import Quiz from './pages/Quiz.svelte';
+  import Recap from './pages/Recap.svelte';
+  import Result from './pages/Result.svelte';
+  import Settings from './pages/Settings.svelte';
 
   // Page de démo interne : jamais incluse dans le build de production.
   let DevPage = $state<Component | null>(null);
   if (import.meta.env.DEV && location.hash === '#/dev/coco') {
     void import('./pages/dev/DevCoco.svelte').then((m) => (DevPage = m.default));
+  } else {
+    app.init();
   }
+
+  // Couleurs du thème du mois sur toute l'app.
+  $effect(() => {
+    if (DevPage) return;
+    if (app.theme) document.documentElement.dataset.theme = app.theme;
+    else delete document.documentElement.dataset.theme;
+  });
+
+  const screenKey = $derived(JSON.stringify(app.screen));
 </script>
 
 {#if DevPage}
   <DevPage />
 {:else}
-  <main>
-    <Coco emotion="happy" size={150} />
-    <h1>{APP_NAME}</h1>
-    <p>Le quiz du jour arrive bientôt.</p>
-  </main>
+  {#key screenKey}
+    <div class="screen" in:fade={{ duration: ms(DUR.base) }}>
+      {#if app.screen.name === 'onboarding'}
+        <Onboarding />
+      {:else if app.screen.name === 'quiz'}
+        <Quiz date={app.screen.date} repair={app.screen.repair} />
+      {:else if app.screen.name === 'result'}
+        <Result {...app.screen} />
+      {:else if app.screen.name === 'settings'}
+        <Settings />
+      {:else if app.screen.name === 'archive'}
+        <Archive />
+      {:else if app.screen.name === 'month'}
+        <MonthView month={app.screen.month} />
+      {:else if app.screen.name === 'recap'}
+        <Recap month={app.screen.month} />
+      {:else}
+        <Home />
+      {/if}
+    </div>
+  {/key}
 {/if}
 
 <style>
-  main {
+  .screen {
     height: 100%;
-    display: grid;
-    place-content: center;
-    justify-items: center;
-    gap: var(--sp-3);
-    text-align: center;
-    padding: var(--sp-5);
-  }
-  h1 {
-    margin: 0;
-    font-size: var(--fs-2xl);
-  }
-  p {
-    margin: 0;
-    color: var(--c-text-soft);
   }
 </style>

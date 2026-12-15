@@ -67,12 +67,15 @@ describe('buildChests', () => {
 
   it('perdu quand 5 n’est plus atteignable', () => {
     // 3 pièces perdues (délai de réparation dépassé) → max 4.
-    const recs = records([
-      [4, win],
-      [5, win],
-      [6, win],
-      [7, win],
-    ]);
+    const recs = {
+      ...records([
+        [4, win],
+        [5, win],
+        [6, win],
+        [7, win],
+      ]),
+      '2026-11-30': fail, // joueur déjà là avant décembre : les jours 1–3 comptent
+    };
     expect(chests(recs, '2026-12-11')[0]).toMatchObject({ status: 'lost', won: 4 });
     expect(chests(recs, '2026-12-10')[0]?.status).toBe('pending'); // le 3 est encore réparable
   });

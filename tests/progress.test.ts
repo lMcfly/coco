@@ -10,6 +10,7 @@ import {
   saveProgress,
   setNotifications,
   setPlayer,
+  markRecapSeen,
   STORAGE_KEY,
   type KeyValueStorage,
 } from '../src/lib/storage/progress';
@@ -136,6 +137,27 @@ describe('lecture / écriture', () => {
 
   it('parseProgress : message lisible', () => {
     expect(() => parseProgress({ version: 1 })).toThrow(/Progression invalide/);
+  });
+});
+
+describe('migration réelle 1 → 2', () => {
+  it('une progression v1 garde tout et gagne recapsSeen', () => {
+    const v1 = {
+      version: 1,
+      player: { name: 'Léa', englishLevel: 'beginner' },
+      days: { '2026-12-15': { score: 4, playedAt: '2026-12-15T09:00:00.000Z' } },
+      chestsSeen: ['2026-12-W1'],
+      settings: { notifications: false },
+    };
+    const { storage } = fakeStorage({ [STORAGE_KEY]: JSON.stringify(v1) });
+    const { progress, issue } = loadProgress(storage);
+    expect(issue).toBeNull();
+    expect(progress).toEqual({ ...v1, version: 2, recapsSeen: [] });
+  });
+  it('markRecapSeen', () => {
+    const p = markRecapSeen(emptyProgress(), '2026-11');
+    expect(p.recapsSeen).toEqual(['2026-11']);
+    expect(markRecapSeen(p, '2026-11')).toBe(p);
   });
 });
 
