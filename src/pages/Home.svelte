@@ -1,6 +1,7 @@
 <script lang="ts">
   import RescueCopies from '../lib/ui/settings/RescueCopies.svelte';
-  import { untrack } from 'svelte';
+  import { onMount, untrack } from 'svelte';
+  import { haptic } from '../lib/ui/motion';
   import { app } from '../lib/app/app.svelte';
   import { CHOOSE_THEME_URL, QUESTIONS_HOUR, QUESTIONS_MINUTE } from '../lib/app/config';
   import { buildChests } from '../lib/core/chests';
@@ -18,6 +19,15 @@
   import type { Emotion } from '../lib/ui/coco/types';
   import Road from '../lib/ui/road/Road.svelte';
   import { longDate } from '../lib/ui/format';
+
+  // Retour d'un quiz gagné : la pièce fait sa pirouette, Coco saute de joie, puis on range.
+  const party = app.celebrate;
+  onMount(() => {
+    if (!party) return;
+    haptic([15, 80, 15]);
+    const t = setTimeout(() => (app.celebrate = null), 1600);
+    return () => clearTimeout(t);
+  });
 
   type TodayState = 'loading' | 'ready' | 'sleeping' | 'late' | 'offline' | 'done';
 
@@ -153,9 +163,12 @@
       markerDate={app.today}
       daysLeft={(c) => repairDaysLeft(c.date, app.today, app.progress.days[c.date])}
       {onCoin}
+      celebrate={party}
     >
       {#snippet marker()}
-        <Coco {emotion} theme={app.theme} size={92} />
+        <div class="hop" class:party>
+          <Coco emotion={party ? 'very-happy' : emotion} theme={app.theme} size={92} />
+        </div>
       {/snippet}
     </Road>
   </div>
@@ -294,5 +307,18 @@
   .soft {
     color: var(--c-text-soft);
     font-size: var(--fs-sm);
+  }
+  .hop.party {
+    animation: hop var(--dur-slow) var(--ease-bounce) 350ms 2 alternate;
+  }
+  @keyframes hop {
+    to {
+      transform: translateY(-18px) rotate(-6deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hop.party {
+      animation: none;
+    }
   }
 </style>

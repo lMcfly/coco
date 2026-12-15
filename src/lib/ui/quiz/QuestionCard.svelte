@@ -50,7 +50,7 @@
 
   <ol class="choices">
     {#each question.choices as choice, i (i)}
-      <li>
+      <li style:--i={i}>
         <button
           class="choice {stateOf(i)}"
           disabled={picked !== null}
@@ -168,6 +168,22 @@
   }
   .label {
     text-wrap: balance;
+  }
+  /* Les réponses arrivent l'une après l'autre (60 ms d'écart). */
+  .choices li {
+    animation: rise var(--dur-slow) var(--ease-out) both;
+    animation-delay: calc(120ms + var(--i) * 60ms);
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .choices li {
+      animation: none;
+    }
   }
   .right {
     background: color-mix(in srgb, var(--c-success) 16%, var(--c-surface));

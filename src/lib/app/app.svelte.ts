@@ -42,6 +42,8 @@ class AppState {
   schedule = $state<ThemeSchedule>({});
   now = $state(new Date());
   screen = $state<Screen>({ name: 'home' });
+  /** Pièce à fêter sur la route au retour d'un quiz gagné (date), puis remise à null. */
+  celebrate = $state<string | null>(null);
 
   today = $derived(todayKey(this.now));
   month = $derived(monthOf(this.today));

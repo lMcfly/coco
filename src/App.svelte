@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Component } from 'svelte';
-  import { fade } from 'svelte/transition';
+  import { fly } from 'svelte/transition';
   import { app } from './lib/app/app.svelte';
   import { DUR, ms } from './lib/ui/motion';
   import Archive from './pages/Archive.svelte';
@@ -34,7 +34,7 @@
   <DevPage />
 {:else}
   {#key screenKey}
-    <div class="screen" in:fade={{ duration: ms(DUR.base) }}>
+    <div class="screen" in:fly={{ y: 14, duration: ms(DUR.slow), opacity: 0 }}>
       {#if app.screen.name === 'onboarding'}
         <Onboarding />
       {:else if app.screen.name === 'quiz'}

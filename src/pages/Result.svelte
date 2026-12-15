@@ -50,6 +50,25 @@
     repairable: false,
   });
 
+  function backToRoad() {
+    app.celebrate = won || repaired ? date : null;
+    app.go({ name: 'home' });
+  }
+
+  // Le score défile de 0 à sa valeur (400 ms), en même temps que son apparition.
+  let shown = $state(0);
+  onMount(() => {
+    const duration = ms(DUR.slow);
+    if (!duration) return void (shown = score);
+    const start = performance.now();
+    let frame = requestAnimationFrame(function step(now) {
+      const t = Math.min(1, (now - start) / duration);
+      shown = Math.round(score * (1 - (1 - t) ** 3));
+      if (t < 1) frame = requestAnimationFrame(step);
+    });
+    return () => cancelAnimationFrame(frame);
+  });
+
   let revealed = $state(false);
   onMount(() => {
     if (chest) app.update((p) => markChestSeen(p, chest.id));
@@ -69,7 +88,7 @@
 <div class="scroll">
   <main>
     <p class="score" in:scale={{ start: 0.5, duration: ms(DUR.slow) }}>
-      <strong>{score}</strong><span>/{total}</span>
+      <strong>{shown}</strong><span>/{total}</span>
     </p>
 
     <div class="stage">
@@ -94,7 +113,7 @@
       </div>
     {/if}
 
-    <Button size="lg" onclick={() => app.go({ name: 'home' })}>Retour à la route</Button>
+    <Button size="lg" onclick={backToRoad}>Retour à la route</Button>
   </main>
 </div>
 

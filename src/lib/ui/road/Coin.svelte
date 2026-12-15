@@ -6,10 +6,12 @@
     coin,
     daysLeft = null,
     onclick,
+    celebrate = false,
   }: {
     coin: Coin;
     daysLeft?: number | null;
     onclick?: ((coin: Coin) => void) | undefined;
+    celebrate?: boolean;
   } = $props();
 
   const uid = $props.id();
@@ -46,6 +48,7 @@
 <button
   class="coin {coin.status}"
   class:tappable
+  class:celebrate
   aria-label={label}
   aria-disabled={!tappable}
   onclick={press}
@@ -89,6 +92,11 @@
       <path class="lock" d="M44 78 h12 v9 h-12 Z M46.5 78 v-3 a3.5 3.5 0 0 1 7 0 v3" />
     {/if}
   </svg>
+  {#if celebrate}
+    <span class="burst" aria-hidden="true">
+      {#each { length: 10 }, k (k)}<i style:--a="{k * 36}deg"></i>{/each}
+    </span>
+  {/if}
   {#if coin.repairable && daysLeft !== null}
     <span class="badge">{daysLeft === 0 ? 'dernier jour' : `${daysLeft + 1} j`}</span>
   {/if}
@@ -184,6 +192,58 @@
     font-weight: var(--fw-bold);
     white-space: nowrap;
     box-shadow: var(--shadow-sm);
+  }
+  .celebrate svg {
+    animation: spin var(--dur-slow) var(--ease-out) 300ms both;
+  }
+  .burst {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .burst i {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    margin: -3.5px;
+    border-radius: 50%;
+    background: #ffd84a;
+    box-shadow: 0 0 6px #ffe680;
+    opacity: 0;
+    animation: burst var(--dur-slow) var(--ease-out) 500ms both;
+  }
+  .burst i:nth-child(even) {
+    width: 5px;
+    height: 5px;
+    background: #fff;
+  }
+  @keyframes spin {
+    from {
+      transform: perspective(200px) rotateY(0) scale(1.3);
+    }
+    to {
+      transform: perspective(200px) rotateY(360deg) scale(1);
+    }
+  }
+  @keyframes burst {
+    0% {
+      opacity: 1;
+      transform: rotate(var(--a)) translateY(0);
+    }
+    100% {
+      opacity: 0;
+      transform: rotate(var(--a)) translateY(-58px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .celebrate svg {
+      animation: none;
+    }
+    .burst {
+      display: none;
+    }
   }
   @keyframes pulse {
     50% {
