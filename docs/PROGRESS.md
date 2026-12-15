@@ -4,7 +4,7 @@
 Construire la v1 de Coco en suivant le plan ci-dessous, étape par étape.
 
 ## Prochaine étape
-- [ ] Étape 1.4 — `core/road.ts` + `core/repair.ts` (statuts des pièces, règle des 7 jours)
+- [ ] Étape 1.5 — `core/streak.ts`, coffres hebdomadaires
 
 ## Plan de développement
 Chaque étape se termine par : check + tests + build OK → commit + push → PROGRESS à jour.
@@ -20,7 +20,7 @@ Une étape = idéalement une session.
 - [x] 1.1 `core/dates.ts` (fuseau Paris, jours du mois)
 - [x] 1.2 `schema/question.ts` (zod) + fichiers d'exemple dans `public/questions/`
 - [x] 1.3 `core/quiz.ts` (déroulé, score)
-- [ ] 1.4 `core/road.ts` + `core/repair.ts` (statuts des pièces, règle des 7 jours)
+- [x] 1.4 `core/road.ts` + `core/repair.ts` (statuts des pièces, règle des 7 jours)
 - [ ] 1.5 `core/streak.ts`, coffres hebdomadaires
 - [ ] 1.6 `core/themes.ts` (règle « pas deux mois d'affilée », tirage au sort)
 - [ ] 1.7 `storage/progress.ts` (versionné) + `backup.ts` (export/import)
@@ -71,6 +71,7 @@ Une étape = idéalement une session.
 - 1.1 : `core/dates.ts` (todayKey Paris, isParisTimeReached, addDays, daysBetween, datesOfMonth, addMonths, validation des clés). `npm test` impose 100 % de couverture sur `src/lib/core/`. Relu par `relecteur` (OK, points mineurs corrigés).
 - 1.2 : `schema/question.ts` (zod 4, format ARCHITECTURE validé par l'utilisateur) : 5 questions × 4 choix distincts, ids préfixés par la date, empreintes ≤ 8 mots et uniques, traductions seulement en Anglais (3 séries). `questionsFor(file, niveau)`. Exemples dans `tests/fixtures/questions/` ; un test valide tout `public/questions/`.
 - 1.3 : `core/quiz.ts` machine à états immuable (question → feedback → finished), une réponse par question, taps répétés ignorés, `quizResult` (score/5, gagné si ≥ 3).
+- 1.4 : `core/repair.ts` (canRepair, repairDaysLeft, applyRepair) + `core/road.ts` (coinStatus locked/today/won/failed/missed/lost, buildRoad, monthScore). Statut toujours calculé, jamais stocké.
 - Affichage verrouillé (demande utilisateur) : pas de zoom (viewport + `ui/viewport.ts`), écran fixe sans rebond (seuls les `.scroll` défilent), safe-areas iPhone, pas de sélection de texte (sauf champs de saisie, 16 px min).
 
 ## Bugs connus
@@ -82,11 +83,12 @@ Une étape = idéalement une session.
 
 ## Bloquants / questions ouvertes
 - Hypothèse : base Vite `/coco/` (nom du repo) ; surchargeable via `BASE_PATH`.
-- Hypothèse : une pièce ratée (< 3/5) est réparable dans les 7 jours comme un jour manqué.
+- Hypothèse : une pièce ratée le jour même n'est réparable qu'à partir du lendemain (un seul essai par jour, SPEC §4.5).
+- À prévoir : jour sans fichier de questions (génération ratée) = compté comme manqué pour l'instant.
 
 ## Idées (v2)
 - Sons, partage du score, défi entre les 2 joueurs, widget.
 
 ## Dernière session
 - Date : 2026-12-15
-- Résumé : kit découpé en fichiers ; Phase 0 terminée ; 1.1 à 1.3 faites ; affichage verrouillé ; repo relié à github.com/lMcfly/coco.
+- Résumé : kit découpé en fichiers ; Phase 0 terminée ; 1.1 à 1.4 faites ; affichage verrouillé ; repo relié à github.com/lMcfly/coco.

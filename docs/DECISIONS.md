@@ -2,6 +2,9 @@
 
 > Choix déjà tranchés. Ne pas les rediscuter sans raison nouvelle. Plus récent en haut.
 
+### 2026-12-15 — Règles de réparation (validées par l'utilisateur)
+- **Choix** : pièce ratée = réparable comme un jour manqué ; fenêtre J+1 → J+7 inclus, essais illimités ; perdue à J+8. Réparation réussie → `repairedOn` (ne compte pas pour la série). Statut de pièce dérivé du score + dates, jamais stocké.
+
 ### 2026-12-15 — Affichage verrouillé (demande utilisateur)
 - **Choix** : zoom interdit (viewport `user-scalable=no` + blocage des gestes en JS car Safari iOS ignore en partie la balise), page fixe (`body` fixed, overflow hidden), défilement seulement dans `.scroll`, `user-select: none` partout sauf champs de saisie.
 - **Conséquence** : pas de zoom d'accessibilité → les tailles de texte (tokens) doivent rester généreuses.

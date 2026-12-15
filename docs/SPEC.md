@@ -63,8 +63,9 @@ chacune sur son propre appareil (iPhone ou Android).
   - **perdue** : fissurée depuis plus de 7 jours → grise définitivement.
 - **Réparation** : pendant 7 jours, toucher une pièce fissurée relance le quiz de CE jour,
   avec ses questions d'origine. Score ≥ 3/5 → la pièce devient gagnée (animation de
-  réparation). Score < 3 → reste fissurée (on peut retenter dans le délai).
-  [hypothèse à valider : une pièce ratée peut être retentée dans les 7 jours]
+  réparation). Score < 3 → reste fissurée (on peut retenter dans le délai, sans limite).
+  Délai (validé) : du lendemain du jour jusqu'à J+7 inclus (pièce du 8 → réparable du 9
+  au 15, perdue le 16). Une pièce ratée se répare comme un jour manqué.
 - On ne recule jamais. Le score du mois = pièces gagnées / jours écoulés.
 - Fin de mois : écran récap (pièces gagnées, meilleure série, thème suivant), la route
   est archivée (consultable dans « Mes routes »).
