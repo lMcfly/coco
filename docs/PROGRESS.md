@@ -73,6 +73,7 @@ Une étape = idéalement une session.
 - 1.3 : `core/quiz.ts` machine à états immuable (question → feedback → finished), une réponse par question, taps répétés ignorés, `quizResult` (score/5, gagné si ≥ 3).
 - 1.4 : `core/repair.ts` (canRepair, repairDaysLeft, applyRepair) + `core/road.ts` (coinStatus locked/today/won/failed/missed/lost, buildRoad, monthScore). Statut toujours calculé, jamais stocké.
 - 1.5 : `core/streak.ts` (série en cours / meilleure ; réparation ne compte pas ; vivante tant que le jour n'est pas raté) + `core/chests.ts` (coffres après les jours 7/14/21/28, ouverts à 5 pièces gagnées réparées incluses, perdus si inatteignable).
+- Mises à jour PWA : vérification au retour au premier plan + toutes les heures, rechargement automatique (testé en simulation).
 - Affichage verrouillé (demande utilisateur) : pas de zoom (viewport + `ui/viewport.ts`), écran fixe sans rebond (seuls les `.scroll` défilent), safe-areas iPhone, pas de sélection de texte (sauf champs de saisie, 16 px min).
 
 ## Bugs connus
@@ -87,6 +88,9 @@ Une étape = idéalement une session.
 - Hypothèse : une pièce ratée le jour même n'est réparable qu'à partir du lendemain (un seul essai par jour, SPEC §4.5).
 - Hypothèse : jours 29–31 sans coffre (pas de bloc de 7) ; les pièces réparées comptent pour les coffres.
 - À prévoir : jour sans fichier de questions (génération ratée) = compté comme manqué pour l'instant.
+
+## À faire plus tard
+- 3.3 : ne pas recharger l'app pour une mise à jour pendant un quiz (reporter le rechargement à la fin).
 
 ## Idées (v2)
 - Sons, partage du score, défi entre les 2 joueurs, widget.

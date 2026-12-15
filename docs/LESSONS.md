@@ -11,6 +11,7 @@
 - [données] Changer le format de stockage sans migration efface la progression → toujours versionner + migrer.
 
 ## Apprises en cours de route
+- [pwa] Une PWA reprise depuis l'arrière-plan ne cherche pas de mise à jour → `registration.update()` au retour au premier plan (`src/pwa.ts`).
 - [ts] Les tests utilisent `node:*` → ils sont typés par tsconfig.node.json, pas par tsconfig.json (app sans types Node).
 - [dates] `Date.UTC` lit les années 0–99 comme 1900+ → clés limitées aux années 1000–9999.
 - [dates] `isParisTimeReached` ne compare que l'heure : toujours le combiner avec `todayKey`.
