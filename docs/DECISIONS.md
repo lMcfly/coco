@@ -2,6 +2,9 @@
 
 > Choix déjà tranchés. Ne pas les rediscuter sans raison nouvelle. Plus récent en haut.
 
+### 2026-12-15 — Stockage local (validé par l'utilisateur)
+- **Choix** : clé fixe `coco:progress` + champ `version` (au lieu de `coco:v1`, qui forcerait à changer de clé à chaque version) ; seuls les faits sont stockés (scores, dates), pas les statuts ni la série. Import d'une sauvegarde = remplacement (confirmation côté UI).
+
 ### 2026-12-15 — Règles de réparation (validées par l'utilisateur)
 - **Choix** : pièce ratée = réparable comme un jour manqué ; fenêtre J+1 → J+7 inclus, essais illimités ; perdue à J+8. Réparation réussie → `repairedOn` (ne compte pas pour la série). Statut de pièce dérivé du score + dates, jamais stocké.
 

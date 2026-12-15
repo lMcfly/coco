@@ -4,7 +4,7 @@
 Construire la v1 de Coco en suivant le plan ci-dessous, étape par étape.
 
 ## Prochaine étape
-- [ ] Étape 1.7 — `storage/progress.ts` (versionné) + `backup.ts` (structure du stockage à valider avec l'utilisateur)
+- [ ] Étape 2.1 — Coco SVG (pièce d'or) découpé en parties, 6 émotions
 
 ## Plan de développement
 Chaque étape se termine par : check + tests + build OK → commit + push → PROGRESS à jour.
@@ -23,7 +23,7 @@ Une étape = idéalement une session.
 - [x] 1.4 `core/road.ts` + `core/repair.ts` (statuts des pièces, règle des 7 jours)
 - [x] 1.5 `core/streak.ts`, coffres hebdomadaires
 - [x] 1.6 `core/themes.ts` (règle « pas deux mois d'affilée », tirage au sort)
-- [ ] 1.7 `storage/progress.ts` (versionné) + `backup.ts` (export/import)
+- [x] 1.7 `storage/progress.ts` (versionné) + `backup.ts` (export/import)
 
 ### Phase 2 — Coco
 - [ ] 2.1 Coco SVG (pièce d'or) découpé en parties, 6 émotions
@@ -74,6 +74,7 @@ Une étape = idéalement une session.
 - 1.4 : `core/repair.ts` (canRepair, repairDaysLeft, applyRepair) + `core/road.ts` (coinStatus locked/today/won/failed/missed/lost, buildRoad, monthScore). Statut toujours calculé, jamais stocké.
 - 1.5 : `core/streak.ts` (série en cours / meilleure ; réparation ne compte pas ; vivante tant que le jour n'est pas raté) + `core/chests.ts` (coffres après les jours 7/14/21/28, ouverts à 5 pièces gagnées réparées incluses, perdus si inatteignable).
 - 1.6 : `core/themes.ts` (noms, allowedThemes = sans les mois voisins, refusalReason/chooseTheme pour le workflow, drawTheme avec hasard injectable, rappel à partir du 25, scheduleProblems). `public/data/themes.json` créé vide `{}`.
+- 1.7 : `storage/progress.ts` (format validé, un essai par jour, réparation, coffres vus, lecture/écriture sûres), `migrations.ts`, `backup.ts` (code + JSON, import = remplacement). Couverture 100 % étendue à `src/lib/storage/`. **Phase 1 terminée.**
 - Mises à jour PWA : vérification au retour au premier plan + toutes les heures, rechargement automatique (testé en simulation).
 - Affichage verrouillé (demande utilisateur) : pas de zoom (viewport + `ui/viewport.ts`), écran fixe sans rebond (seuls les `.scroll` défilent), safe-areas iPhone, pas de sélection de texte (sauf champs de saisie, 16 px min).
 
@@ -100,4 +101,4 @@ Une étape = idéalement une session.
 
 ## Dernière session
 - Date : 2026-12-15
-- Résumé : kit découpé en fichiers ; Phase 0 terminée ; 1.1 à 1.6 faites ; affichage verrouillé ; repo relié à github.com/lMcfly/coco.
+- Résumé : kit découpé en fichiers ; Phase 0 terminée ; Phase 1 terminée (1.1 à 1.7) ; affichage verrouillé ; repo relié à github.com/lMcfly/coco.

@@ -15,7 +15,7 @@ export interface DayRecord {
   /** Score retenu pour le jour (celui de la réparation si elle a réussi). */
   readonly score: number;
   /** Jour où la pièce a été réparée avec succès, le cas échéant. */
-  readonly repairedOn?: DateKey;
+  readonly repairedOn?: DateKey | undefined;
 }
 
 export function isWonRecord(record: DayRecord | undefined): boolean {

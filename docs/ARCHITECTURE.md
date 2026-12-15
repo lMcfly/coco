@@ -76,12 +76,17 @@ tests/                 miroir de src/lib/core + scripts (+ tokens.test.ts) ;
 Mois Anglais : `sets` contient `beginner`, `intermediate`, `advanced` (5 chacun),
 `translation` renseignée. Schéma unique : `src/lib/schema/question.ts`.
 
-## Modèle de progression locale (localStorage `coco:v1`)
+## Modèle de progression locale (localStorage `coco:progress`, validé le 2026-12-15)
 ```ts
-{ version: 1, player: { name, englishLevel },
-  days: { "2026-12-15": { score: 4, status: "won", playedAt, repairedAt? } },
-  streak: { current, best }, chestsOpened: ["2026-12-W1"], settings: {...} }
+{ version: 1,
+  player: { name, englishLevel } | null,
+  days: { "2026-12-15": { score: 4, playedAt: "<ISO>", repairedOn?: "2026-12-18" } },
+  chestsSeen: ["2026-12-W1"], settings: { notifications: false } }
 ```
+Schéma zod + migrations : `storage/progress.ts`, `storage/migrations.ts` ; sauvegarde :
+`storage/backup.ts` (code `COCO1.<base64url>` ou fichier JSON). Statuts des pièces et
+série ne sont PAS stockés (recalculés). Données illisibles → copiées sous
+`coco:progress:corrupt:<date>` avant de repartir à zéro ; version plus récente → écriture refusée.
 Statut d'une pièce = fonction pure `coinStatus(date, today, dayRecord)` dans `core/road.ts`.
 
 ## Flux principaux
