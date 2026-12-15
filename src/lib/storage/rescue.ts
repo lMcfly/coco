@@ -103,3 +103,16 @@ export function mergeProgress(current: Progress, rescued: Progress): Progress {
 export function restoreAll(current: Progress, copies: RescueCopy[]): Progress {
   return copies.reduce((acc, copy) => mergeProgress(acc, copy.progress), current);
 }
+
+export type ClearableStorage = ListableStorage & Pick<Storage, 'removeItem'>;
+
+/** Efface toute la progression de Coco sur ce téléphone (copies de secours comprises). */
+export function clearAllProgress(storage: ClearableStorage): number {
+  const keys: string[] = [];
+  for (let i = 0; i < storage.length; i += 1) {
+    const key = storage.key(i);
+    if (key === STORAGE_KEY || key?.startsWith(RESCUE_PREFIX)) keys.push(key);
+  }
+  keys.forEach((k) => storage.removeItem(k));
+  return keys.length;
+}

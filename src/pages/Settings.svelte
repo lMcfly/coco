@@ -15,6 +15,7 @@
   } from '../lib/ui/notifications';
   import IosInstallTip from '../lib/ui/onboarding/IosInstallTip.svelte';
   import PushCode from '../lib/ui/settings/PushCode.svelte';
+  import Sheet from '../lib/ui/common/Sheet.svelte';
   import RestoreSheet from '../lib/ui/settings/RestoreSheet.svelte';
   import RescueCopies from '../lib/ui/settings/RescueCopies.svelte';
   import { listRescueCopies } from '../lib/storage/rescue';
@@ -23,6 +24,7 @@
   let name = $state(app.progress.player?.name ?? '');
   let message = $state('');
   let importOpen = $state(false);
+  let resetOpen = $state(false);
   const hasRescue = listRescueCopies(localStorage).length > 0;
 
   function saveName() {
@@ -139,6 +141,14 @@
         </Button>
       </section>
 
+      <section>
+        <h2>Supprimer ma progression</h2>
+        <p class="soft">
+          Efface tout sur ce téléphone (pièces, séries, coffres, copies de secours).
+        </p>
+        <Button variant="ghost" onclick={() => (resetOpen = true)}>Supprimer ma progression</Button>
+      </section>
+
       <p class="soft small">Coco · fait maison, sans pub ni compte.</p>
     </main>
   </div>
@@ -146,6 +156,20 @@
 
 {#if importOpen}
   <RestoreSheet onclose={() => (importOpen = false)} ondone={restored} />
+{/if}
+
+{#if resetOpen}
+  <Sheet onclose={() => (resetOpen = false)}>
+    <div class="reset">
+      <h2>Tout effacer ?</h2>
+      <p class="soft">
+        Ta progression sera supprimée de ce téléphone. C’est définitif, sauf si tu as gardé un code
+        de sauvegarde.
+      </p>
+      <Button size="lg" onclick={() => (resetOpen = false)}>Non, je garde tout</Button>
+      <Button variant="ghost" onclick={() => app.reset()}>Oui, tout effacer</Button>
+    </div>
+  </Sheet>
 {/if}
 
 <style>
@@ -223,5 +247,10 @@
     background: var(--c-success-bg);
     color: var(--c-success);
     font-weight: var(--fw-bold);
+  }
+  .reset {
+    display: grid;
+    gap: var(--sp-3);
+    text-align: center;
   }
 </style>

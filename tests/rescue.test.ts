@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { emptyProgress, type Progress } from '../src/lib/storage/progress';
 import {
+  clearAllProgress,
   listRescueCopies,
   mergeProgress,
   RESCUE_PREFIX,
@@ -118,5 +119,27 @@ describe('mergeProgress / restoreAll', () => {
     const all = restoreAll(current, copies);
     expect(all.player?.name).toBe('Max');
     expect(Object.keys(all.days).sort()).toEqual(['2026-12-10', '2026-12-12']);
+  });
+});
+
+describe('clearAllProgress', () => {
+  it('efface la progression et les copies, rien d’autre', () => {
+    const data: Record<string, string> = {
+      'coco:progress': '{}',
+      [`${RESCUE_PREFIX}1`]: 'x',
+      autre: 'garde',
+    };
+    const s = {
+      get length() {
+        return Object.keys(data).length;
+      },
+      key: (i: number) => Object.keys(data)[i] ?? null,
+      getItem: (k: string) => data[k] ?? null,
+      removeItem: (k: string) => {
+        delete data[k];
+      },
+    };
+    expect(clearAllProgress(s)).toBe(2);
+    expect(Object.keys(data)).toEqual(['autre']);
   });
 });

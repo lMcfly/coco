@@ -92,6 +92,7 @@ Une étape = idéalement une session.
 - Refonte visuelle (demande utilisateur) : fond d'ambiance, cartes en relief, boutons dégradés, accueil en capsule ; quiz centré (carte question + réponses centrées, ✓/✕) ; fiche de réponse avec photo Wikipédia + « Le savais-tu ? » (champ `wiki`, `core/illustration.ts`, `data/illustration.ts`, `ui/quiz/Reveal.svelte`) ; stock 15→21/12 illustré.
 
 - Récupération (demande utilisateur « restaure tout ») : `storage/rescue.ts` retrouve les copies de secours `coco:progress:corrupt:*`, sauve jour par jour ce qui est valide et fusionne avec la progression actuelle (qui garde la priorité). Bouton « Tout restaurer » sur l'accueil (bannière), le 1er écran et les Réglages. Testé (unitaires 100 % + Playwright).
+- Suppression (demande utilisateur « supprimer ma sauvegarde ») : Réglages → « Supprimer ma progression » → confirmation → `clearAllProgress` efface `coco:progress` et les copies de secours (rien d'autre), retour au 1er écran. Testé (unitaire + Playwright).
 
 ## Bugs connus
 -

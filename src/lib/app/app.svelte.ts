@@ -1,6 +1,7 @@
 /**
  * État central de l'app (Svelte 5, runes). Seul endroit qui relie stockage, données et écrans.
  */
+import { clearAllProgress } from '../storage/rescue';
 import { monthOf, todayKey, type DateKey, type MonthKey } from '../core/dates';
 import type { Chest } from '../core/chests';
 import { themeOf, type ThemeId, type ThemeSchedule } from '../core/themes';
@@ -85,6 +86,15 @@ class AppState {
     this.loadIssue = null; // import volontaire : il remplace aussi une version plus récente
     this.update(() => progress);
     return !this.saveFailed;
+  }
+
+  /** Efface toute la progression de ce téléphone et revient au premier écran. */
+  reset(): void {
+    clearAllProgress(localStorage);
+    this.progress = emptyProgress();
+    this.loadIssue = null;
+    this.saveFailed = false;
+    this.screen = { name: 'onboarding' };
   }
 
   go(screen: Screen): void {
