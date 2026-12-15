@@ -1,0 +1,82 @@
+# PROGRESS — Coco
+
+## Objectif actuel
+Construire la v1 de Coco en suivant le plan ci-dessous, étape par étape.
+
+## Prochaine étape
+- [ ] Étape 0.2 — Workflow `deploy.yml` (nécessite le repo GitHub `coco` relié en remote)
+
+## Plan de développement
+Chaque étape se termine par : check + tests + build OK → commit + push → PROGRESS à jour.
+Une étape = idéalement une session.
+
+### Phase 0 — Fondations
+- [x] 0.1 Projet Svelte 5 + Vite + TS strict, Vitest, ESLint/Prettier, scripts npm
+- [ ] 0.2 Workflow `deploy.yml` : build + publication GitHub Pages à chaque push sur main
+- [ ] 0.3 PWA : manifest (nom « Coco », icônes pièce), service worker, installable
+- [ ] 0.4 `styles/tokens.css` : palette de base + palettes des 6 thèmes, typo, rayons, durées
+
+### Phase 1 — Cœur logique (100 % testé)
+- [ ] 1.1 `core/dates.ts` (fuseau Paris, jours du mois)
+- [ ] 1.2 `schema/question.ts` (zod) + fichiers d'exemple dans `public/questions/`
+- [ ] 1.3 `core/quiz.ts` (déroulé, score)
+- [ ] 1.4 `core/road.ts` + `core/repair.ts` (statuts des pièces, règle des 7 jours)
+- [ ] 1.5 `core/streak.ts`, coffres hebdomadaires
+- [ ] 1.6 `core/themes.ts` (règle « pas deux mois d'affilée », tirage au sort)
+- [ ] 1.7 `storage/progress.ts` (versionné) + `backup.ts` (export/import)
+
+### Phase 2 — Coco
+- [ ] 2.1 Coco SVG (pièce d'or) découpé en parties, 6 émotions
+- [ ] 2.2 Animations (respiration au repos, saut, tristesse, clignement des yeux)
+- [ ] 2.3 Les 6 accessoires de thème + `phrases.ts`
+- [ ] 2.4 Page de démo interne `/dev/coco` pour tout visualiser (retirée en prod)
+
+### Phase 3 — Écrans
+- [ ] 3.1 Route : pièces en zigzag, états, défilement fluide, Coco sur la pièce du jour
+- [ ] 3.2 Décors de route des 6 thèmes (parallaxe douce)
+- [ ] 3.3 Quiz : question, réponse, feedback, explication, bouton Traduire (anglais)
+- [ ] 3.4 Résultat : score, animation de la pièce, coffre
+- [ ] 3.5 Réparation d'une pièce fissurée
+- [ ] 3.6 Onboarding (prénom, test d'anglais, notifications + tuto iPhone)
+- [ ] 3.7 Réglages, sauvegarde, « Mes routes » (archives), récap de fin de mois
+- [ ] 3.8 Rappel « choisis le thème du mois prochain » (à partir du 25)
+
+### Phase 4 — Génération quotidienne
+- [ ] 4.1 `prompts/generate-questions.md` finalisé (agent `contenu`)
+- [ ] 4.2 `scripts/validate-questions.ts` (zod + anti-doublon + mise à jour history)
+- [ ] 4.3 `generate.yml` : Claude Code Action avec `CLAUDE_CODE_OAUTH_TOKEN`, recherche
+       web autorisée, écriture du JSON, validation, commit + push. Retente 1 fois si invalide.
+- [ ] 4.4 `choose-theme.yml` + `scripts/choose-theme.ts`
+- [ ] 4.5 Test réel : lancer generate à la main, vérifier 3 jours de questions
+
+### Phase 5 — Notifications
+- [ ] 5.1 Génération des clés VAPID (guide pour l'utilisateur), abonnement dans l'app,
+       code à copier vers le secret `PUSH_SUBSCRIPTIONS`
+- [ ] 5.2 `scripts/notify.ts` + `notify.yml` (9h Paris, 10 textes variés)
+- [ ] 5.3 Test sur iPhone et Android
+
+### Phase 6 — Finition
+- [ ] 6.1 Passe « plaisir » : micro-animations, transitions entre écrans, retours tactiles
+- [ ] 6.2 Accessibilité (contrastes, tailles, reduced-motion) et performance (Lighthouse)
+- [ ] 6.3 Relecture complète par l'agent `relecteur`
+
+## En cours
+-
+
+## Fait
+- 0.1 : Svelte 5.61 + Vite 8 + TS 6 strict, Vitest 5, ESLint 10 + Prettier ; scripts `dev`, `build`, `check`, `test`, `lint`, `format`.
+
+## Bugs connus
+-
+
+## Bloquants / questions ouvertes
+- Repo local sans remote : le commit 0.1 n'est pas encore poussé (créer le repo GitHub `coco`, puis `git remote add origin` + push).
+- Hypothèse : base Vite `/coco/` (nom du repo) ; surchargeable via `BASE_PATH`.
+- Hypothèse : une pièce ratée (< 3/5) est réparable dans les 7 jours comme un jour manqué.
+
+## Idées (v2)
+- Sons, partage du score, défi entre les 2 joueurs, widget.
+
+## Dernière session
+- Date : 2026-12-15
+- Résumé : kit découpé en fichiers ; étape 0.1 faite (check + tests + lint + build OK).

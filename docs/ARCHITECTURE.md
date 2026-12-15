@@ -1,0 +1,104 @@
+# ARCHITECTURE — Coco
+
+> Carte du projet : comprendre sans ouvrir le code. À tenir à jour.
+
+## Vue d'ensemble
+```
+GitHub repo (public)
+├─ push sur main ──────────► workflow deploy   → build Vite → GitHub Pages
+├─ cron ~8h30 Paris ───────► workflow generate → Claude Code (abonnement, OAuth)
+│                                 ├─ choisit le thème si besoin (1er du mois)
+│                                 ├─ recherche l'actu du thème (web)
+│                                 ├─ écrit public/questions/AAAA-MM-JJ.json
+│                                 └─ scripts/validate-questions.ts (zod + anti-doublon)
+│                                      → commit + push → déploiement auto
+├─ cron 7h & 8h UTC ───────► workflow notify   → scripts/notify.ts (Web Push, 9h Paris)
+└─ manuel (appli GitHub) ──► workflow choose-theme → scripts/choose-theme.ts
+
+Téléphone (PWA installée)
+└─ lit /questions/<date>.json + /data/themes.json, garde la progression en local
+```
+
+## Arborescence
+```
+.claude/agents/        explorateur, relecteur, contenu
+.github/workflows/     deploy.yml, generate.yml, notify.yml, choose-theme.yml
+docs/                  SPEC, ARCHITECTURE, PROGRESS, DECISIONS, LESSONS, REASONING
+prompts/               generate-questions.md (prompt du générateur quotidien)
+scripts/               validate-questions.ts, notify.ts, choose-theme.ts, lib/
+public/
+  questions/           AAAA-MM-JJ.json (un par jour)
+  data/themes.json     thème de chaque mois
+  data/history/        <theme>.json (empreintes anti-répétition)
+  icons/               icônes PWA
+src/
+  lib/core/            LOGIQUE PURE, testée : quiz.ts, road.ts, repair.ts,
+                       themes.ts, streak.ts, dates.ts (fuseau Europe/Paris)
+  lib/storage/         progress.ts (localStorage + versions + migrations), backup.ts
+  lib/data/            questions.ts (fetch + validation zod côté client)
+  lib/schema/          question.ts (schéma zod PARTAGÉ app + scripts)
+  lib/ui/
+    coco/              Coco.svelte, parties SVG, accessoires, phrases.ts
+    road/              Road.svelte, Coin.svelte, Chest.svelte, decors/<theme>.svelte
+    quiz/              Question.svelte, Feedback.svelte, Result.svelte
+    common/            Button, Sheet, Toast…
+  routes/ (ou pages/)  Home, Quiz, Onboarding, Settings, Archive
+  styles/              tokens.css (couleurs par thème, rayons, ombres, durées)
+tests/                 miroir de src/lib/core + scripts
+```
+
+## Format d'un fichier de questions (`public/questions/2026-12-15.json`)
+```json
+{
+  "date": "2026-12-15",
+  "theme": "finance",
+  "sets": {
+    "default": [
+      {
+        "id": "2026-12-15-1",
+        "question": "…",
+        "choices": ["…", "…", "…", "…"],
+        "answer": 2,
+        "explanation": "…",
+        "fingerprint": "taux directeur BCE définition",
+        "news": true,
+        "translation": null
+      }
+    ]
+  }
+}
+```
+Mois Anglais : `sets` contient `beginner`, `intermediate`, `advanced` (5 chacun),
+`translation` renseignée. Schéma unique : `src/lib/schema/question.ts`.
+
+## Modèle de progression locale (localStorage `coco:v1`)
+```ts
+{ version: 1, player: { name, englishLevel },
+  days: { "2026-12-15": { score: 4, status: "won", playedAt, repairedAt? } },
+  streak: { current, best }, chestsOpened: ["2026-12-W1"], settings: {...} }
+```
+Statut d'une pièce = fonction pure `coinStatus(date, today, dayRecord)` dans `core/road.ts`.
+
+## Flux principaux
+- Ouverture : `dates.today()` (Paris) → fetch questions du jour → `road.build(mois)`.
+- Quiz : `quiz.ts` (état) → UI → `progress.saveDay()` → animation pièce.
+- Réparation : toucher pièce fissurée → `repair.canRepair()` → quiz du jour concerné.
+
+## Conventions
+- Fichiers : `PascalCase.svelte`, `kebab-case.ts` ; fonctions `camelCase`.
+- Dates : toujours `AAAA-MM-JJ` en heure de Paris, calculées dans `core/dates.ts` seulement.
+- Couleurs, durées, rayons : uniquement via `styles/tokens.css`.
+- Tests : `*.test.ts` à côté de `tests/`.
+
+## Commandes
+- Installer : `npm ci`
+- Dev : `npm run dev`
+- Vérif types : `npm run check`
+- Tests : `npx vitest run <fichier>` / tous : `npm test`
+- Build : `npm run build`
+- Valider des questions : `npx tsx scripts/validate-questions.ts <fichier>`
+
+## Zones sensibles
+- `lib/schema/question.ts` et `lib/storage/progress.ts` : tout changement casse les
+  données existantes → plan + migration + validation de l'utilisateur.
+- `.github/workflows/*` : touchent aux secrets → validation de l'utilisateur.

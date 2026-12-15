@@ -1,0 +1,13 @@
+/* Styles globaux minimaux ; les tokens arrivent à l'étape 0.4 (styles/tokens.css). */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}

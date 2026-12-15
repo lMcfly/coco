@@ -1,0 +1,37 @@
+# DECISIONS — Coco
+
+> Choix déjà tranchés. Ne pas les rediscuter sans raison nouvelle. Plus récent en haut.
+
+### 2026-12-15 — Outillage et chemin de base
+- **Choix** : Vite `base` = `/coco/` (GitHub Pages de projet), surchargeable par `BASE_PATH` ; TS strict renforcé (`noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`) ; ESLint flat config + Prettier ; tests dans `tests/`.
+- **Conséquence** : si le repo change de nom, changer `BASE_PATH` ou `vite.config.ts`.
+
+### 2026-12-15 — Réparation : la pièce fissurée
+- **Choix** : jour manqué = pièce fissurée, réparable 7 jours avec les questions d'origine ; après → grise. On ne recule jamais.
+- **Rejeté** : jokers achetables, double quiz du lendemain.
+
+### 2026-12-15 — Mascotte : Coco la pièce
+- **Choix** : pièce d'or vivante, accessoire selon le thème du mois ; route faite de pièces.
+- **Rejeté** : noix de coco, perroquet, petit savant, caméléon, cocon, bulle, tirelire, nuage.
+
+### 2026-12-15 — Thème partagé, pas deux mois d'affilée
+- **Choix** : un thème commun aux 2 joueurs, choisi via un workflow GitHub manuel ; tirage au sort si aucun choix au 1er.
+- **Conséquence** : le thème vit dans le repo (`public/data/themes.json`), pas sur l'appareil.
+
+### 2026-12-15 — Niveau d'anglais par joueur
+- **Choix** : test au premier lancement ; le mois Anglais génère 3 séries (débutant/moyen/avancé).
+
+### 2026-12-15 — Génération via l'abonnement Claude, pas l'API
+- **Contexte** : éviter tout coût supplémentaire.
+- **Choix** : Claude Code Action dans GitHub Actions avec `CLAUDE_CODE_OAUTH_TOKEN` (abonnement).
+- **Rejeté** : API Anthropic payante (`ANTHROPIC_API_KEY`) — interdite dans ce projet.
+- **Conséquence** : consomme un peu des limites d'usage de l'abonnement.
+
+### 2026-12-15 — Pas de serveur
+- **Choix** : GitHub Pages + Actions ; progression locale par appareil ; Web Push avec abonnements stockés en secret GitHub.
+- **Rejeté** : Firebase/Supabase (compte en plus, inutile pour 2 joueurs).
+- **Conséquence** : pas de synchronisation entre appareils → export/import de sauvegarde.
+
+### 2026-12-15 — Stack : Svelte 5 + Vite + TypeScript, PWA
+- **Choix** : Svelte (léger, animations natives fluides), TS strict, vite-plugin-pwa.
+- **Rejeté** : React (plus lourd pour ce besoin), app native (stores, compte développeur).
