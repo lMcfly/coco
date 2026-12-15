@@ -4,7 +4,7 @@
 Construire la v1 de Coco en suivant le plan ci-dessous, étape par étape.
 
 ## Prochaine étape
-- [ ] Étape 4.5 — Test réel (BLOQUÉ : secret `CLAUDE_CODE_OAUTH_TOKEN` à ajouter) ; 5.3 (BLOQUÉ : clés VAPID + téléphones, DEMARRAGE.md étape 6) ; en attendant, Phase 6
+- [ ] Étape 4.5 — Test réel (BLOQUÉ : secret `CLAUDE_CODE_OAUTH_TOKEN` à ajouter) ; 5.3 (BLOQUÉ : clés VAPID + téléphones, DEMARRAGE.md étape 6) ; v1 terminée côté code
 
 ## Plan de développement
 Chaque étape se termine par : check + tests + build OK → commit + push → PROGRESS à jour.
@@ -56,9 +56,9 @@ Une étape = idéalement une session.
 - [ ] 5.3 Test sur iPhone et Android
 
 ### Phase 6 — Finition
-- [ ] 6.1 Passe « plaisir » : micro-animations, transitions entre écrans, retours tactiles
-- [ ] 6.2 Accessibilité (contrastes, tailles, reduced-motion) et performance (Lighthouse)
-- [ ] 6.3 Relecture complète par l'agent `relecteur`
+- [x] 6.1 Passe « plaisir » : micro-animations, transitions entre écrans, retours tactiles
+- [x] 6.2 Accessibilité (contrastes, tailles, reduced-motion) et performance (Lighthouse)
+- [x] 6.3 Relecture complète par l'agent `relecteur`
 
 ## En cours
 -
@@ -85,6 +85,8 @@ Une étape = idéalement une session.
 
 - Phase 5 (5.1–5.2) : `core/push.ts` (10 textes, 9h Paris, décodage de clé), `public/push-sw.js` (push + clic, importé par le SW), `PushCode.svelte` (abonnement → code à copier ; message si clé absente), désabonnement en désactivant ; `scripts/notify.ts` + `scripts/lib/subscriptions.ts` (zod, 2 appareils max, aucun secret affiché) ; `notify.yml` (cron 7h02 et 8h02 UTC, `force` pour tester). Clé publique = variable de repo `VAPID_PUBLIC_KEY` injectée au build. Testé : script (hors 9h, sans questions, envoi en échec), écran Réglages sans clé (Playwright, 0 erreur).
 
+- Phase 6 : accessoires refaits (posés sur Coco avec ombre portée, objets tenus par un pouce, nœud papillon Finance, ampoule sur ressort ; aperçu `docs/coco-accessoires.png`). Lighthouse : perf 99, bonnes pratiques 100, accessibilité 92 (seule pénalité : zoom bloqué, demandé). Relecture `relecteur` corrigée : questions rechargées seules après 8h30 / retour du réseau, réparation qui expire à minuit pendant le quiz, un seul essai même en 2 onglets, prénom enregistré à la frappe, import qui remplace aussi une « version plus récente », copie du code sécurisée, « J'ai déjà une sauvegarde » dès le premier écran, récap affiché au changement de mois sans relancer.
+
 ## Bugs connus
 -
 
@@ -98,10 +100,10 @@ Une étape = idéalement une session.
 - Hypothèse : jours 29–31 sans coffre (pas de bloc de 7) ; les pièces réparées comptent pour les coffres.
 - Hypothèse : on ne peut changer que le thème d'un mois futur (pas le mois en cours) ; un thème est interdit s'il est celui du mois d'avant OU d'après.
 - Décembre 2026 n'a pas encore de thème (`themes.json` vide) : à choisir avant la Phase 4, sinon tirage au sort.
+- Hypothèse : réparer un jour du mois Anglais utilise le niveau ACTUEL du joueur (s'il l'a changé entre-temps).
 - À prévoir : jour sans fichier de questions (génération ratée) = compté comme manqué pour l'instant.
 
 ## À faire plus tard
-- Phase 6 (demande utilisateur) : refaire le rendu des accessoires de Coco, mieux adaptés à sa forme (taille, placement, intégration).
 
 ## Idées (v2)
 - Blender (demande utilisateur) : rendu 3D figé pour l'icône de l'app / écran de démarrage (Phase 6). Coco animé reste en SVG 2,5D (animations, poids, retouches).

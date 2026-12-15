@@ -1,9 +1,10 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
   import { app } from '../lib/app/app.svelte';
   import { CHOOSE_THEME_URL, QUESTIONS_HOUR, QUESTIONS_MINUTE } from '../lib/app/config';
   import { buildChests } from '../lib/core/chests';
   import { addDays, isParisTimeReached, monthOf } from '../lib/core/dates';
-  import { repairDaysLeft } from '../lib/core/repair';
+  import { canRepair, repairDaysLeft } from '../lib/core/repair';
   import { buildRoad, monthScore, type Coin } from '../lib/core/road';
   import { computeStreak } from '../lib/core/streak';
   import { needsNextThemeReminder, THEME_NAMES } from '../lib/core/themes';
@@ -40,6 +41,22 @@
       return;
     }
     todayState = 'loading';
+    load(today);
+  });
+
+  // Questions pas encore là (ou pas de réseau) : on réessaie chaque minute à partir de 8h30,
+  // sans recharger l'app ni faire clignoter l'écran.
+  $effect(() => {
+    const now = app.now; // seule dépendance : une fois par minute
+    untrack(() => {
+      const waiting = todayState === 'late' || todayState === 'offline';
+      const due =
+        todayState === 'sleeping' && isParisTimeReached(now, QUESTIONS_HOUR, QUESTIONS_MINUTE);
+      if (waiting || due) load(app.today);
+    });
+  });
+
+  function load(today: string) {
     void fetchQuestions(today).then((r) => {
       if (today !== app.today) return;
       if (r.status === 'ok') todayState = 'ready';
@@ -49,7 +66,7 @@
           ? 'late'
           : 'sleeping';
     });
-  });
+  }
 
   const emotion = $derived<Emotion>(
     todayState === 'done'
@@ -83,6 +100,7 @@
     if (!repairCoin) return;
     const date = repairCoin.date;
     repairCoin = null;
+    if (!canRepair(date, app.today, app.progress.days[date])) return; // fenêtre close entre-temps
     app.go({ name: 'quiz', date, repair: true });
   }
 </script>

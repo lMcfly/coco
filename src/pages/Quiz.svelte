@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { canRepair } from '../lib/core/repair';
   import { onDestroy, onMount } from 'svelte';
   import { fade } from 'svelte/transition';
   import { setBusy } from '../pwa';
@@ -41,7 +42,9 @@
       error =
         r.status === 'offline'
           ? 'Pas de réseau : impossible de charger les questions.'
-          : 'Les questions de ce jour sont introuvables.';
+          : r.status === 'invalid'
+            ? 'Les questions de ce jour sont abîmées. Coco prévient l’équipe… enfin, il essaie.'
+            : 'Les questions de ce jour sont introuvables.';
       return;
     }
     questions = questionsFor(r.file, app.progress.player?.englishLevel ?? 'beginner');
@@ -71,11 +74,14 @@
     let repaired = false;
     const now = new Date();
     if (repair) {
-      const r = recordRepair(app.progress, date, app.today, score, now);
+      // Fenêtre dépassée pendant le quiz (minuit) : pas de réparation, mais pas de blocage.
+      const r = canRepair(date, app.today, app.progress.days[date])
+        ? recordRepair(app.progress, date, app.today, score, now)
+        : { progress: app.progress, repaired: false };
       repaired = r.repaired;
       app.update(() => r.progress);
-    } else {
-      app.update((p) => recordDay(p, date, score, now));
+    } else if (!app.progress.days[date]) {
+      app.update((p) => recordDay(p, date, score, now)); // un seul essai, même en 2 onglets
     }
     const after = buildChests(month, buildRoad(month, app.today, app.progress.days));
     const chest =

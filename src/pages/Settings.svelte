@@ -2,11 +2,10 @@
   import { app } from '../lib/app/app.svelte';
   import { ENGLISH_LEVEL_NAMES } from '../lib/core/english-test';
   import { ENGLISH_LEVELS } from '../lib/core/themes';
-  import { exportBackupCode, exportBackupJson, importBackup } from '../lib/storage/backup';
+  import { exportBackupCode, exportBackupJson } from '../lib/storage/backup';
   import { NAME_MAX_LENGTH, setNotifications, setPlayer } from '../lib/storage/progress';
   import Button from '../lib/ui/common/Button.svelte';
   import PageHeader from '../lib/ui/common/PageHeader.svelte';
-  import Sheet from '../lib/ui/common/Sheet.svelte';
   import {
     askPermission,
     canNotify,
@@ -16,19 +15,17 @@
   } from '../lib/ui/notifications';
   import IosInstallTip from '../lib/ui/onboarding/IosInstallTip.svelte';
   import PushCode from '../lib/ui/settings/PushCode.svelte';
+  import RestoreSheet from '../lib/ui/settings/RestoreSheet.svelte';
 
   const player = $derived(app.progress.player);
   let name = $state(app.progress.player?.name ?? '');
   let message = $state('');
   let importOpen = $state(false);
-  let importText = $state('');
-  let importError = $state('');
 
   function saveName() {
     const clean = name.trim();
     if (!player || !clean || clean === player.name) return;
     app.update((p) => setPlayer(p, clean, player.englishLevel));
-    message = 'Prénom enregistré.';
   }
 
   function setLevel(level: (typeof ENGLISH_LEVELS)[number]) {
@@ -44,8 +41,12 @@
   }
 
   async function copyCode() {
-    await navigator.clipboard.writeText(exportBackupCode(app.progress));
-    message = 'Code copié ! Garde-le précieusement (notes, mail à toi-même…).';
+    try {
+      await navigator.clipboard.writeText(exportBackupCode(app.progress));
+      message = 'Code copié ! Garde-le précieusement (notes, mail à toi-même…).';
+    } catch {
+      message = 'Copie impossible ici : utilise « Télécharger un fichier ».';
+    }
   }
 
   function downloadFile() {
@@ -57,23 +58,10 @@
     URL.revokeObjectURL(a.href);
   }
 
-  async function readFile(e: Event) {
-    const file = (e.currentTarget as HTMLInputElement).files?.[0];
-    if (file) importText = await file.text();
-  }
-
-  function doImport() {
-    try {
-      const progress = importBackup(importText);
-      app.update(() => progress);
-      importOpen = false;
-      importText = '';
-      importError = '';
-      name = progress.player?.name ?? '';
-      message = 'Progression restaurée !';
-    } catch (error) {
-      importError = (error as Error).message;
-    }
+  function restored() {
+    importOpen = false;
+    name = app.progress.player?.name ?? '';
+    message = 'Progression restaurée !';
   }
 </script>
 
@@ -86,7 +74,14 @@
       <section>
         <h2>Toi</h2>
         <label for="name">Prénom</label>
-        <input id="name" bind:value={name} maxlength={NAME_MAX_LENGTH} onblur={saveName} />
+        <input
+          id="name"
+          bind:value={name}
+          maxlength={NAME_MAX_LENGTH}
+          oninput={saveName}
+          onblur={saveName}
+          enterkeyhint="done"
+        />
         <p class="label">Niveau d’anglais</p>
         <div class="segmented" role="radiogroup" aria-label="Niveau d’anglais">
           {#each ENGLISH_LEVELS as level (level)}
@@ -140,19 +135,7 @@
 </div>
 
 {#if importOpen}
-  <Sheet onclose={() => (importOpen = false)}>
-    <div class="import">
-      <h2>Restaurer une sauvegarde</h2>
-      <p class="soft">⚠️ Remplace la progression actuelle de ce téléphone.</p>
-      <textarea bind:value={importText} rows="4" placeholder="Colle ton code COCO1.…"></textarea>
-      <label class="file">
-        ou choisir un fichier
-        <input type="file" accept="application/json,.json" onchange={readFile} />
-      </label>
-      {#if importError}<p class="error" role="alert">{importError}</p>{/if}
-      <Button size="lg" disabled={!importText.trim()} onclick={doImport}>Restaurer</Button>
-    </div>
-  </Sheet>
+  <RestoreSheet onclose={() => (importOpen = false)} ondone={restored} />
 {/if}
 
 <style>
@@ -188,8 +171,7 @@
     font-weight: var(--fw-bold);
     font-size: var(--fs-sm);
   }
-  input:not([type='file']),
-  textarea {
+  input:not([type='file']) {
     min-height: 48px;
     padding: var(--sp-2) var(--sp-3);
     border: 2px solid var(--c-decor-soft);
@@ -230,19 +212,6 @@
     border-radius: var(--radius-md);
     background: var(--c-success-bg);
     color: var(--c-success);
-    font-weight: var(--fw-bold);
-  }
-  .import {
-    display: grid;
-    gap: var(--sp-3);
-  }
-  .file {
-    display: grid;
-    gap: var(--sp-1);
-    color: var(--c-text-soft);
-  }
-  .error {
-    color: var(--c-error);
     font-weight: var(--fw-bold);
   }
 </style>

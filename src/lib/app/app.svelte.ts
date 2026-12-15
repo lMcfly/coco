@@ -53,10 +53,17 @@ class AppState {
     this.loadIssue = issue;
     this.screen = this.startScreen();
     void fetchSchedule().then((s) => (this.schedule = s));
-    setInterval(() => (this.now = new Date()), MINUTE_MS);
+    setInterval(() => this.tick(), MINUTE_MS);
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') this.now = new Date();
+      if (document.visibilityState === 'visible') this.tick();
     });
+    window.addEventListener('online', () => this.tick());
+  }
+
+  /** Avance l'horloge ; au changement de mois, montre le récap si l'accueil est affiché. */
+  private tick(): void {
+    this.now = new Date();
+    if (this.screen.name === 'home' && this.progress.player) this.screen = this.startScreen();
   }
 
   private startScreen(): Screen {
@@ -71,6 +78,13 @@ class AppState {
     this.progress = next;
     if (this.loadIssue === 'newer-version') return; // jamais écraser une version plus récente
     this.saveFailed = !saveProgress(localStorage, $state.snapshot(next) as Progress);
+  }
+
+  /** Remplace toute la progression (sauvegarde importée) ; false si l'écriture échoue. */
+  restore(progress: Progress): boolean {
+    this.loadIssue = null; // import volontaire : il remplace aussi une version plus récente
+    this.update(() => progress);
+    return !this.saveFailed;
   }
 
   go(screen: Screen): void {

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RestoreSheet from '../lib/ui/settings/RestoreSheet.svelte';
   import { fly } from 'svelte/transition';
   import { app } from '../lib/app/app.svelte';
   import { ENGLISH_LEVEL_NAMES, ENGLISH_TEST, levelFromScore } from '../lib/core/english-test';
@@ -16,6 +17,7 @@
   type Step = 'welcome' | 'name' | 'level' | 'test' | 'result' | 'notifications';
 
   let step = $state<Step>('welcome');
+  let restoreOpen = $state(false);
   let name = $state('');
   let level = $state<EnglishLevel>('beginner');
   let testIndex = $state(0);
@@ -70,6 +72,9 @@
           <h1>Coco</h1>
           <p class="soft">5 questions par jour, 2 minutes, une route de pièces d’or.</p>
           <Button size="lg" onclick={() => (step = 'name')}>On y va !</Button>
+          <Button variant="ghost" onclick={() => (restoreOpen = true)}>
+            J’ai déjà une sauvegarde
+          </Button>
         {:else if step === 'name'}
           <label for="name">Ton prénom</label>
           <input
@@ -137,6 +142,10 @@
     {/key}
   </main>
 </div>
+
+{#if restoreOpen}
+  <RestoreSheet onclose={() => (restoreOpen = false)} ondone={() => app.go({ name: 'home' })} />
+{/if}
 
 <style>
   main {
