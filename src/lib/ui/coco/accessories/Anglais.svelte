@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ContactShadow from './ContactShadow.svelte';
   import type { Part } from './types';
   let { part }: { part: Part } = $props();
   const id = $props.id();
@@ -24,19 +25,26 @@
       <stop offset="1" stop-color="#0d0b0a" />
     </linearGradient>
   </defs>
-  <ellipse cx="100" cy="53" rx="55" ry="10" fill="#0a0908" />
-  <ellipse cx="100" cy="50" rx="55" ry="10" fill="url(#{id}-brim)" />
-  <path d="M64 50 Q62 4 100 4 Q138 4 136 50 Z" fill="url(#{id}-felt)" />
-  <path d="M64 40 Q100 46 136 40 L136 49 Q100 55 64 49 Z" fill="url(#{id}-band)" />
-  <ellipse
-    cx="84"
-    cy="18"
-    rx="12"
-    ry="6"
-    fill="#fff"
-    opacity="0.18"
-    transform="rotate(-25 84 18)"
-  />
+  <ContactShadow cy={66} rx={52} ry={9} />
+  <g transform="rotate(-9 100 52)">
+    <path d="M38 56 Q40 64 100 66 Q160 64 162 56 Q160 47 100 46 Q40 47 38 56 Z" fill="#0a0908" />
+    <path
+      d="M38 53 Q36 45 52 44 Q100 40 148 44 Q164 45 162 53 Q158 60 100 61 Q42 60 38 53 Z"
+      fill="url(#{id}-brim)"
+    />
+    <path d="M60 51 Q57 -2 100 -2 Q143 -2 140 51 Q100 57 60 51 Z" fill="url(#{id}-felt)" />
+    <path d="M61 40 Q100 47 139 40 L140 50 Q100 57 60 50 Z" fill="url(#{id}-band)" />
+    <path d="M128 41 l7 -1 v9 l-7 1 Z" fill="#8a1a2c" />
+    <ellipse
+      cx="82"
+      cy="14"
+      rx="13"
+      ry="6"
+      fill="#fff"
+      opacity="0.2"
+      transform="rotate(-25 82 14)"
+    />
+  </g>
 {/if}
 
 <style>

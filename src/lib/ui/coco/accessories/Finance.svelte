@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ContactShadow from './ContactShadow.svelte';
   import type { Part } from './types';
   let { part }: { part: Part } = $props();
   const id = $props.id();
@@ -12,14 +13,18 @@
       <stop offset="1" stop-color="#12306e" />
     </linearGradient>
   </defs>
-  <path d="M96 158 H104 L110 186 L100 197 L90 186 Z" fill="url(#{id}-silk)" />
-  <path d="M93 148 H107 L104 158 H96 Z" fill="#163d86" />
-  <path d="M95 149 H103 L101 156 H97 Z" fill="#4d8cf0" opacity="0.6" />
-  <g stroke="#f7c331" stroke-width="2.2" opacity="0.9">
-    <path d="M95 168 L106 174" />
-    <path d="M93 178 L108 185" />
+  <ContactShadow cy={170} rx={26} ry={6} opacity={0.35} />
+  <g transform="translate(100 164)">
+    <path d="M-4 -4 L-28 -14 Q-33 0 -28 14 L-4 4 Z" fill="url(#{id}-silk)" />
+    <path d="M4 -4 L28 -14 Q33 0 28 14 L4 4 Z" fill="url(#{id}-silk)" />
+    <g fill="#f7c331" opacity="0.9">
+      <circle cx="-20" cy="-4" r="1.8" /><circle cx="-14" cy="5" r="1.8" />
+      <circle cx="20" cy="-4" r="1.8" /><circle cx="14" cy="5" r="1.8" />
+    </g>
+    <path d="M-26 -10 Q-18 -9 -8 -4" stroke="#fff" stroke-width="1.6" opacity="0.35" fill="none" />
+    <rect x="-6" y="-7" width="12" height="14" rx="4" fill="#163d86" />
+    <rect x="-4" y="-5" width="5" height="5" rx="2" fill="#4d8cf0" opacity="0.6" />
   </g>
-  <path d="M99 160 L97 190" stroke="#fff" stroke-width="1.5" opacity="0.25" />
 {:else if part === 'face'}
   <defs>
     <linearGradient id="{id}-frame" x1="0" y1="0" x2="0" y2="1">

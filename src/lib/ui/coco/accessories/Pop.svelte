@@ -6,21 +6,21 @@
 
 {#if part === 'back'}
   <path
-    d="M30 104 Q30 16 100 16 Q170 16 170 104"
+    d="M30 104 Q30 32 100 32 Q170 32 170 104"
     fill="none"
     stroke="#a8285e"
     stroke-width="11"
     stroke-linecap="round"
   />
   <path
-    d="M30 104 Q30 16 100 16 Q170 16 170 104"
+    d="M30 104 Q30 32 100 32 Q170 32 170 104"
     fill="none"
     stroke="#ff5c9f"
     stroke-width="8"
     stroke-linecap="round"
   />
   <path
-    d="M40 70 Q48 26 100 22"
+    d="M40 74 Q48 40 100 38"
     fill="none"
     stroke="#ffc2dc"
     stroke-width="2.5"

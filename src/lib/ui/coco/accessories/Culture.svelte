@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ContactShadow from './ContactShadow.svelte';
   import type { Part } from './types';
   let { part }: { part: Part } = $props();
   const id = $props.id();
@@ -21,7 +22,16 @@
       <stop offset="1" stop-color="#5c5c62" />
     </linearGradient>
   </defs>
-  <g class="bulb">
+  <ContactShadow cy={50} rx={12} ry={4} opacity={0.4} />
+  <path
+    d="M100 46 c-7 -2 -7 -6 0 -6 c7 0 7 -4 0 -6 c-7 -2 -7 -6 0 -6 c7 0 7 -4 0 -6"
+    fill="none"
+    stroke="url(#{id}-screw)"
+    stroke-width="3"
+    stroke-linecap="round"
+  />
+  <ellipse cx="100" cy="46" rx="7" ry="3" fill="url(#{id}-screw)" />
+  <g class="bulb" transform="translate(0 -12)">
     <circle cx="100" cy="2" r="34" fill="url(#{id}-halo)" />
     <path
       d="M100 -16 a19 19 0 0 1 11 34.5 v7 h-22 v-7 a19 19 0 0 1 11 -34.5 Z"
