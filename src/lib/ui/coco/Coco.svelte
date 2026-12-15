@@ -79,7 +79,7 @@
     </g>
 
     <g class="upper">
-      {#if theme}<Accessory {theme} part="back" />{/if}
+      {#if theme}<g filter={g('soft')}><Accessory {theme} part="back" /></g>{/if}
 
       <g class="arm left" class:up={armsUp}>
         <path class="limb" d="M38 112 Q22 124 20 140" />
@@ -91,7 +91,9 @@
         <path class="limb hi" d="M161 112.5 Q176.5 123 179.5 138" />
         <circle cx="180" cy="142" r="8" fill={g('ball')} />
         {#if theme}
-          <g transform="translate(180 142)"><Accessory {theme} part="hand" /></g>
+          <g transform="translate(180 142)" filter={g('soft')}>
+            <Accessory {theme} part="hand" />
+          </g>
         {/if}
       </g>
 
@@ -113,7 +115,7 @@
         <g class="features">
           <CocoFace {emotion} />
           {#if theme}
-            <Accessory {theme} part="face" />
+            <g filter={g('soft')}><Accessory {theme} part="face" /></g>
             <g filter={g('soft')}><Accessory {theme} part="head" /></g>
           {/if}
         </g>
