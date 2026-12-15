@@ -4,7 +4,7 @@
 Construire la v1 de Coco en suivant le plan ci-dessous, étape par étape.
 
 ## Prochaine étape
-- [ ] Étape 0.2 — Workflow `deploy.yml` (nécessite le repo GitHub `coco` relié en remote)
+- [ ] Étape 0.2 — Workflow `deploy.yml` 
 
 ## Plan de développement
 Chaque étape se termine par : check + tests + build OK → commit + push → PROGRESS à jour.
@@ -70,7 +70,6 @@ Une étape = idéalement une session.
 -
 
 ## Bloquants / questions ouvertes
-- Repo local sans remote : le commit 0.1 n'est pas encore poussé (créer le repo GitHub `coco`, puis `git remote add origin` + push).
 - Hypothèse : base Vite `/coco/` (nom du repo) ; surchargeable via `BASE_PATH`.
 - Hypothèse : une pièce ratée (< 3/5) est réparable dans les 7 jours comme un jour manqué.
 
