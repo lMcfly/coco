@@ -16,11 +16,14 @@
   import IosInstallTip from '../lib/ui/onboarding/IosInstallTip.svelte';
   import PushCode from '../lib/ui/settings/PushCode.svelte';
   import RestoreSheet from '../lib/ui/settings/RestoreSheet.svelte';
+  import RescueCopies from '../lib/ui/settings/RescueCopies.svelte';
+  import { listRescueCopies } from '../lib/storage/rescue';
 
   const player = $derived(app.progress.player);
   let name = $state(app.progress.player?.name ?? '');
   let message = $state('');
   let importOpen = $state(false);
+  const hasRescue = listRescueCopies(localStorage).length > 0;
 
   function saveName() {
     const clean = name.trim();
@@ -109,6 +112,13 @@
           <p class="soft">Ce navigateur ne gère pas les notifications.</p>
         {/if}
       </section>
+
+      {#if hasRescue}
+        <section>
+          <h2>Copies de secours</h2>
+          <RescueCopies ondone={() => (name = app.progress.player?.name ?? name)} />
+        </section>
+      {/if}
 
       <section>
         <h2>Sauvegarder ma progression</h2>

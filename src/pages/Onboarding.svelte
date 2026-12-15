@@ -1,5 +1,6 @@
 <script lang="ts">
   import RestoreSheet from '../lib/ui/settings/RestoreSheet.svelte';
+  import RescueCopies from '../lib/ui/settings/RescueCopies.svelte';
   import { fly } from 'svelte/transition';
   import { app } from '../lib/app/app.svelte';
   import { ENGLISH_LEVEL_NAMES, ENGLISH_TEST, levelFromScore } from '../lib/core/english-test';
@@ -75,6 +76,7 @@
           <Button variant="ghost" onclick={() => (restoreOpen = true)}>
             J’ai déjà une sauvegarde
           </Button>
+          <RescueCopies ondone={() => app.progress.player && app.go({ name: 'home' })} />
         {:else if step === 'name'}
           <label for="name">Ton prénom</label>
           <input

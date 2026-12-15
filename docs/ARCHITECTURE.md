@@ -38,7 +38,8 @@ src/
   lib/core/            LOGIQUE PURE, testée : quiz.ts, road.ts, repair.ts,
                        themes.ts, streak.ts, chests.ts, dates.ts (fuseau Europe/Paris),
                        contrast.ts, archive.ts (mois passés, récap), english-test.ts, push.ts
-  lib/storage/         progress.ts (localStorage + versions + migrations), backup.ts
+  lib/storage/         progress.ts (localStorage + versions + migrations), backup.ts,
+                       rescue.ts (récupération des copies de secours)
   lib/app/             app.svelte.ts (état global en runes : écran, progression, thème),
                        config.ts (URL du repo, heure des questions)
   lib/data/            questions.ts (fetch + validation zod côté client), fetchSchedule

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RescueCopies from '../lib/ui/settings/RescueCopies.svelte';
   import { untrack } from 'svelte';
   import { app } from '../lib/app/app.svelte';
   import { CHOOSE_THEME_URL, QUESTIONS_HOUR, QUESTIONS_MINUTE } from '../lib/app/config';
@@ -128,7 +129,10 @@
   </header>
 
   {#if app.loadIssue === 'corrupt'}
-    <p class="banner">Ta progression était abîmée : je l’ai mise de côté et on repart à zéro.</p>
+    <div class="banner">
+      <p>Ta progression était abîmée : je l’ai mise de côté. Récupère ce qui peut l’être :</p>
+      <RescueCopies />
+    </div>
   {:else if app.loadIssue === 'newer-version'}
     <p class="banner">Une version plus récente de Coco est en cours d’installation…</p>
   {:else if app.saveFailed}
@@ -234,6 +238,9 @@
   .score {
     color: var(--c-text-soft);
     font-size: var(--fs-sm);
+  }
+  .banner p {
+    margin: 0 0 var(--sp-2);
   }
   .banner {
     margin: 0 var(--sp-3) var(--sp-2);

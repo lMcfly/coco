@@ -16,7 +16,7 @@ export const NAME_MAX_LENGTH = 30;
 
 const dateKey = z.string().refine(isDateKey, { message: 'Date invalide' });
 
-const dayRecordSchema = z.strictObject({
+export const dayRecordSchema = z.strictObject({
   score: z.number().int().min(0).max(5),
   playedAt: z.iso.datetime(),
   repairedOn: dateKey.optional(),
