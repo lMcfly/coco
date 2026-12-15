@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-15",
+  "theme": "pop",
+  "sets": {
+    "default": [
+      {
+        "id": "2026-12-15-1",
+        "question": "Qui a réalisé le film « Titanic » (1997) ?",
+        "choices": [
+          "Steven Spielberg",
+          "James Cameron",
+          "Ridley Scott",
+          "Christopher Nolan"
+        ],
+        "answer": 1,
+        "explanation": "James Cameron est aussi le réalisateur de « Terminator » et d'« Avatar ». Il a même plongé vers l'épave du vrai Titanic.",
+        "fingerprint": "realisateur de titanic",
+        "news": false,
+        "translation": null
+      },
+      {
+        "id": "2026-12-15-2",
+        "question": "Comment s'appelle le frère de Mario dans les jeux Nintendo ?",
+        "choices": [
+          "Luigi",
+          "Wario",
+          "Waluigi",
+          "Toad"
+        ],
+        "answer": 0,
+        "explanation": "Luigi, à la salopette verte, est apparu en 1983 dans « Mario Bros. ». Son nom rappellerait « ruiji », qui veut dire « semblable » en japonais.",
+        "fingerprint": "frere de mario luigi",
+        "news": false,
+        "translation": null
+      },
+      {
+        "id": "2026-12-15-3",
+        "question": "Quel groupe a publié l'album « Abbey Road » en 1969 ?",
+        "choices": [
+          "The Rolling Stones",
+          "Pink Floyd",
+          "The Who",
+          "The Beatles"
+        ],
+        "answer": 3,
+        "explanation": "La pochette, où les quatre membres traversent un passage piéton, est l'une des plus imitées au monde.",
+        "fingerprint": "abbey road album des beatles",
+        "news": false,
+        "translation": null
+      },
+      {
+        "id": "2026-12-15-4",
+        "question": "Dans « Game of Thrones », quelle maison a pour emblème un loup ?",
+        "choices": [
+          "Lannister",
+          "Targaryen",
+          "Stark",
+          "Baratheon"
+        ],
+        "answer": 2,
+        "explanation": "Les Stark ont pour devise « Winter is coming ». Les Lannister ont un lion, les Targaryen un dragon, les Baratheon un cerf.",
+        "fingerprint": "maison stark loup game of thrones",
+        "news": false,
+        "translation": null
+      },
+      {
+        "id": "2026-12-15-5",
+        "question": "Quelle encyclopédie collaborative en ligne a été lancée en janvier 2001 ?",
+        "choices": [
+          "Encarta",
+          "Wikipédia",
+          "Quora",
+          "Google Earth"
+        ],
+        "answer": 1,
+        "explanation": "Wikipédia est écrite et corrigée par des bénévoles. Son nom mêle « wiki » (rapide, en hawaïen) et « encyclopédie ».",
+        "fingerprint": "wikipedia encyclopedie lancee en 2001",
+        "news": false,
+        "translation": null
+      }
+    ]
+  }
+}

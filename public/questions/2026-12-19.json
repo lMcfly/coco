@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-19",
+  "theme": "pop",
+  "sets": {
+    "default": [
+      {
+        "id": "2026-12-19-1",
+        "question": "Dans quel film de 1999 le héros Neo choisit-il entre une pilule rouge et une pilule bleue ?",
+        "choices": [
+          "Matrix",
+          "eXistenZ",
+          "Dark City",
+          "Blade Runner"
+        ],
+        "answer": 0,
+        "explanation": "Pilule rouge : découvrir la vérité. Pilule bleue : retourner dans l'illusion. « Matrix » est réalisé par les Wachowski.",
+        "fingerprint": "matrix pilule rouge 1999",
+        "news": false,
+        "translation": null
+      },
+      {
+        "id": "2026-12-19-2",
+        "question": "Quelle chanteuse a sorti le tube « Like a Prayer » en 1989 ?",
+        "choices": [
+          "Cher",
+          "Madonna",
+          "Cyndi Lauper",
+          "Whitney Houston"
+        ],
+        "answer": 1,
+        "explanation": "Madonna a aussi chanté « Like a Virgin » (1984) et « Vogue » (1990), deux autres grands succès.",
+        "fingerprint": "like a prayer madonna",
+        "news": false,
+        "translation": null
+      },
+      {
+        "id": "2026-12-19-3",
+        "question": "Quel personnage jaune d'arcade, sorti en 1980, mange des gommes dans un labyrinthe ?",
+        "choices": [
+          "Q*bert",
+          "Frogger",
+          "Pac-Man",
+          "Pong"
+        ],
+        "answer": 2,
+        "explanation": "Son créateur, Toru Iwatani, dit s'être inspiré d'une pizza dont il manquait une part. Quatre fantômes lui courent après.",
+        "fingerprint": "pacman jeu arcade 1980",
+        "news": false,
+        "translation": null
+      },
+      {
+        "id": "2026-12-19-4",
+        "question": "Dans « Les Simpson », comment s'appelle le bar où Homer retrouve ses amis ?",
+        "choices": [
+          "Chez Apu",
+          "Le Krusty Burger",
+          "Chez Barney",
+          "Chez Moe"
+        ],
+        "answer": 3,
+        "explanation": "Le bar de Moe (« Moe's Tavern » en version originale) existe depuis les débuts de la série, diffusée depuis 1989.",
+        "fingerprint": "bar de homer chez moe",
+        "news": false,
+        "translation": null
+      },
+      {
+        "id": "2026-12-19-5",
+        "question": "Dans quel pays les emojis ont-ils été inventés, à la fin des années 1990 ?",
+        "choices": [
+          "Japon",
+          "Corée du Sud",
+          "États-Unis",
+          "Finlande"
+        ],
+        "answer": 0,
+        "explanation": "Ils sont nés sur les téléphones mobiles japonais ; Shigetaka Kurita en a dessiné une célèbre série en 1999. « Emoji » vient du japonais : « e » (image) et « moji » (caractère).",
+        "fingerprint": "emoji inventes au japon",
+        "news": false,
+        "translation": null
+      }
+    ]
+  }
+}

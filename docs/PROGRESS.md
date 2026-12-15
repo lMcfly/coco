@@ -4,7 +4,7 @@
 Construire la v1 de Coco en suivant le plan ci-dessous, étape par étape.
 
 ## Prochaine étape
-- [ ] Étape 4.5 — Test réel (BLOQUÉ : secret `CLAUDE_CODE_OAUTH_TOKEN` absent — run du 2026-12-15 : préparation OK, échec à l'appel Claude faute de jeton) ; 5.3 (BLOQUÉ : clés VAPID + téléphones, DEMARRAGE.md étape 6) ; v1 terminée côté code
+- [ ] Étape 4.5 — Vérifier la 1re vraie génération par la tâche planifiée « Coco — questions du jour » (22/12, le stock couvre 15→21) ; 5.3 notifications (BLOQUÉ : clés VAPID + téléphones) ; 5.3 (BLOQUÉ : clés VAPID + téléphones, DEMARRAGE.md étape 6) ; v1 terminée côté code
 
 ## Plan de développement
 Chaque étape se termine par : check + tests + build OK → commit + push → PROGRESS à jour.
@@ -87,6 +87,8 @@ Une étape = idéalement une session.
 
 - Phase 6 : accessoires refaits (posés sur Coco avec ombre portée, objets tenus par un pouce, nœud papillon Finance, ampoule sur ressort ; aperçu `docs/coco-accessoires.png`). Lighthouse : perf 99, bonnes pratiques 100, accessibilité 92 (seule pénalité : zoom bloqué, demandé). Relecture `relecteur` corrigée : questions rechargées seules après 8h30 / retour du réseau, réparation qui expire à minuit pendant le quiz, un seul essai même en 2 onglets, prénom enregistré à la frappe, import qui remplace aussi une « version plus récente », copie du code sécurisée, « J'ai déjà une sauvegarde » dès le premier écran, récap affiché au changement de mois sans relancer.
 
+- Génération sans jeton (demande utilisateur) : tâche planifiée Claude Code quotidienne 5h43 Paris → `prompts/daily-session.md` ; `generate.yml` passé en manuel. Stock Pop Culture du 15 au 21/12 (35 questions sans actu, relues, historique `public/data/history/pop.json`) ; décembre = Pop. Historique désormais trié par date.
+
 ## Bugs connus
 -
 
@@ -99,7 +101,7 @@ Une étape = idéalement une session.
 - Hypothèse : une pièce ratée le jour même n'est réparable qu'à partir du lendemain (un seul essai par jour, SPEC §4.5).
 - Hypothèse : jours 29–31 sans coffre (pas de bloc de 7) ; les pièces réparées comptent pour les coffres.
 - Hypothèse : on ne peut changer que le thème d'un mois futur (pas le mois en cours) ; un thème est interdit s'il est celui du mois d'avant OU d'après.
-- Décembre 2026 n'a pas encore de thème (`themes.json` vide) : à choisir avant la Phase 4, sinon tirage au sort.
+- Décembre 2026 = Pop Culture (stock écrit à l'avance, à remodifier plus tard selon l'utilisateur).
 - Hypothèse : réparer un jour du mois Anglais utilise le niveau ACTUEL du joueur (s'il l'a changé entre-temps).
 - À prévoir : jour sans fichier de questions (génération ratée) = compté comme manqué pour l'instant.
 

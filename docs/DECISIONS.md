@@ -2,6 +2,11 @@
 
 > Choix déjà tranchés. Ne pas les rediscuter sans raison nouvelle. Plus récent en haut.
 
+### 2026-12-15 — Génération par tâche planifiée Claude Code (demande utilisateur)
+- **Choix** : la génération quotidienne passe par une tâche planifiée Claude Code cloud (5h43 Paris, nouvelle session chaque jour) qui suit `prompts/daily-session.md` : mêmes scripts (prepare / validate / historique), commit + push direct sur main (déclenche deploy). Raison : pas de jeton `CLAUDE_CODE_OAUTH_TOKEN` à créer (demande un terminal). `generate.yml` reste en secours (lancement manuel, planification retirée).
+- **Conséquence** : pas de nouvel essai automatique si la session échoue (relancer la tâche à la main) ; stock d'avance possible (un jour déjà présent est sauté).
+- **Rejeté** : clé API Anthropic (payante).
+
 ### 2026-12-15 — Notifications (Phase 5)
 - **Choix** : `web-push` (dev, utilisé seulement dans Actions) ; clé VAPID publique en **variable** de repo (lue au build par `VITE_VAPID_PUBLIC_KEY`), privée en **secret** ; gestionnaire `push` dans `public/push-sw.js` importé par le SW Workbox (`importScripts`) plutôt que de passer en `injectManifest` ; sujet VAPID = URL du repo (pas d'e-mail personnel).
 

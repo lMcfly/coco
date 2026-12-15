@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-17",
+  "theme": "pop",
+  "sets": {
+    "default": [
+      {
+        "id": "2026-12-17-1",
+        "question": "Dans « Star Wars », qui est le père de Luke Skywalker ?",
+        "choices": ["Obi-Wan Kenobi", "Dark Vador", "Palpatine", "Han Solo"],
+        "answer": 1,
+        "explanation": "La révélation arrive dans « L'Empire contre-attaque » (1980) et reste l'un des retournements les plus célèbres du cinéma.",
+        "fingerprint": "pere de luke skywalker",
+        "news": false,
+        "translation": null
+      },
+      {
+        "id": "2026-12-17-2",
+        "question": "Quel groupe suédois a chanté « Dancing Queen » ?",
+        "choices": ["ABBA", "Roxette", "Europe", "A-ha"],
+        "answer": 0,
+        "explanation": "Le nom ABBA vient des initiales de ses membres : Agnetha, Björn, Benny et Anni-Frid. Le groupe a gagné l'Eurovision en 1974.",
+        "fingerprint": "abba dancing queen suede",
+        "news": false,
+        "translation": null
+      },
+      {
+        "id": "2026-12-17-3",
+        "question": "Dans quelle série de jeux Nintendo incarne-t-on le héros Link ?",
+        "choices": ["Metroid", "Zelda", "Kirby", "Pokémon"],
+        "answer": 1,
+        "explanation": "Petite confusion fréquente : Link est le héros, et Zelda est la princesse qu'il aide.",
+        "fingerprint": "link heros de zelda",
+        "news": false,
+        "translation": null
+      },
+      {
+        "id": "2026-12-17-4",
+        "question": "Dans la série « Friends », comment s'appelle le café où se retrouvent les amis ?",
+        "choices": ["Java Joe's", "The Grind", "Central Perk", "Café Nervosa"],
+        "answer": 2,
+        "explanation": "Le grand canapé orange du Central Perk est devenu un décor culte de la série, diffusée de 1994 à 2004.",
+        "fingerprint": "cafe central perk friends",
+        "news": false,
+        "translation": null
+      },
+      {
+        "id": "2026-12-17-5",
+        "question": "Quel réseau social Mark Zuckerberg a-t-il lancé en 2004 depuis l'université de Harvard ?",
+        "choices": ["Snapchat", "MySpace", "Instagram", "Facebook"],
+        "answer": 3,
+        "explanation": "Facebook était d'abord réservé aux étudiants de Harvard, avant de s'ouvrir à d'autres universités puis au grand public.",
+        "fingerprint": "facebook fonde a harvard en 2004",
+        "news": false,
+        "translation": null
+      }
+    ]
+  }
+}

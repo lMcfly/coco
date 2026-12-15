@@ -24,7 +24,8 @@ Téléphone (PWA installée)
 .claude/agents/        explorateur, relecteur, contenu
 .github/workflows/     deploy.yml, generate.yml, notify.yml, choose-theme.yml
 docs/                  SPEC, ARCHITECTURE, PROGRESS, DECISIONS, LESSONS, REASONING
-prompts/               generate-questions.md (prompt du générateur quotidien)
+prompts/               generate-questions.md (prompt du générateur), daily-session.md
+                       (consigne de la tâche planifiée Claude Code qui génère chaque matin)
 scripts/               prepare-day.ts, validate-questions.ts, choose-theme.ts, notify.ts,
                        lib/ (history.ts, day.ts, subscriptions.ts = logique pure testée ; files.ts = disque/outputs)
 public/
@@ -102,7 +103,7 @@ Migration v1→v2 : ajout de `recapsSeen: []`. Jours avant la première partie =
 - Ouverture : `dates.today()` (Paris) → fetch questions du jour → `road.build(mois)`.
 - Quiz : `quiz.ts` (état) → UI → `progress.saveDay()` → animation pièce.
 - Réparation : toucher pièce fissurée → `repair.canRepair()` → quiz du jour concerné.
-- Génération (chaque matin) : `prepare-day` → Claude écrit le JSON (`--check`) → données restaurées → `validate-questions` (+ historique) → commit → `deploy`.
+- Génération (chaque matin, tâche planifiée Claude Code, ou `generate.yml` à la main) : `prepare-day` → Claude écrit le JSON (`--check`) → données restaurées → `validate-questions` (+ historique) → commit → `deploy`.
 
 ## Conventions
 - Fichiers : `PascalCase.svelte`, `kebab-case.ts` ; fonctions `camelCase`.

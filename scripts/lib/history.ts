@@ -63,7 +63,8 @@ export function appendHistory(history: History, file: QuestionFile): History {
   const added = Object.values(file.sets)
     .flat()
     .map((q) => ({ d: file.date, f: q.fingerprint }));
-  return [...kept, ...added];
+  // Trié par date (tri stable) : les « plus récentes » du prompt restent les bonnes.
+  return [...kept, ...added].sort((a, b) => a.d.localeCompare(b.d));
 }
 
 /** Texte pour le prompt : les empreintes les plus récentes, une par ligne. */

@@ -69,6 +69,14 @@ describe('appendHistory', () => {
   });
 });
 
+describe('appendHistory (ordre)', () => {
+  it('garde l’historique trié par date même si un ancien jour est revalidé', () => {
+    const file = fixture('finance');
+    const next = appendHistory([{ d: '2099-01-01', f: 'futur' }], file);
+    expect(next.at(-1)?.f).toBe('futur');
+  });
+});
+
 describe('historyForPrompt', () => {
   it('garde les plus récentes, une par ligne', () => {
     const history: History = [

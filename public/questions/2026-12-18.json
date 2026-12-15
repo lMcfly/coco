@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-18",
+  "theme": "pop",
+  "sets": {
+    "default": [
+      {
+        "id": "2026-12-18-1",
+        "question": "Dans quel film Disney entend-on la chanson « Hakuna Matata » ?",
+        "choices": ["Aladdin", "Mulan", "Le Roi lion", "Tarzan"],
+        "answer": 2,
+        "explanation": "Hakuna matata signifie « pas de souci » en swahili. Le film est sorti en 1994.",
+        "fingerprint": "hakuna matata roi lion",
+        "news": false,
+        "translation": null
+      },
+      {
+        "id": "2026-12-18-2",
+        "question": "Quelle chanteuse britannique a sorti l'album « 21 » en 2011 ?",
+        "choices": ["Amy Winehouse", "Adele", "Dua Lipa", "Duffy"],
+        "answer": 1,
+        "explanation": "Adele nomme ses albums d'après son âge au moment de l'écriture : « 19 », « 21 », « 25 », « 30 ». « Rolling in the Deep » en est tiré.",
+        "fingerprint": "adele album 21",
+        "news": false,
+        "translation": null
+      },
+      {
+        "id": "2026-12-18-3",
+        "question": "Quel Pokémon porte le numéro 25 du Pokédex national ?",
+        "choices": ["Pikachu", "Salamèche", "Évoli", "Rondoudou"],
+        "answer": 0,
+        "explanation": "Les trois Pokémon de départ de la première génération sont Bulbizarre (1), Salamèche (4) et Carapuce (7). Pikachu, lui, est le 25.",
+        "fingerprint": "pikachu numero 25 pokedex",
+        "news": false,
+        "translation": null
+      },
+      {
+        "id": "2026-12-18-4",
+        "question": "Dans « Breaking Bad », quelle matière enseigne Walter White au début de la série ?",
+        "choices": ["Physique", "Chimie", "Biologie", "Mathématiques"],
+        "answer": 1,
+        "explanation": "Ce professeur de lycée se lance dans la fabrication de drogue. La série, créée par Vince Gilligan, a été diffusée de 2008 à 2013.",
+        "fingerprint": "walter white professeur de chimie",
+        "news": false,
+        "translation": null
+      },
+      {
+        "id": "2026-12-18-5",
+        "question": "Quelle plateforme de streaming de jeux vidéo, lancée en 2011, a été rachetée par Amazon en 2014 ?",
+        "choices": ["Discord", "Steam", "Mixer", "Twitch"],
+        "answer": 3,
+        "explanation": "Twitch est né d'une chaîne de vidéo en direct plus généraliste, Justin.tv, avant de se spécialiser dans le jeu vidéo.",
+        "fingerprint": "twitch rachete par amazon",
+        "news": false,
+        "translation": null
+      }
+    ]
+  }
+}

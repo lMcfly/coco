@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-20",
+  "theme": "pop",
+  "sets": {
+    "default": [
+      {
+        "id": "2026-12-20-1",
+        "question": "Quel studio d'animation japonais a produit « Mon voisin Totoro » (1988) ?",
+        "choices": ["Studio Ghibli", "Toei Animation", "Madhouse", "Gainax"],
+        "answer": 0,
+        "explanation": "Le studio, cofondé par Hayao Miyazaki, a pris pour logo Totoro lui-même, la grosse créature de la forêt.",
+        "fingerprint": "totoro studio ghibli",
+        "news": false,
+        "translation": null
+      },
+      {
+        "id": "2026-12-20-2",
+        "question": "Quel groupe a sorti « Bohemian Rhapsody » en 1975 ?",
+        "choices": ["Led Zeppelin", "Genesis", "Queen", "Supertramp"],
+        "answer": 2,
+        "explanation": "Cette chanson de près de six minutes mêle ballade, opéra et rock. Son chanteur était Freddie Mercury.",
+        "fingerprint": "bohemian rhapsody queen",
+        "news": false,
+        "translation": null
+      },
+      {
+        "id": "2026-12-20-3",
+        "question": "Dans quel pays le jeu Tetris a-t-il été inventé, en 1984 ?",
+        "choices": ["Japon", "États-Unis", "Royaume-Uni", "Union soviétique"],
+        "answer": 3,
+        "explanation": "Alexeï Pajitnov l'a imaginé à Moscou. Son nom mêle « tétra » (quatre, comme les quatre carrés des pièces) et « tennis ».",
+        "fingerprint": "tetris cree en urss",
+        "news": false,
+        "translation": null
+      },
+      {
+        "id": "2026-12-20-4",
+        "question": "Quelle série met en scène le physicien Sheldon Cooper et ses colocataires ?",
+        "choices": ["How I Met Your Mother", "The Big Bang Theory", "Modern Family", "Community"],
+        "answer": 1,
+        "explanation": "La série a été diffusée de 2007 à 2019 et a donné naissance à un spin-off consacré à Sheldon enfant : « Young Sheldon ».",
+        "fingerprint": "sheldon cooper big bang theory",
+        "news": false,
+        "translation": null
+      },
+      {
+        "id": "2026-12-20-5",
+        "question": "Que signifie le sigle GIF, ce format d'images souvent animées ?",
+        "choices": [
+          "Graphics Interchange Format",
+          "General Image File",
+          "Graphic Internet Frame",
+          "Global Image Format"
+        ],
+        "answer": 0,
+        "explanation": "Le format a été créé en 1987 par la société CompuServe, bien avant l'arrivée des réseaux sociaux.",
+        "fingerprint": "sigle gif graphics interchange format",
+        "news": false,
+        "translation": null
+      }
+    ]
+  }
+}
