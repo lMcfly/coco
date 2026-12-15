@@ -4,7 +4,7 @@
 Construire la v1 de Coco en suivant le plan ci-dessous, étape par étape.
 
 ## Prochaine étape
-- [ ] Étape 4.5 — Test réel (BLOQUÉ : secret `CLAUDE_CODE_OAUTH_TOKEN` à ajouter) ; 5.3 (BLOQUÉ : clés VAPID + téléphones, DEMARRAGE.md étape 6) ; v1 terminée côté code
+- [ ] Étape 4.5 — Test réel (BLOQUÉ : secret `CLAUDE_CODE_OAUTH_TOKEN` absent — run du 2026-12-15 : préparation OK, échec à l'appel Claude faute de jeton) ; 5.3 (BLOQUÉ : clés VAPID + téléphones, DEMARRAGE.md étape 6) ; v1 terminée côté code
 
 ## Plan de développement
 Chaque étape se termine par : check + tests + build OK → commit + push → PROGRESS à jour.

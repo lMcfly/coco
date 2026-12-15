@@ -15,3 +15,8 @@
 - [ts] Les tests utilisent `node:*` → ils sont typés par tsconfig.node.json, pas par tsconfig.json (app sans types Node).
 - [dates] `Date.UTC` lit les années 0–99 comme 1900+ → clés limitées aux années 1000–9999.
 - [dates] `isParisTimeReached` ne compare que l'heure : toujours le combiner avec `todayKey`.
+- 2026-12-15 — Un push fait avec `GITHUB_TOKEN` ne déclenche AUCUN workflow (pas de deploy) : lancer `gh workflow run deploy.yml` (permission `actions: write`).
+- 2026-12-15 — `for … && break; sleep 5; done` finit en succès même si tout a échoué : mémoriser la réussite et tester après la boucle.
+- 2026-12-15 — Inputs `workflow_dispatch` : toujours via `env:` puis `"$VAR"`, jamais `${{ inputs.x }}` dans `run:` (injection).
+- 2026-12-15 — Svelte `$effect` qui ne doit réagir qu'à l'horloge : lire `app.now` puis tout le reste dans `untrack()`, sinon boucle de rechargement.
+- 2026-12-15 — Le proxy de la session cloud refuse les API secrets/variables d'Actions : impossible de vérifier un secret d'ici, lancer le workflow pour le savoir.
