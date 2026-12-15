@@ -22,9 +22,16 @@
     }
   });
 
+  let box = $state<HTMLTextAreaElement>();
+
   async function copy() {
-    await navigator.clipboard.writeText(code);
-    copied = true;
+    try {
+      await navigator.clipboard.writeText(code);
+      copied = true;
+    } catch {
+      // Presse-papiers refusé : on sélectionne le code pour une copie manuelle.
+      box?.select();
+    }
   }
 </script>
 
@@ -40,11 +47,34 @@
       Dernière étape : copie ce code et colle-le dans le secret GitHub
       <code>PUSH_SUBSCRIPTIONS</code> (format : <code>[code1, code2]</code> pour 2 téléphones).
     </p>
+    <textarea
+      bind:this={box}
+      class="code"
+      readonly
+      rows="4"
+      aria-label="Code d’abonnement"
+      onfocus={(e) => e.currentTarget.select()}>{code}</textarea
+    >
     <Button variant="soft" onclick={copy}>{copied ? 'Code copié ✓' : 'Copier le code'}</Button>
   {/if}
 </div>
 
 <style>
+  .code {
+    width: 100%;
+    resize: none;
+    font:
+      0.72rem/1.4 ui-monospace,
+      monospace;
+    padding: var(--sp-2);
+    border-radius: 12px;
+    border: 1px solid var(--c-hairline);
+    background: var(--surface-raised);
+    color: var(--c-text);
+    word-break: break-all;
+    user-select: text;
+    -webkit-user-select: text;
+  }
   .push {
     display: grid;
     gap: var(--sp-2);
