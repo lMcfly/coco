@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
+  answerTrail,
+  comboOf,
   currentScore,
   isCurrentCorrect,
   isWinningScore,
@@ -121,5 +123,24 @@ describe('score et réussite', () => {
     expect(WIN_THRESHOLD).toBe(3);
     expect(isWinningScore(2)).toBe(false);
     expect(isWinningScore(3)).toBe(true);
+  });
+});
+
+describe('parcours et série', () => {
+  const state = (picks: number[]): QuizState => ({
+    key: [0, 1, 2, 3, 0],
+    picks,
+    index: picks.length,
+    phase: 'question',
+  });
+  it('une case par question', () => {
+    expect(answerTrail(state([]))).toEqual([null, null, null, null, null]);
+    expect(answerTrail(state([0, 2, 2]))).toEqual([true, false, true, null, null]);
+  });
+  it('bonnes réponses d’affilée jusqu’à la dernière', () => {
+    expect(comboOf(state([]))).toBe(0);
+    expect(comboOf(state([0, 1, 2]))).toBe(3);
+    expect(comboOf(state([0, 2, 2, 3]))).toBe(2);
+    expect(comboOf(state([0, 1, 1]))).toBe(0);
   });
 });
