@@ -42,10 +42,12 @@ src/
     road/              Road.svelte, Coin.svelte, Chest.svelte, decors/<theme>.svelte
     quiz/              Question.svelte, Feedback.svelte, Result.svelte
     common/            Button, Sheet, Toast…
+    viewport.ts        verrouillage du zoom (appelé dans main.ts)
   routes/ (ou pages/)  Home, Quiz, Onboarding, Settings, Archive
   styles/              tokens.css (couleurs par thème via data-theme, rayons, ombres,
                        durées), global.css (reset + reduced-motion)
-tests/                 miroir de src/lib/core + scripts (+ tokens.test.ts) ; typés via
+tests/                 miroir de src/lib/core + scripts (+ tokens.test.ts) ;
+                       fixtures/questions/ = fichiers d'exemple valides ; typés via
                        tsconfig.node.json (types Node)
 ```
 

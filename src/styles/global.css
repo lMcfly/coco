@@ -7,14 +7,26 @@
   box-sizing: border-box;
 }
 
+/*
+ * Affichage « app » : écran fixé à l'appareil, pas de zoom, pas de rebond, pas de sélection.
+ * Seuls les conteneurs marqués `.scroll` défilent (ex. la route).
+ */
 html {
   -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
 }
 
 html,
 body {
   margin: 0;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
   background: var(--c-bg);
   color: var(--c-text);
   font-family: var(--font-ui);
@@ -24,6 +36,40 @@ body {
   transition:
     background-color var(--dur-slow) var(--ease-in-out),
     color var(--dur-slow) var(--ease-in-out);
+}
+
+body {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+#app {
+  height: 100%;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+
+.scroll {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+img,
+svg {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* Champs de saisie : sélection permise ; 16 px min. sinon iOS zoome au focus. */
+input,
+textarea {
+  font: inherit;
+  font-size: max(16px, 1em);
+  user-select: text;
+  -webkit-user-select: text;
 }
 
 h1,

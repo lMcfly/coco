@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-15",
+  "theme": "finance",
+  "sets": {
+    "default": [
+      {
+        "id": "2026-12-15-1",
+        "question": "Quelle institution fixe les taux directeurs de la zone euro ?",
+        "choices": [
+          "La Banque de France",
+          "La Commission européenne",
+          "La Banque centrale européenne",
+          "Le Fonds monétaire international"
+        ],
+        "answer": 2,
+        "explanation": "La BCE, installée à Francfort, décide des taux directeurs pour tous les pays de la zone euro.",
+        "fingerprint": "BCE fixe taux directeurs zone euro",
+        "news": true,
+        "translation": null
+      },
+      {
+        "id": "2026-12-15-2",
+        "question": "Que signifie le sigle PEA ?",
+        "choices": [
+          "Plan d'épargne en actions",
+          "Prêt épargne assurance",
+          "Placement d'État agréé",
+          "Programme d'épargne active"
+        ],
+        "answer": 0,
+        "explanation": "Le PEA permet d'investir en actions européennes avec une fiscalité allégée après 5 ans.",
+        "fingerprint": "signification sigle PEA",
+        "news": false,
+        "translation": null
+      },
+      {
+        "id": "2026-12-15-3",
+        "question": "Quel est le plafond de dépôts du Livret A pour un particulier ?",
+        "choices": ["10 000 €", "15 300 €", "50 000 €", "22 950 €"],
+        "answer": 3,
+        "explanation": "Le plafond est de 22 950 € ; les intérêts capitalisés peuvent toutefois le dépasser.",
+        "fingerprint": "plafond dépôts Livret A",
+        "news": false,
+        "translation": null
+      },
+      {
+        "id": "2026-12-15-4",
+        "question": "Comment appelle-t-on une baisse générale et durable des prix ?",
+        "choices": ["L'inflation", "La déflation", "La stagflation", "La récession"],
+        "answer": 1,
+        "explanation": "La déflation est l'inverse de l'inflation ; elle peut freiner la consommation car on attend que les prix baissent.",
+        "fingerprint": "déflation baisse générale des prix",
+        "news": false,
+        "translation": null
+      },
+      {
+        "id": "2026-12-15-5",
+        "question": "Jusqu'à quel montant les dépôts bancaires sont-ils garantis en France, par client et par banque ?",
+        "choices": ["50 000 €", "100 000 €", "250 000 €", "1 000 000 €"],
+        "answer": 1,
+        "explanation": "Le Fonds de garantie des dépôts et de résolution (FGDR) couvre jusqu'à 100 000 € par client et par établissement.",
+        "fingerprint": "garantie des dépôts FGDR 100 000 euros",
+        "news": false,
+        "translation": null
+      }
+    ]
+  }
+}

@@ -2,6 +2,13 @@
 
 > Choix déjà tranchés. Ne pas les rediscuter sans raison nouvelle. Plus récent en haut.
 
+### 2026-12-15 — Affichage verrouillé (demande utilisateur)
+- **Choix** : zoom interdit (viewport `user-scalable=no` + blocage des gestes en JS car Safari iOS ignore en partie la balise), page fixe (`body` fixed, overflow hidden), défilement seulement dans `.scroll`, `user-select: none` partout sauf champs de saisie.
+- **Conséquence** : pas de zoom d'accessibilité → les tailles de texte (tokens) doivent rester généreuses.
+
+### 2026-12-15 — Format des questions (validé par l'utilisateur)
+- **Choix** : format de docs/ARCHITECTURE.md tel quel, schéma zod strict (champs inconnus refusés). Ids : `<date>-<n>` (ex. `-b1` pour les séries anglaises). Exemples dans `tests/fixtures/questions/` et non dans `public/questions/` pour ne pas publier de fausses questions ni polluer l'historique anti-répétition.
+
 ### 2026-12-15 — Dates et couverture
 - **Choix** : jours = chaînes `AAAA-MM-JJ` calculées via `Intl` (Europe/Paris) ; arithmétique en jours UTC purs (insensible à l'heure d'été) ; aucune lib de dates. `npm test` = Vitest + couverture v8 avec seuil 100 % sur `src/lib/core/`.
 - **Rejeté** : date-fns-tz / Temporal polyfill (poids inutile pour ce besoin).

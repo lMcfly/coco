@@ -4,7 +4,7 @@
 Construire la v1 de Coco en suivant le plan ci-dessous, étape par étape.
 
 ## Prochaine étape
-- [ ] Étape 1.2 — `schema/question.ts` (zod) + fichiers d'exemple (format JSON à valider avec l'utilisateur)
+- [ ] Étape 1.3 — `core/quiz.ts` (déroulé, score)
 
 ## Plan de développement
 Chaque étape se termine par : check + tests + build OK → commit + push → PROGRESS à jour.
@@ -18,7 +18,7 @@ Une étape = idéalement une session.
 
 ### Phase 1 — Cœur logique (100 % testé)
 - [x] 1.1 `core/dates.ts` (fuseau Paris, jours du mois)
-- [ ] 1.2 `schema/question.ts` (zod) + fichiers d'exemple dans `public/questions/`
+- [x] 1.2 `schema/question.ts` (zod) + fichiers d'exemple dans `public/questions/`
 - [ ] 1.3 `core/quiz.ts` (déroulé, score)
 - [ ] 1.4 `core/road.ts` + `core/repair.ts` (statuts des pièces, règle des 7 jours)
 - [ ] 1.5 `core/streak.ts`, coffres hebdomadaires
@@ -69,12 +69,15 @@ Une étape = idéalement une session.
 - 0.3 : PWA (vite-plugin-pwa, autoUpdate) ; icône Coco SVG maison → PNG via `npm run icons` ; JSON questions/données en NetworkFirst. Vérifié : installable, SW actif, 0 erreur (Chromium).
 - 0.4 : `src/styles/tokens.css` (base + 6 thèmes via `data-theme` sur <html>, Pop = seul thème sombre), `core/contrast.ts` ; `tests/tokens.test.ts` vérifie contrastes ≥ 4.5 (texte) / ≥ 3 (accent), durées 150–400 ms, cible 44 px. Aperçu : `docs/palettes.png`.
 - 1.1 : `core/dates.ts` (todayKey Paris, isParisTimeReached, addDays, daysBetween, datesOfMonth, addMonths, validation des clés). `npm test` impose 100 % de couverture sur `src/lib/core/`. Relu par `relecteur` (OK, points mineurs corrigés).
+- 1.2 : `schema/question.ts` (zod 4, format ARCHITECTURE validé par l'utilisateur) : 5 questions × 4 choix distincts, ids préfixés par la date, empreintes ≤ 8 mots et uniques, traductions seulement en Anglais (3 séries). `questionsFor(file, niveau)`. Exemples dans `tests/fixtures/questions/` ; un test valide tout `public/questions/`.
+- Affichage verrouillé (demande utilisateur) : pas de zoom (viewport + `ui/viewport.ts`), écran fixe sans rebond (seuls les `.scroll` défilent), safe-areas iPhone, pas de sélection de texte (sauf champs de saisie, 16 px min).
 
 ## Bugs connus
 -
 
 ## À tester sur appareil
 - 0.3 : installation réelle sur iPhone (Safari → Sur l'écran d'accueil) et Android (non testable ici).
+- Affichage : vérifier sur iPhone/Android que le pincement ne zoome pas et que rien ne se sélectionne à l'appui long.
 
 ## Bloquants / questions ouvertes
 - Hypothèse : base Vite `/coco/` (nom du repo) ; surchargeable via `BASE_PATH`.
@@ -85,4 +88,4 @@ Une étape = idéalement une session.
 
 ## Dernière session
 - Date : 2026-12-15
-- Résumé : kit découpé en fichiers ; Phase 0 terminée ; 1.1 faite ; repo relié à github.com/lMcfly/coco.
+- Résumé : kit découpé en fichiers ; Phase 0 terminée ; 1.1 et 1.2 faites ; affichage verrouillé ; repo relié à github.com/lMcfly/coco.

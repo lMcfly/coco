@@ -17,7 +17,7 @@
 
 <style>
   main {
-    min-height: 100dvh;
+    height: 100%;
     display: grid;
     place-content: center;
     justify-items: center;

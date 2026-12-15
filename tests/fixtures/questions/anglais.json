@@ -1,0 +1,177 @@
+{
+  "date": "2026-12-14",
+  "theme": "anglais",
+  "sets": {
+    "beginner": [
+      {
+        "id": "2026-12-14-b1",
+        "question": "What is the opposite of “cheap”?",
+        "choices": ["expensive", "small", "quick", "empty"],
+        "answer": 0,
+        "explanation": "“Cheap” veut dire bon marché ; son contraire est “expensive”, cher.",
+        "fingerprint": "contraire de cheap",
+        "news": false,
+        "translation": "Quel est le contraire de « cheap » ?"
+      },
+      {
+        "id": "2026-12-14-b2",
+        "question": "Choose the correct sentence.",
+        "choices": [
+          "She go to school.",
+          "She goes to school.",
+          "She going to school.",
+          "She gone to school."
+        ],
+        "answer": 1,
+        "explanation": "Au présent simple, on ajoute -s (ou -es) à la 3e personne du singulier.",
+        "fingerprint": "présent simple 3e personne -s",
+        "news": false,
+        "translation": "Choisis la phrase correcte."
+      },
+      {
+        "id": "2026-12-14-b3",
+        "question": "What do you call the meal you eat in the morning?",
+        "choices": ["dinner", "lunch", "breakfast", "supper"],
+        "answer": 2,
+        "explanation": "“Breakfast” vient de “break the fast” : rompre le jeûne de la nuit.",
+        "fingerprint": "breakfast repas du matin",
+        "news": false,
+        "translation": "Comment appelle-t-on le repas du matin ?"
+      },
+      {
+        "id": "2026-12-14-b4",
+        "question": "How do you say “bibliothèque” in English?",
+        "choices": ["bookshop", "study", "bookcase", "library"],
+        "answer": 3,
+        "explanation": "Faux ami classique : “library” est une bibliothèque, une librairie se dit “bookshop”.",
+        "fingerprint": "library signifie bibliothèque",
+        "news": false,
+        "translation": "Comment dit-on « bibliothèque » en anglais ?"
+      },
+      {
+        "id": "2026-12-14-b5",
+        "question": "Which word is a colour?",
+        "choices": ["chair", "purple", "happy", "run"],
+        "answer": 1,
+        "explanation": "“Purple” veut dire violet.",
+        "fingerprint": "purple couleur violet",
+        "news": false,
+        "translation": "Quel mot est une couleur ?"
+      }
+    ],
+    "intermediate": [
+      {
+        "id": "2026-12-14-i1",
+        "question": "What does “actually” mean in French?",
+        "choices": ["actuellement", "en fait", "activement", "exactement"],
+        "answer": 1,
+        "explanation": "Faux ami : “actually” = en fait ; « actuellement » se dit “currently”.",
+        "fingerprint": "faux ami actually en fait",
+        "news": false,
+        "translation": "Que veut dire « actually » en français ?"
+      },
+      {
+        "id": "2026-12-14-i2",
+        "question": "Complete: I have lived here ___ 2019.",
+        "choices": ["for", "since", "during", "from"],
+        "answer": 1,
+        "explanation": "On utilise “since” avec un point de départ et “for” avec une durée.",
+        "fingerprint": "since point de départ present perfect",
+        "news": false,
+        "translation": "Complète : J'habite ici depuis 2019."
+      },
+      {
+        "id": "2026-12-14-i3",
+        "question": "What does “to look forward to” mean?",
+        "choices": [
+          "to look in front of you",
+          "to remember something",
+          "to be excited about something coming",
+          "to avoid something"
+        ],
+        "answer": 2,
+        "explanation": "“I look forward to seeing you” : j'ai hâte de te voir. Il est suivi d'un verbe en -ing.",
+        "fingerprint": "look forward to avoir hâte",
+        "news": false,
+        "translation": "Que veut dire « to look forward to » ?"
+      },
+      {
+        "id": "2026-12-14-i4",
+        "question": "What is the past tense of “to bring”?",
+        "choices": ["bringed", "brang", "braught", "brought"],
+        "answer": 3,
+        "explanation": "“Bring” est irrégulier : bring – brought – brought.",
+        "fingerprint": "prétérit irrégulier bring brought",
+        "news": false,
+        "translation": "Quel est le prétérit de « to bring » ?"
+      },
+      {
+        "id": "2026-12-14-i5",
+        "question": "Complete: There isn't ___ milk left.",
+        "choices": ["many", "much", "few", "a few"],
+        "answer": 1,
+        "explanation": "“Much” s'emploie avec les indénombrables comme “milk”, “many” avec les dénombrables.",
+        "fingerprint": "much avec indénombrables",
+        "news": false,
+        "translation": "Complète : Il ne reste pas beaucoup de lait."
+      }
+    ],
+    "advanced": [
+      {
+        "id": "2026-12-14-a1",
+        "question": "What does “to bite the bullet” mean?",
+        "choices": [
+          "to face a difficult situation bravely",
+          "to eat very quickly",
+          "to get suddenly angry",
+          "to give up a project"
+        ],
+        "answer": 0,
+        "explanation": "L'expression évoque les soldats qui mordaient une balle pour supporter la douleur.",
+        "fingerprint": "expression bite the bullet",
+        "news": false,
+        "translation": "Que veut dire « to bite the bullet » ?"
+      },
+      {
+        "id": "2026-12-14-a2",
+        "question": "Complete: Had I known, I ___ earlier.",
+        "choices": ["would come", "would have come", "will have come", "had come"],
+        "answer": 1,
+        "explanation": "Inversion du 3e conditionnel : “Had I known” = “If I had known”, suivi de “would have” + participe passé.",
+        "fingerprint": "inversion conditionnel passé had I known",
+        "news": false,
+        "translation": "Complète : Si j'avais su, je serais venu plus tôt."
+      },
+      {
+        "id": "2026-12-14-a3",
+        "question": "What does “eventually” mean in French?",
+        "choices": ["éventuellement", "finalement", "évidemment", "également"],
+        "answer": 1,
+        "explanation": "Faux ami : “eventually” = finalement ; « éventuellement » se dit “possibly”.",
+        "fingerprint": "faux ami eventually finalement",
+        "news": false,
+        "translation": "Que veut dire « eventually » en français ?"
+      },
+      {
+        "id": "2026-12-14-a4",
+        "question": "Which is closest in meaning to “ubiquitous”?",
+        "choices": ["rare", "very old", "easily broken", "found everywhere"],
+        "answer": 3,
+        "explanation": "“Ubiquitous” vient du latin “ubique”, partout.",
+        "fingerprint": "sens de ubiquitous",
+        "news": false,
+        "translation": "Quel est le sens le plus proche de « ubiquitous » ?"
+      },
+      {
+        "id": "2026-12-14-a5",
+        "question": "Complete: Not only ___ late, but he also forgot the tickets.",
+        "choices": ["he was", "was he", "he is", "did he"],
+        "answer": 1,
+        "explanation": "Après “not only” en début de phrase, on inverse le sujet et l'auxiliaire.",
+        "fingerprint": "inversion après not only",
+        "news": false,
+        "translation": "Complète : Non seulement il était en retard, mais en plus il a oublié les billets."
+      }
+    ]
+  }
+}
