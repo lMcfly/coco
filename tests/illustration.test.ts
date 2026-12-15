@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   candidateTitles,
+  commonsImages,
   commonsSearchUrl,
   parseCommonsSearch,
   fileDescriptionUrl,
@@ -181,6 +182,9 @@ describe('photo ciblée (Commons)', () => {
     expect(url.origin).toBe('https://commons.wikimedia.org');
     expect(url.searchParams.get('gsrsearch')).toBe('Pikachu balloon filetype:bitmap');
     expect(url.searchParams.get('origin')).toBe('*');
+    const file = new URL(commonsSearchUrl('File:Pikachu balloon.jpg'));
+    expect(file.searchParams.get('titles')).toBe('File:Pikachu balloon.jpg');
+    expect(file.searchParams.has('generator')).toBe(false);
   });
   it('prend le premier résultat convenable dans l’ordre de pertinence', () => {
     const info = (over: Record<string, unknown>) => [
@@ -222,5 +226,6 @@ describe('photo ciblée (Commons)', () => {
     expect(parseCommonsSearch({ query: { pages: {} } })).toBeNull();
     expect(parseCommonsSearch({})).toBeNull();
     expect(parseCommonsSearch(null)).toBeNull();
+    expect(commonsImages({ query: { pages: 'x' } })).toEqual([]);
   });
 });

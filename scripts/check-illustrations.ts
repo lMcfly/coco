@@ -5,6 +5,7 @@
  */
 import { appendFileSync, readdirSync } from 'node:fs';
 import { todayKey } from '../src/lib/core/dates';
+import { commonsImages, commonsSearchUrl } from '../src/lib/core/illustration';
 import { fetchIllustration } from '../src/lib/data/illustration';
 import { readJson } from './lib/files';
 
@@ -42,6 +43,17 @@ const files = readdirSync('public/questions')
   .sort();
 
 const rows: string[] = [];
+const picks: string[] = [];
+const fileName = (url: string) => decodeURIComponent(url.split(/File:|Fichier:/).pop() ?? '');
+
+/** Mots-clés `photo` : liste les fichiers trouvés, pour en fixer un (« File:… »). */
+async function candidates(id: string, photo: string | undefined): Promise<void> {
+  if (!photo || /^File:/i.test(photo)) return;
+  const res = await fetch(commonsSearchUrl(photo));
+  const found = res.ok ? commonsImages(await res.json()).map((i) => fileName(i.fileUrl)) : [];
+  picks.push(`- ${id} « ${photo} » : ${found.slice(0, 6).join(' · ') || 'rien'}`);
+  await sleep(700);
+}
 let missing = 0;
 let total = 0;
 for (const file of files) {
@@ -52,9 +64,8 @@ for (const file of files) {
     const ill = await fetchIllustration(q.wiki, answer, q.photo);
     await sleep(700);
     // Nom du fichier retenu : permet de juger d'un coup d'œil si la photo colle à la réponse.
-    const picture = ill?.image
-      ? decodeURIComponent(ill.image.fileUrl.split(/File:|Fichier:/).pop() ?? '')
-      : '';
+    const picture = ill?.image ? fileName(ill.image.fileUrl) : '';
+    await candidates(q.id, q.photo);
     if (!picture) missing += 1;
     rows.push(`| ${q.id} | ${answer} | ${q.photo ?? '—'} | ${picture || '❌ aucune'} |`);
   }
@@ -66,6 +77,7 @@ const report = [
   '| Question | Réponse | photo (recherche) | Image retenue |',
   '|---|---|---|---|',
   ...rows,
+  ...(picks.length ? ['', '#### Candidats Commons (mots-clés)', ...picks] : []),
 ].join('\n');
 console.log(report);
 if (limited)

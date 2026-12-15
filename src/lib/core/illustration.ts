@@ -153,15 +153,20 @@ export function isTall(width: number, height: number): boolean {
 export const COMMONS_API = 'https://commons.wikimedia.org/w/api.php';
 
 /** Recherche de photos (fichiers bitmap) sur Commons ; CORS autorisé via `origin=*`. */
+/**
+ * Requête Commons : un nom exact (« File:… », choisi à la main, le plus fiable) ou des
+ * mots-clés (recherche, 8 résultats classés).
+ */
 export function commonsSearchUrl(query: string): string {
+  const q = query.trim();
+  const target: Record<string, string> = /^File:/i.test(q)
+    ? { titles: q }
+    : { generator: 'search', gsrnamespace: '6', gsrlimit: '8', gsrsearch: `${q} filetype:bitmap` };
   const params = new URLSearchParams({
     action: 'query',
     format: 'json',
     origin: '*',
-    generator: 'search',
-    gsrnamespace: '6',
-    gsrlimit: '8',
-    gsrsearch: `${query.trim()} filetype:bitmap`,
+    ...target,
     prop: 'imageinfo',
     iiprop: 'url|size|mime',
     iiurlwidth: String(THUMB_WIDTH),
@@ -180,13 +185,14 @@ type CommonsPage = {
   }[];
 };
 
-/** Meilleur résultat de recherche Commons : une vraie photo assez grande, ou null. */
-export function parseCommonsSearch(data: unknown): Illustration['image'] {
+/** Résultats Commons convenables (vraies photos assez grandes), par pertinence. */
+export function commonsImages(data: unknown): NonNullable<Illustration['image']>[] {
   const pages = (data as { query?: { pages?: unknown } } | null)?.query?.pages;
-  if (!pages || typeof pages !== 'object') return null;
+  if (!pages || typeof pages !== 'object') return [];
   const ranked = (Object.values(pages) as CommonsPage[]).sort(
     (a, b) => Number(a.index ?? 99) - Number(b.index ?? 99),
   );
+  const images: NonNullable<Illustration['image']>[] = [];
   for (const page of ranked) {
     const info = page.imageinfo?.[0];
     if (!info || !/^image\/(jpeg|png|webp)$/.test(String(info.mime))) continue;
@@ -194,7 +200,12 @@ export function parseCommonsSearch(data: unknown): Illustration['image'] {
     if (typeof src !== 'string' || !src.startsWith('https://upload.wikimedia.org/')) continue;
     if (typeof w !== 'number' || typeof h !== 'number' || w < 400) continue;
     const fileUrl = typeof file === 'string' ? file : fileDescriptionUrl(src);
-    return { src, width: w, height: h, fileUrl, maxWidth: 0 };
+    images.push({ src, width: w, height: h, fileUrl, maxWidth: 0 });
   }
-  return null;
+  return images;
+}
+
+/** Meilleur résultat Commons, ou null. */
+export function parseCommonsSearch(data: unknown): Illustration['image'] {
+  return commonsImages(data)[0] ?? null;
 }
