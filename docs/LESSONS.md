@@ -29,3 +29,4 @@
 ### 2026-12-15 — Photos hors sujet
 - **Erreur** : l'image d'un article Wikipédia (ex. un film) montrait un acteur ou un lieu sans rapport visible avec la question.
 - **Règle** : chaque question porte des mots-clés `photo` concrets (réponse + contexte) cherchés sur Commons ; le rapport `illustrations` liste le fichier retenu pour vérifier à l'œil.
+- **Complément** : la recherche Commons exige tous les mots et renvoie souvent rien ou un homonyme (« Hawkins » → un chanteur). Fiable = nom de fichier exact `File:…`, choisi dans les candidats du rapport.

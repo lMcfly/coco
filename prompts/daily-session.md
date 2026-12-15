@@ -33,8 +33,9 @@
    `gh run view <id> -R lMcfly/coco --log | grep -E "Illustrations :|\| 20"`
    (id via `gh run list -R lMcfly/coco -w illustrations.yml -L 1`). Pour chaque question
    sans photo OU dont l'« image retenue » (nom du fichier) ne montre pas la réponse, corrige
-   SEULEMENT ses mots-clés `photo` (plus concrets, en anglais) et au besoin `wiki` (article
-   avec photo libre — voir les règles du prompt), puis commit
+   SEULEMENT son `photo` : de préférence le nom exact d'un bon fichier listé dans « Candidats
+   Commons » (`"photo": "File:Nom_du_fichier.jpg"`), sinon des mots-clés plus courts (1–2 mots
+   anglais) ; au besoin `wiki` (article avec photo libre). Puis commit
    `content(questions): photos <date>` et push. Une seule passe : ne boucle pas.
    Réponds en 2 lignes : date, thème, déploiement OK ou non, photos X/5.
 

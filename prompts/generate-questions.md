@@ -45,6 +45,8 @@ Tu écris les questions du jour de Coco, un quiz grand public, léger et clair.
   montre LA RÉPONSE dans le contexte de la question (c'est l'image affichée en priorité).
   Ex. « Pikachu balloon », « Moe's Tavern Universal Studios », « Darth Vader costume ».
   Concret et visible : objet, lieu, personne, costume, scène réelle ; jamais un mot abstrait.
+  Peu de mots (la recherche exige TOUS les mots). Si tu connais un fichier Commons précis,
+  écris son nom exact : « File:Nom_du_fichier.jpg » (prioritaire sur la recherche).
 - `wiki` : titre EXACT d'un article de Wikipédia en français qui illustre la RÉPONSE avec une
   belle photo (l'app affiche sa photo et son résumé après la réponse). Préfère l'article de la
   bonne réponse ou de l'œuvre/lieu/personne en jeu (ex. « James Cameron », « Abbey Road »).
