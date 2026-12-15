@@ -33,7 +33,8 @@ public/
   icons/               icônes PWA
 src/
   lib/core/            LOGIQUE PURE, testée : quiz.ts, road.ts, repair.ts,
-                       themes.ts, streak.ts, dates.ts (fuseau Europe/Paris), contrast.ts
+                       themes.ts, streak.ts, chests.ts, dates.ts (fuseau Europe/Paris),
+                       contrast.ts
   lib/storage/         progress.ts (localStorage + versions + migrations), backup.ts
   lib/data/            questions.ts (fetch + validation zod côté client)
   lib/schema/          question.ts (schéma zod PARTAGÉ app + scripts)
