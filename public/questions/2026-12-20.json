@@ -18,7 +18,7 @@
         "news": false,
         "translation": null,
         "wiki": "Studio Ghibli",
-        "photo": "Ghibli Museum Mitaka"
+        "photo": "File:Ghibli-museum-mitaka.jpg"
       },
       {
         "id": "2026-12-20-2",
@@ -35,7 +35,7 @@
         "news": false,
         "translation": null,
         "wiki": "Bohemian Rhapsody",
-        "photo": "Queen Freddie Mercury concert"
+        "photo": "File:Queen_1984_011.jpg"
       },
       {
         "id": "2026-12-20-3",
@@ -52,7 +52,7 @@
         "news": false,
         "translation": null,
         "wiki": "Tetris",
-        "photo": "Alexey Pajitnov Tetris"
+        "photo": "File:Alexey_Pajitnov_January_2008_cropped.jpg"
       },
       {
         "id": "2026-12-20-4",
@@ -69,7 +69,7 @@
         "news": false,
         "translation": null,
         "wiki": "The Big Bang Theory",
-        "photo": "The Big Bang Theory cast"
+        "photo": "File:Big_Bang_Theory_Panel.png"
       },
       {
         "id": "2026-12-20-5",
@@ -86,7 +86,7 @@
         "news": false,
         "translation": null,
         "wiki": "Graphics Interchange Format",
-        "photo": "animated GIF"
+        "photo": "GIF animation"
       }
     ]
   }
