@@ -20,3 +20,8 @@
 - 2026-12-15 — Inputs `workflow_dispatch` : toujours via `env:` puis `"$VAR"`, jamais `${{ inputs.x }}` dans `run:` (injection).
 - 2026-12-15 — Svelte `$effect` qui ne doit réagir qu'à l'horloge : lire `app.now` puis tout le reste dans `untrack()`, sinon boucle de rechargement.
 - 2026-12-15 — Le proxy de la session cloud refuse les API secrets/variables d'Actions : impossible de vérifier un secret d'ici, lancer le workflow pour le savoir.
+
+### 2026-12-15 — Photos Wikipédia manquantes
+- **Erreur** : 25 questions sur 35 « sans photo » au 1er contrôle.
+- **Causes** : (1) Wikipédia limite le débit (429) : le contrôle confondait refus et article absent ; (2) les articles de personnages, films, jeux et albums n'ont souvent aucune image (affiches et logos protégés, non hébergés).
+- **Règle** : contrôle lent avec nouvelles tentatives sur 429 et compteur des refus ; `wiki` = personne réelle, lieu, objet ou animal quand le sujet est une œuvre de fiction.
