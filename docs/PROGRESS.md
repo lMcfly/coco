@@ -4,7 +4,7 @@
 Construire la v1 de Coco en suivant le plan ci-dessous, étape par étape.
 
 ## Prochaine étape
-- [ ] Étape 1.6 — `core/themes.ts` (règle « pas deux mois d'affilée », tirage au sort)
+- [ ] Étape 1.7 — `storage/progress.ts` (versionné) + `backup.ts` (structure du stockage à valider avec l'utilisateur)
 
 ## Plan de développement
 Chaque étape se termine par : check + tests + build OK → commit + push → PROGRESS à jour.
@@ -22,7 +22,7 @@ Une étape = idéalement une session.
 - [x] 1.3 `core/quiz.ts` (déroulé, score)
 - [x] 1.4 `core/road.ts` + `core/repair.ts` (statuts des pièces, règle des 7 jours)
 - [x] 1.5 `core/streak.ts`, coffres hebdomadaires
-- [ ] 1.6 `core/themes.ts` (règle « pas deux mois d'affilée », tirage au sort)
+- [x] 1.6 `core/themes.ts` (règle « pas deux mois d'affilée », tirage au sort)
 - [ ] 1.7 `storage/progress.ts` (versionné) + `backup.ts` (export/import)
 
 ### Phase 2 — Coco
@@ -73,6 +73,7 @@ Une étape = idéalement une session.
 - 1.3 : `core/quiz.ts` machine à états immuable (question → feedback → finished), une réponse par question, taps répétés ignorés, `quizResult` (score/5, gagné si ≥ 3).
 - 1.4 : `core/repair.ts` (canRepair, repairDaysLeft, applyRepair) + `core/road.ts` (coinStatus locked/today/won/failed/missed/lost, buildRoad, monthScore). Statut toujours calculé, jamais stocké.
 - 1.5 : `core/streak.ts` (série en cours / meilleure ; réparation ne compte pas ; vivante tant que le jour n'est pas raté) + `core/chests.ts` (coffres après les jours 7/14/21/28, ouverts à 5 pièces gagnées réparées incluses, perdus si inatteignable).
+- 1.6 : `core/themes.ts` (noms, allowedThemes = sans les mois voisins, refusalReason/chooseTheme pour le workflow, drawTheme avec hasard injectable, rappel à partir du 25, scheduleProblems). `public/data/themes.json` créé vide `{}`.
 - Mises à jour PWA : vérification au retour au premier plan + toutes les heures, rechargement automatique (testé en simulation).
 - Affichage verrouillé (demande utilisateur) : pas de zoom (viewport + `ui/viewport.ts`), écran fixe sans rebond (seuls les `.scroll` défilent), safe-areas iPhone, pas de sélection de texte (sauf champs de saisie, 16 px min).
 
@@ -87,6 +88,8 @@ Une étape = idéalement une session.
 - Hypothèse : base Vite `/coco/` (nom du repo) ; surchargeable via `BASE_PATH`.
 - Hypothèse : une pièce ratée le jour même n'est réparable qu'à partir du lendemain (un seul essai par jour, SPEC §4.5).
 - Hypothèse : jours 29–31 sans coffre (pas de bloc de 7) ; les pièces réparées comptent pour les coffres.
+- Hypothèse : on ne peut changer que le thème d'un mois futur (pas le mois en cours) ; un thème est interdit s'il est celui du mois d'avant OU d'après.
+- Décembre 2026 n'a pas encore de thème (`themes.json` vide) : à choisir avant la Phase 4, sinon tirage au sort.
 - À prévoir : jour sans fichier de questions (génération ratée) = compté comme manqué pour l'instant.
 
 ## À faire plus tard
@@ -97,4 +100,4 @@ Une étape = idéalement une session.
 
 ## Dernière session
 - Date : 2026-12-15
-- Résumé : kit découpé en fichiers ; Phase 0 terminée ; 1.1 à 1.5 faites ; affichage verrouillé ; repo relié à github.com/lMcfly/coco.
+- Résumé : kit découpé en fichiers ; Phase 0 terminée ; 1.1 à 1.6 faites ; affichage verrouillé ; repo relié à github.com/lMcfly/coco.
