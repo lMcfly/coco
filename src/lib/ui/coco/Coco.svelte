@@ -13,8 +13,14 @@
 
   const uid = $props.id();
   const armsUp = $derived(emotion === 'very-happy');
+  const g = (name: string) => `url(#${uid}-${name})`;
 </script>
 
+<!--
+  Rendu 2,5D : tranche de pièce visible (épaisseur), biseau éclairé en haut à gauche,
+  reflet spéculaire, ombres douces floutées, membres « tubulaires » (trait sombre + reflet).
+  Le léger pivot (`.turn`) décale tranche et visage en sens opposés : effet de rotation.
+-->
 <svg
   class="coco {emotion}"
   viewBox="-12 -22 224 240"
@@ -24,55 +30,94 @@
   aria-label={label ?? EMOTION_LABELS[emotion]}
 >
   <defs>
-    <radialGradient id="{uid}-face" cx="40%" cy="32%" r="72%">
-      <stop offset="0" stop-color="var(--coin-gold-light)" />
-      <stop offset="0.6" stop-color="var(--coin-gold)" />
-      <stop offset="1" stop-color="var(--coin-gold-deep)" />
+    <radialGradient id="{uid}-face" cx="36%" cy="30%" r="78%">
+      <stop offset="0" stop-color="#fff6c4" />
+      <stop offset="0.28" stop-color="#ffdc55" />
+      <stop offset="0.68" stop-color="#f4b62a" />
+      <stop offset="1" stop-color="#d48a0c" />
     </radialGradient>
-    <linearGradient id="{uid}-rim" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#f2b321" />
-      <stop offset="1" stop-color="var(--coin-rim)" />
+    <linearGradient id="{uid}-bevel" x1="0.15" y1="0.1" x2="0.85" y2="0.95">
+      <stop offset="0" stop-color="#ffeb9c" />
+      <stop offset="0.45" stop-color="#f2b321" />
+      <stop offset="1" stop-color="#9a5a08" />
     </linearGradient>
+    <linearGradient id="{uid}-inner" x1="0.85" y1="0.95" x2="0.15" y2="0.1">
+      <stop offset="0" stop-color="#fff1b0" />
+      <stop offset="1" stop-color="#b8740a" />
+    </linearGradient>
+    <linearGradient id="{uid}-edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7a4705" />
+      <stop offset="0.55" stop-color="#c48416" />
+      <stop offset="1" stop-color="#6e3f04" />
+    </linearGradient>
+    <radialGradient id="{uid}-spec" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.9" />
+      <stop offset="1" stop-color="#fff" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="{uid}-ball" cx="35%" cy="30%" r="70%">
+      <stop offset="0" stop-color="#f6c04a" />
+      <stop offset="1" stop-color="#9a5a08" />
+    </radialGradient>
+    <filter id="{uid}-blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" />
+    </filter>
+    <filter id="{uid}-soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#5a3205" flood-opacity="0.35" />
+    </filter>
   </defs>
 
-  <ellipse class="ground" cx="100" cy="206" rx="46" ry="6" />
+  <ellipse class="ground" cx="100" cy="204" rx="52" ry="8" filter={g('blur')} />
 
   <g class="jumper">
     <g class="legs">
-      <path d="M84 170 L80 196" />
-      <path d="M116 170 L120 196" />
-      <ellipse cx="76" cy="199" rx="10" ry="5.5" />
-      <ellipse cx="124" cy="199" rx="10" ry="5.5" />
+      <path class="limb" d="M84 168 L80 194" />
+      <path class="limb hi" d="M83 170 L79.5 192" />
+      <path class="limb" d="M116 168 L120 194" />
+      <path class="limb hi" d="M115 170 L119.5 192" />
+      <ellipse cx="76" cy="198" rx="11" ry="6.5" fill={g('ball')} />
+      <ellipse cx="124" cy="198" rx="11" ry="6.5" fill={g('ball')} />
     </g>
 
     <g class="upper">
       {#if theme}<Accessory {theme} part="back" />{/if}
 
       <g class="arm left" class:up={armsUp}>
-        <path d="M36 112 Q22 124 20 140" />
-        <circle cx="20" cy="142" r="7" />
+        <path class="limb" d="M38 112 Q22 124 20 140" />
+        <path class="limb hi" d="M37 112.5 Q22.5 123 19.5 138" />
+        <circle cx="20" cy="142" r="8" fill={g('ball')} />
       </g>
       <g class="arm right" class:up={armsUp}>
-        <path d="M164 112 Q178 124 180 140" />
-        <circle cx="180" cy="142" r="7" />
+        <path class="limb" d="M162 112 Q178 124 180 140" />
+        <path class="limb hi" d="M161 112.5 Q176.5 123 179.5 138" />
+        <circle cx="180" cy="142" r="8" fill={g('ball')} />
         {#if theme}
           <g transform="translate(180 142)"><Accessory {theme} part="hand" /></g>
         {/if}
       </g>
 
-      <g class="body">
-        <circle cx="100" cy="110" r="68" fill="url(#{uid}-rim)" />
-        <circle cx="100" cy="110" r="58" fill="url(#{uid}-face)" />
-        <circle class="dots" cx="100" cy="110" r="52" />
-        <path class="gloss" d="M58 80 Q70 56 96 50" />
-        {#if theme}<Accessory {theme} part="body" />{/if}
-      </g>
+      <g class="turn">
+        <g class="edge">
+          <circle cx="105" cy="115" r="68" fill={g('edge')} />
+          <circle class="reeds" cx="105" cy="115" r="67" />
+        </g>
+        <g class="body" filter={g('soft')}>
+          <circle cx="100" cy="110" r="68" fill={g('bevel')} />
+          <circle cx="100" cy="110" r="58.5" fill={g('inner')} />
+          <circle cx="100" cy="110" r="56" fill={g('face')} />
+          <circle class="dots" cx="100" cy="110" r="50" />
+          <ellipse cx="74" cy="70" rx="26" ry="14" fill={g('spec')} transform="rotate(-35 74 70)" />
+          <path class="rimlight" d="M150 152 A68 68 0 0 1 64 168" />
+          {#if theme}<Accessory {theme} part="body" />{/if}
+        </g>
 
-      <CocoFace {emotion} />
-      {#if theme}
-        <Accessory {theme} part="face" />
-        <Accessory {theme} part="head" />
-      {/if}
+        <g class="features">
+          <CocoFace {emotion} />
+          {#if theme}
+            <Accessory {theme} part="face" />
+            <g filter={g('soft')}><Accessory {theme} part="head" /></g>
+          {/if}
+        </g>
+      </g>
     </g>
 
     {#if emotion === 'sleeping'}
@@ -90,33 +135,40 @@
     overflow: visible;
   }
   .ground {
-    fill: rgb(60 40 10 / 12%);
+    fill: rgb(70 40 5 / 28%);
   }
-  .legs path,
-  .arm path {
+  .limb {
     fill: none;
-    stroke: var(--coin-rim);
-    stroke-width: 7;
+    stroke: #a8650a;
+    stroke-width: 8;
     stroke-linecap: round;
   }
-  .legs ellipse,
-  .arm circle {
-    fill: var(--coin-rim);
+  .limb.hi {
+    stroke: #f3c04f;
+    stroke-width: 2.5;
+    opacity: 0.85;
+  }
+  .reeds {
+    fill: none;
+    stroke: #5e3603;
+    stroke-width: 2;
+    stroke-dasharray: 1.2 3.2;
+    opacity: 0.55;
   }
   .dots {
     fill: none;
-    stroke: var(--coin-gold-deep);
+    stroke: #c98912;
     stroke-width: 2.5;
-    stroke-dasharray: 1 7;
+    stroke-dasharray: 0.5 7;
     stroke-linecap: round;
-    opacity: 0.7;
+    opacity: 0.75;
   }
-  .gloss {
+  .rimlight {
     fill: none;
-    stroke: #fff6cf;
-    stroke-width: 6;
+    stroke: #ffe9a3;
+    stroke-width: 2;
     stroke-linecap: round;
-    opacity: 0.6;
+    opacity: 0.5;
   }
   .zzz text {
     font: 800 20px var(--font-ui);
@@ -128,10 +180,12 @@
     animation-delay: 1.5s;
   }
 
-  /* — Parties animables (transform autour du bas de la pièce) — */
+  /* — Parties animables — */
   .upper,
   .jumper,
-  .arm {
+  .arm,
+  .edge,
+  .features {
     transform-box: view-box;
     transition: transform var(--dur-slow) var(--ease-bounce);
   }
@@ -139,11 +193,18 @@
     transform-origin: 100px 178px;
     animation: breathe 3.2s var(--ease-in-out) infinite alternate;
   }
+  /* Pivot 2,5D : la tranche part d'un côté, le visage de l'autre. */
+  .edge {
+    animation: edge-turn 6s var(--ease-in-out) infinite alternate;
+  }
+  .features {
+    animation: face-turn 6s var(--ease-in-out) infinite alternate;
+  }
   .arm.left {
-    transform-origin: 36px 112px;
+    transform-origin: 38px 112px;
   }
   .arm.right {
-    transform-origin: 164px 112px;
+    transform-origin: 162px 112px;
   }
   .arm.left.up {
     transform: rotate(118deg);
@@ -171,6 +232,22 @@
   @keyframes breathe {
     to {
       transform: translateY(-2px) scale(1.015, 1.025);
+    }
+  }
+  @keyframes edge-turn {
+    from {
+      transform: translateX(-9px);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+  @keyframes face-turn {
+    from {
+      transform: translateX(3px);
+    }
+    to {
+      transform: translateX(-2px);
     }
   }
   @keyframes jump {

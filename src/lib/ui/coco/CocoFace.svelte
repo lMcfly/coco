@@ -3,10 +3,21 @@
 
   let { emotion }: { emotion: Emotion } = $props();
 
+  const uid = $props.id();
   const closedEyes = $derived(emotion === 'very-happy' || emotion === 'sleeping');
   // Pensif : le regard part en haut à droite.
   const look = $derived(emotion === 'thinking' ? { x: 3, y: -4 } : { x: 0, y: 0 });
 </script>
+
+<defs>
+  <radialGradient id="{uid}-eye" cx="40%" cy="35%" r="70%">
+    <stop offset="0" stop-color="#6b4320" />
+    <stop offset="1" stop-color="#1e1006" />
+  </radialGradient>
+  <filter id="{uid}-cheek" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="2.2" />
+  </filter>
+</defs>
 
 <g class="face">
   {#if emotion === 'sad'}
@@ -22,15 +33,17 @@
       <path class="line" d="M70 100 Q78 108 86 100" />
       <path class="line" d="M114 100 Q122 108 130 100" />
     {:else}
-      <ellipse class="eye" cx="78" cy="100" rx="8" ry="12" />
-      <ellipse class="eye" cx="122" cy="100" rx="8" ry="12" />
-      <circle class="shine" cx={81 + look.x} cy={95 + look.y} r="3" />
-      <circle class="shine" cx={125 + look.x} cy={95 + look.y} r="3" />
+      <ellipse cx="78" cy="100" rx="8.5" ry="12.5" fill="url(#{uid}-eye)" />
+      <ellipse cx="122" cy="100" rx="8.5" ry="12.5" fill="url(#{uid}-eye)" />
+      <circle class="shine" cx={81 + look.x} cy={95 + look.y} r="3.2" />
+      <circle class="shine" cx={125 + look.x} cy={95 + look.y} r="3.2" />
+      <circle class="shine small" cx={75.5 + look.x} cy={106 + look.y} r="1.4" />
+      <circle class="shine small" cx={119.5 + look.x} cy={106 + look.y} r="1.4" />
     {/if}
   </g>
 
-  <ellipse class="cheek" cx="62" cy="124" rx="10" ry="6" />
-  <ellipse class="cheek" cx="138" cy="124" rx="10" ry="6" />
+  <ellipse class="cheek" cx="62" cy="124" rx="11" ry="6.5" filter="url(#{uid}-cheek)" />
+  <ellipse class="cheek" cx="138" cy="124" rx="11" ry="6.5" filter="url(#{uid}-cheek)" />
 
   <g class="mouth">
     {#if emotion === 'happy'}
@@ -52,12 +65,14 @@
 </g>
 
 <style>
-  .eye,
   .open {
     fill: var(--coin-ink);
   }
   .shine {
     fill: #fff;
+  }
+  .shine.small {
+    opacity: 0.7;
   }
   .line,
   .brow {
@@ -72,7 +87,7 @@
   }
   .cheek {
     fill: var(--coin-cheek);
-    opacity: 0.6;
+    opacity: 0.75;
   }
   .tongue {
     fill: #ff7d8e;
