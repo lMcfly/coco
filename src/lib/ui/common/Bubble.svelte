@@ -23,12 +23,16 @@
     padding: var(--sp-2) var(--sp-3);
     border-radius: var(--radius-md);
     background: var(--c-surface);
+    background-image: var(--surface-raised);
     color: var(--c-text);
     font-size: var(--fs-sm);
     font-weight: var(--fw-bold);
     line-height: var(--lh-tight);
     text-align: center;
-    box-shadow: var(--shadow-md);
+    box-shadow:
+      inset 0 1px 0 var(--c-sheen),
+      0 0 0 1px var(--c-hairline),
+      var(--shadow-md);
   }
   .bubble::after {
     content: '';

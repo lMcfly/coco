@@ -76,7 +76,8 @@ tests/                 miroir de src/lib/core + scripts (+ tokens.test.ts) ;
         "explanation": "…",
         "fingerprint": "taux directeur BCE définition",
         "news": true,
-        "translation": null
+        "translation": null,
+        "wiki": "Taux directeur"
       }
     ]
   }

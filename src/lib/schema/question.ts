@@ -31,6 +31,8 @@ export const questionSchema = z
     }),
     news: z.boolean(),
     translation: text(300).nullable(),
+    /** Titre d'un article Wikipédia FR qui illustre la réponse (photo + texte, facultatif). */
+    wiki: text(120).optional(),
   })
   .refine((q) => new Set(q.choices.map((c) => c.toLowerCase())).size === q.choices.length, {
     message: 'Les 4 choix doivent être différents',

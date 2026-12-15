@@ -16,7 +16,8 @@
         "explanation": "James Cameron est aussi le réalisateur de « Terminator » et d'« Avatar ». Il a même plongé vers l'épave du vrai Titanic.",
         "fingerprint": "realisateur de titanic",
         "news": false,
-        "translation": null
+        "translation": null,
+        "wiki": "James Cameron"
       },
       {
         "id": "2026-12-15-2",
@@ -31,7 +32,8 @@
         "explanation": "Luigi, à la salopette verte, est apparu en 1983 dans « Mario Bros. ». Son nom rappellerait « ruiji », qui veut dire « semblable » en japonais.",
         "fingerprint": "frere de mario luigi",
         "news": false,
-        "translation": null
+        "translation": null,
+        "wiki": "Luigi"
       },
       {
         "id": "2026-12-15-3",
@@ -46,7 +48,8 @@
         "explanation": "La pochette, où les quatre membres traversent un passage piéton, est l'une des plus imitées au monde.",
         "fingerprint": "abbey road album des beatles",
         "news": false,
-        "translation": null
+        "translation": null,
+        "wiki": "Abbey Road"
       },
       {
         "id": "2026-12-15-4",
@@ -61,7 +64,8 @@
         "explanation": "Les Stark ont pour devise « Winter is coming ». Les Lannister ont un lion, les Targaryen un dragon, les Baratheon un cerf.",
         "fingerprint": "maison stark loup game of thrones",
         "news": false,
-        "translation": null
+        "translation": null,
+        "wiki": "Maison Stark"
       },
       {
         "id": "2026-12-15-5",
@@ -76,7 +80,8 @@
         "explanation": "Wikipédia est écrite et corrigée par des bénévoles. Son nom mêle « wiki » (rapide, en hawaïen) et « encyclopédie ».",
         "fingerprint": "wikipedia encyclopedie lancee en 2001",
         "news": false,
-        "translation": null
+        "translation": null,
+        "wiki": "Wikipédia"
       }
     ]
   }

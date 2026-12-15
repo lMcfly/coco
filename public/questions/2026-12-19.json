@@ -16,7 +16,8 @@
         "explanation": "Pilule rouge : découvrir la vérité. Pilule bleue : retourner dans l'illusion. « Matrix » est réalisé par les Wachowski.",
         "fingerprint": "matrix pilule rouge 1999",
         "news": false,
-        "translation": null
+        "translation": null,
+        "wiki": "Matrix (film)"
       },
       {
         "id": "2026-12-19-2",
@@ -31,7 +32,8 @@
         "explanation": "Madonna a aussi chanté « Like a Virgin » (1984) et « Vogue » (1990), deux autres grands succès.",
         "fingerprint": "like a prayer madonna",
         "news": false,
-        "translation": null
+        "translation": null,
+        "wiki": "Madonna"
       },
       {
         "id": "2026-12-19-3",
@@ -46,7 +48,8 @@
         "explanation": "Son créateur, Toru Iwatani, dit s'être inspiré d'une pizza dont il manquait une part. Quatre fantômes lui courent après.",
         "fingerprint": "pacman jeu arcade 1980",
         "news": false,
-        "translation": null
+        "translation": null,
+        "wiki": "Pac-Man"
       },
       {
         "id": "2026-12-19-4",
@@ -61,7 +64,8 @@
         "explanation": "Le bar de Moe (« Moe's Tavern » en version originale) existe depuis les débuts de la série, diffusée depuis 1989.",
         "fingerprint": "bar de homer chez moe",
         "news": false,
-        "translation": null
+        "translation": null,
+        "wiki": "Les Simpson"
       },
       {
         "id": "2026-12-19-5",
@@ -76,7 +80,8 @@
         "explanation": "Ils sont nés sur les téléphones mobiles japonais ; Shigetaka Kurita en a dessiné une célèbre série en 1999. « Emoji » vient du japonais : « e » (image) et « moji » (caractère).",
         "fingerprint": "emoji inventes au japon",
         "news": false,
-        "translation": null
+        "translation": null,
+        "wiki": "Emoji"
       }
     ]
   }

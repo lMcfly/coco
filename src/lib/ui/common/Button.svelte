@@ -52,22 +52,32 @@
     font-size: var(--fs-lg);
   }
   .primary {
-    background: var(--c-accent);
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--c-accent) 82%, #fff) 0%,
+      var(--c-accent) 55%
+    );
     color: var(--c-accent-text);
+    letter-spacing: 0.01em;
     box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 35%),
       0 4px 0 color-mix(in srgb, var(--c-accent) 60%, #000),
-      var(--shadow-md);
+      0 10px 24px color-mix(in srgb, var(--c-accent) 35%, transparent);
   }
   .primary:active:not(:disabled) {
     transform: translateY(3px);
     box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 35%),
       0 1px 0 color-mix(in srgb, var(--c-accent) 60%, #000),
-      var(--shadow-sm);
+      0 4px 12px color-mix(in srgb, var(--c-accent) 30%, transparent);
   }
   .soft {
-    background: var(--c-surface);
+    background: var(--surface-raised);
     color: var(--c-text);
-    box-shadow: var(--shadow-sm);
+    box-shadow:
+      inset 0 1px 0 var(--c-sheen),
+      0 0 0 1px var(--c-hairline),
+      var(--shadow-sm);
   }
   .ghost {
     background: transparent;

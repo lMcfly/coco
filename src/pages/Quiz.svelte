@@ -1,7 +1,7 @@
 <script lang="ts">
+  import { preloadIllustration } from '../lib/data/illustration';
   import { canRepair } from '../lib/core/repair';
   import { onDestroy, onMount } from 'svelte';
-  import { fade } from 'svelte/transition';
   import { setBusy } from '../pwa';
   import { app } from '../lib/app/app.svelte';
   import { buildChests } from '../lib/core/chests';
@@ -19,13 +19,12 @@
   import { fetchQuestions } from '../lib/data/questions';
   import { questionsFor, type Question } from '../lib/schema/question';
   import { recordDay, recordRepair } from '../lib/storage/progress';
-  import Bubble from '../lib/ui/common/Bubble.svelte';
   import Button from '../lib/ui/common/Button.svelte';
   import Sheet from '../lib/ui/common/Sheet.svelte';
   import Coco from '../lib/ui/coco/Coco.svelte';
   import { pickPhrase } from '../lib/ui/coco/phrases';
-  import { DUR, ms } from '../lib/ui/motion';
   import ProgressBar from '../lib/ui/quiz/ProgressBar.svelte';
+  import Reveal from '../lib/ui/quiz/Reveal.svelte';
   import QuestionCard from '../lib/ui/quiz/QuestionCard.svelte';
 
   let { date, repair }: { date: string; repair: boolean } = $props();
@@ -53,6 +52,7 @@
   onDestroy(() => setBusy(false));
 
   const current = $derived(quiz ? questions[quiz.index] : undefined);
+  $effect(() => preloadIllustration(current?.wiki));
   const correct = $derived(quiz ? isCurrentCorrect(quiz) : null);
   const picked = $derived(quiz?.phase === 'feedback' ? (quiz.picks[quiz.index] ?? null) : null);
   const isLast = $derived(quiz ? quiz.index === quiz.key.length - 1 : false);
@@ -120,29 +120,30 @@
     {:else if !quiz || !current}
       <div class="center"><Coco emotion="thinking" theme={app.theme} size={110} /></div>
     {:else}
+      <div class="peek" aria-hidden="true">
+        <Coco emotion="thinking" theme={app.theme} size={64} />
+      </div>
       {#key quiz.index}
-        <QuestionCard question={current} {picked} {onpick} />
+        <QuestionCard
+          question={current}
+          {picked}
+          {onpick}
+          number={quiz.index + 1}
+          total={quiz.key.length}
+        />
       {/key}
-
-      {#if quiz.phase === 'feedback'}
-        <div class="feedback" in:fade={{ duration: ms(DUR.base) }}>
-          <div class="reaction">
-            <Coco emotion={correct ? 'happy' : 'sad'} theme={app.theme} size={74} />
-            <Bubble
-              tail="left"
-              text={pickPhrase(correct ? 'correct' : 'wrong', `${date}-${quiz.index}`)}
-            />
-          </div>
-          <p class="explanation">{current.explanation}</p>
-        </div>
-      {/if}
     {/if}
   </div>
 
-  {#if quiz?.phase === 'feedback'}
-    <footer in:fade={{ duration: ms(DUR.fast) }}>
-      <Button size="lg" onclick={next}>{isLast ? 'Voir mon score' : 'Suivant'}</Button>
-    </footer>
+  {#if quiz?.phase === 'feedback' && current}
+    <Reveal
+      question={current}
+      correct={correct === true}
+      phrase={pickPhrase(correct ? 'correct' : 'wrong', `${date}-${quiz.index}`)}
+      theme={app.theme}
+      {isLast}
+      onnext={next}
+    />
   {/if}
 </div>
 
@@ -160,9 +161,17 @@
 
 <style>
   .quiz {
+    position: relative;
     height: 100%;
     display: grid;
-    grid-template-rows: auto 1fr auto;
+    grid-template-rows: auto 1fr;
+  }
+  .peek {
+    display: grid;
+    justify-items: center;
+    margin-bottom: calc(var(--sp-3) * -1);
+    position: relative;
+    z-index: 1;
   }
   header {
     display: flex;
@@ -180,27 +189,6 @@
     justify-items: center;
     gap: var(--sp-3);
     text-align: center;
-  }
-  .feedback {
-    margin-top: var(--sp-4);
-    display: grid;
-    gap: var(--sp-2);
-  }
-  .reaction {
-    display: flex;
-    align-items: center;
-    gap: var(--sp-2);
-  }
-  .explanation {
-    margin: 0;
-    padding: var(--sp-3);
-    border-radius: var(--radius-md);
-    background: var(--c-decor-soft);
-    color: var(--c-text);
-  }
-  footer {
-    display: grid;
-    padding: var(--sp-3) var(--sp-4) var(--sp-4);
   }
   .quit {
     display: grid;

@@ -7,7 +7,15 @@
     question,
     picked,
     onpick,
-  }: { question: Question; picked: number | null; onpick: (choice: number) => void } = $props();
+    number,
+    total,
+  }: {
+    question: Question;
+    picked: number | null;
+    onpick: (choice: number) => void;
+    number: number;
+    total: number;
+  } = $props();
 
   let showTranslation = $state(false);
   const LETTERS = ['A', 'B', 'C', 'D'];
@@ -27,15 +35,18 @@
 </script>
 
 <section class="card" in:fly={{ x: 60, duration: ms(DUR.slow) }}>
-  <h2 lang={question.translation ? 'en' : 'fr'}>{question.question}</h2>
-  {#if question.translation}
-    <button class="translate" onclick={() => (showTranslation = !showTranslation)}>
-      {showTranslation ? 'Masquer la traduction' : 'Traduire'}
-    </button>
-    {#if showTranslation}
-      <p class="translation" lang="fr">{question.translation}</p>
+  <div class="qbox">
+    <span class="chip">Question {number} / {total}</span>
+    <h2 lang={question.translation ? 'en' : 'fr'}>{question.question}</h2>
+    {#if question.translation}
+      <button class="translate" onclick={() => (showTranslation = !showTranslation)}>
+        {showTranslation ? 'Masquer la traduction' : 'Traduire'}
+      </button>
+      {#if showTranslation}
+        <p class="translation" lang="fr">{question.translation}</p>
+      {/if}
     {/if}
-  {/if}
+  </div>
 
   <ol class="choices">
     {#each question.choices as choice, i (i)}
@@ -46,8 +57,10 @@
           aria-pressed={picked === i}
           onclick={() => pick(i)}
         >
-          <span class="letter" aria-hidden="true">{LETTERS[i]}</span>
-          <span lang={question.translation ? 'en' : 'fr'}>{choice}</span>
+          <span class="letter" aria-hidden="true">
+            {stateOf(i) === 'right' ? '✓' : stateOf(i) === 'wrong' ? '✕' : LETTERS[i]}
+          </span>
+          <span class="label" lang={question.translation ? 'en' : 'fr'}>{choice}</span>
         </button>
       </li>
     {/each}
@@ -57,17 +70,41 @@
 <style>
   .card {
     display: grid;
+    gap: var(--sp-4);
+  }
+  .qbox {
+    display: grid;
+    justify-items: center;
     gap: var(--sp-3);
+    padding: var(--sp-5) var(--sp-4);
+    border-radius: var(--radius-lg);
+    background: var(--surface-raised);
+    text-align: center;
+    box-shadow:
+      inset 0 1px 0 var(--c-sheen),
+      0 0 0 1px var(--c-hairline),
+      var(--shadow-md);
+  }
+  .chip {
+    padding: 2px var(--sp-3);
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--c-decor) 18%, transparent);
+    color: var(--c-text-soft);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
   h2 {
     margin: 0;
-    font-size: var(--fs-xl);
+    font-size: clamp(1.3rem, 5.4vw, var(--fs-xl));
     line-height: var(--lh-tight);
+    text-wrap: balance;
   }
   .translate {
-    justify-self: start;
+    min-height: 36px;
     border: 0;
-    padding: 0 var(--sp-3);
+    padding: 0 var(--sp-4);
     border-radius: var(--radius-pill);
     background: var(--c-decor-soft);
     color: var(--c-text);
@@ -84,58 +121,76 @@
     margin: 0;
     padding: 0;
     display: grid;
-    gap: var(--sp-2);
+    gap: var(--sp-3);
   }
   .choice {
+    position: relative;
     width: 100%;
-    display: flex;
-    align-items: center;
-    gap: var(--sp-3);
-    min-height: 58px;
-    padding: var(--sp-2) var(--sp-3);
-    border: 2px solid transparent;
+    display: grid;
+    place-items: center;
+    min-height: 60px;
+    padding: var(--sp-2) 56px;
+    border: 0;
     border-radius: var(--radius-md);
-    background: var(--c-surface);
+    background: var(--surface-raised);
     color: var(--c-text);
-    text-align: left;
+    text-align: center;
     font-size: var(--fs-md);
     font-weight: var(--fw-bold);
     box-shadow:
-      0 3px 0 var(--c-decor-soft),
+      inset 0 1px 0 var(--c-sheen),
+      0 0 0 1px var(--c-hairline),
+      0 3px 0 color-mix(in srgb, var(--c-decor-soft) 80%, var(--c-text) 8%),
       var(--shadow-sm);
     transition:
       transform var(--dur-fast) var(--ease-out),
       background var(--dur-base),
       opacity var(--dur-base),
-      border-color var(--dur-base);
+      box-shadow var(--dur-base);
   }
   .choice:active:not(:disabled) {
     transform: translateY(2px) scale(0.99);
   }
   .letter {
-    flex: none;
+    position: absolute;
+    left: var(--sp-3);
+    top: 50%;
+    translate: 0 -50%;
     display: grid;
     place-items: center;
     width: 32px;
     height: 32px;
     border-radius: 50%;
     background: var(--c-decor-soft);
+    color: var(--c-text);
     font-size: var(--fs-sm);
+    transition: background var(--dur-base);
+  }
+  .label {
+    text-wrap: balance;
   }
   .right {
-    background: var(--c-success-bg);
-    border-color: var(--c-success);
-    color: var(--c-success);
+    background: color-mix(in srgb, var(--c-success) 16%, var(--c-surface));
+    box-shadow:
+      0 0 0 2px var(--c-success),
+      0 6px 18px color-mix(in srgb, var(--c-success) 30%, transparent);
     animation: pop var(--dur-slow) var(--ease-bounce);
   }
   .wrong {
-    background: var(--c-error-bg);
-    border-color: var(--c-error);
-    color: var(--c-error);
+    background: color-mix(in srgb, var(--c-error) 14%, var(--c-surface));
+    box-shadow: 0 0 0 2px var(--c-error);
     animation: shake var(--dur-slow) var(--ease-out);
   }
+  .right .letter {
+    background: var(--c-success);
+    color: #fff;
+  }
+  .wrong .letter {
+    background: var(--c-error);
+    color: #fff;
+  }
   .dim {
-    opacity: 0.5;
+    opacity: 0.45;
   }
   .choice:disabled {
     cursor: default;

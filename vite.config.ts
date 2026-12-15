@@ -45,6 +45,18 @@ export default defineConfig({
         // Questions et données du jour : toujours le réseau d'abord (contenu quotidien).
         runtimeCaching: [
           {
+            // Illustrations (résumés Wikipédia + photos) : gardées pour rejouer hors ligne.
+            urlPattern: ({ url }) =>
+              url.hostname === 'upload.wikimedia.org' ||
+              (url.hostname === 'fr.wikipedia.org' && url.pathname.startsWith('/api/rest_v1/')),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'coco-illustrations',
+              expiration: { maxEntries: 300, maxAgeSeconds: 60 * 60 * 24 * 60 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+          {
             urlPattern: ({ url }) => /\/(questions|data)\/.+\.json$/.test(url.pathname),
             handler: 'NetworkFirst',
             options: {

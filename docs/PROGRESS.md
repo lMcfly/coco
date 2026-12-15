@@ -89,10 +89,13 @@ Une étape = idéalement une session.
 
 - Génération sans jeton (demande utilisateur) : tâche planifiée Claude Code quotidienne 5h43 Paris → `prompts/daily-session.md` ; `generate.yml` passé en manuel. Stock Pop Culture du 15 au 21/12 (35 questions sans actu, relues, historique `public/data/history/pop.json`) ; décembre = Pop. Historique désormais trié par date.
 
+- Refonte visuelle (demande utilisateur) : fond d'ambiance, cartes en relief, boutons dégradés, accueil en capsule ; quiz centré (carte question + réponses centrées, ✓/✕) ; fiche de réponse avec photo Wikipédia + « Le savais-tu ? » (champ `wiki`, `core/illustration.ts`, `data/illustration.ts`, `ui/quiz/Reveal.svelte`) ; stock 15→21/12 illustré.
+
 ## Bugs connus
 -
 
 ## À tester sur appareil
+- Photos des questions : vérifier qu'elles s'affichent sur téléphone (impossible à tester ici : Wikipédia bloque les serveurs cloud) et que chaque titre `wiki` du stock donne une bonne photo.
 - 0.3 : installation réelle sur iPhone (Safari → Sur l'écran d'accueil) et Android (non testable ici).
 - Affichage : vérifier sur iPhone/Android que le pincement ne zoome pas et que rien ne se sélectionne à l'appui long.
 

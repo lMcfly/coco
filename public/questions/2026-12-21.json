@@ -6,52 +6,82 @@
       {
         "id": "2026-12-21-1",
         "question": "Qui a réalisé « Pulp Fiction », Palme d'or du Festival de Cannes en 1994 ?",
-        "choices": ["David Lynch", "Martin Scorsese", "Quentin Tarantino", "Joel Coen"],
+        "choices": [
+          "David Lynch",
+          "Martin Scorsese",
+          "Quentin Tarantino",
+          "Joel Coen"
+        ],
         "answer": 2,
         "explanation": "Ce film culte avec John Travolta et Samuel L. Jackson raconte plusieurs histoires entremêlées, dans le désordre.",
         "fingerprint": "pulp fiction realisateur tarantino",
         "news": false,
-        "translation": null
+        "translation": null,
+        "wiki": "Pulp Fiction"
       },
       {
         "id": "2026-12-21-2",
         "question": "Quel album de Pink Floyd, sorti en 1973, a un prisme sur sa pochette ?",
-        "choices": ["The Wall", "Animals", "Wish You Were Here", "The Dark Side of the Moon"],
+        "choices": [
+          "The Wall",
+          "Animals",
+          "Wish You Were Here",
+          "The Dark Side of the Moon"
+        ],
         "answer": 3,
         "explanation": "Le prisme qui décompose la lumière en arc-en-ciel est devenu l'un des visuels les plus célèbres de la musique.",
         "fingerprint": "dark side of the moon pink floyd",
         "news": false,
-        "translation": null
+        "translation": null,
+        "wiki": "The Dark Side of the Moon"
       },
       {
         "id": "2026-12-21-3",
         "question": "Quelle entreprise a créé le hérisson bleu Sonic, en 1991 ?",
-        "choices": ["Sega", "Capcom", "Namco", "Konami"],
+        "choices": [
+          "Sega",
+          "Capcom",
+          "Namco",
+          "Konami"
+        ],
         "answer": 0,
         "explanation": "Sega voulait une mascotte rapide pour rivaliser avec Mario de Nintendo. Sonic est donc très pressé.",
         "fingerprint": "sonic cree par sega",
         "news": false,
-        "translation": null
+        "translation": null,
+        "wiki": "Sonic the Hedgehog (personnage)"
       },
       {
         "id": "2026-12-21-4",
         "question": "Dans quelle série britannique voyage-t-on à bord du TARDIS, une cabine bleue plus grande à l'intérieur ?",
-        "choices": ["Black Mirror", "Doctor Who", "Red Dwarf", "Misfits"],
+        "choices": [
+          "Black Mirror",
+          "Doctor Who",
+          "Red Dwarf",
+          "Misfits"
+        ],
         "answer": 1,
         "explanation": "Lancée par la BBC en 1963, c'est l'une des plus anciennes séries de science-fiction du monde. Le héros change de visage en se « régénérant ».",
         "fingerprint": "tardis doctor who",
         "news": false,
-        "translation": null
+        "translation": null,
+        "wiki": "TARDIS"
       },
       {
         "id": "2026-12-21-5",
         "question": "Devant quels animaux Jawed Karim se filme-t-il dans la toute première vidéo YouTube (2005) ?",
-        "choices": ["Girafes", "Singes", "Éléphants", "Pingouins"],
+        "choices": [
+          "Girafes",
+          "Singes",
+          "Éléphants",
+          "Pingouins"
+        ],
         "answer": 2,
         "explanation": "Intitulée « Me at the zoo », elle dure 19 secondes et a été mise en ligne en avril 2005 par l'un des cofondateurs du site.",
         "fingerprint": "premiere video youtube elephants",
         "news": false,
-        "translation": null
+        "translation": null,
+        "wiki": "Me at the zoo"
       }
     ]
   }

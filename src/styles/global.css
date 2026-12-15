@@ -27,7 +27,8 @@ body {
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
-  background: var(--c-bg);
+  background: var(--bg-ambient);
+  background-color: var(--c-bg);
   color: var(--c-text);
   font-family: var(--font-ui);
   font-size: var(--fs-md);

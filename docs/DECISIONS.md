@@ -2,6 +2,11 @@
 
 > Choix déjà tranchés. Ne pas les rediscuter sans raison nouvelle. Plus récent en haut.
 
+### 2026-12-15 — Illustrations et refonte visuelle (demande utilisateur)
+- **Choix** : chaque question peut avoir `wiki` (titre d'un article Wikipédia FR, facultatif : anciens fichiers valides). C'est le TÉLÉPHONE qui charge le résumé (`/api/rest_v1/page/summary`, CORS ouvert) : photo + court texte « Le savais-tu ? », crédit = lien vers la page du fichier (auteur + licence). Mis en cache (Workbox CacheFirst, 60 j). Photo montrée APRÈS la réponse (elle trahirait la réponse avant). Sans photo : Coco du thème à la place.
+- **Pourquoi** : Wikimedia et Openverse renvoient 429 aux serveurs cloud (sessions et Actions) ; les téléphones ne sont pas bloqués. Aucune clé, aucun coût.
+- **Design** : fond d'ambiance en dégradé selon le thème, matières en relief (`--surface-raised`, `--c-hairline`, `--c-sheen`), question et réponses centrées, fiche de réponse qui monte du bas.
+
 ### 2026-12-15 — Génération par tâche planifiée Claude Code (demande utilisateur)
 - **Choix** : la génération quotidienne passe par une tâche planifiée Claude Code cloud (5h43 Paris, nouvelle session chaque jour) qui suit `prompts/daily-session.md` : mêmes scripts (prepare / validate / historique), commit + push direct sur main (déclenche deploy). Raison : pas de jeton `CLAUDE_CODE_OAUTH_TOKEN` à créer (demande un terminal). `generate.yml` reste en secours (lancement manuel, planification retirée).
 - **Conséquence** : pas de nouvel essai automatique si la session échoue (relancer la tâche à la main) ; stock d'avance possible (un jour déjà présent est sauté).

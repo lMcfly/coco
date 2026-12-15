@@ -6,52 +6,82 @@
       {
         "id": "2026-12-16-1",
         "question": "Dans « Le Seigneur des anneaux », quel personnage est surnommé « le Gris » ?",
-        "choices": ["Saruman", "Elrond", "Gandalf", "Aragorn"],
+        "choices": [
+          "Saruman",
+          "Elrond",
+          "Gandalf",
+          "Aragorn"
+        ],
         "answer": 2,
         "explanation": "Gandalf le Gris devient Gandalf le Blanc après son combat contre le Balrog dans les mines de la Moria.",
         "fingerprint": "gandalf le gris seigneur des anneaux",
         "news": false,
-        "translation": null
+        "translation": null,
+        "wiki": "Gandalf"
       },
       {
         "id": "2026-12-16-2",
         "question": "Quel chanteur est surnommé « le roi de la pop » ?",
-        "choices": ["Prince", "Michael Jackson", "Elvis Presley", "Freddie Mercury"],
+        "choices": [
+          "Prince",
+          "Michael Jackson",
+          "Elvis Presley",
+          "Freddie Mercury"
+        ],
         "answer": 1,
         "explanation": "Son album « Thriller » (1982) reste l'un des disques les plus vendus de l'histoire. Elvis, lui, était « le roi du rock'n'roll ».",
         "fingerprint": "michael jackson roi de la pop",
         "news": false,
-        "translation": null
+        "translation": null,
+        "wiki": "Michael Jackson"
       },
       {
         "id": "2026-12-16-3",
         "question": "Dans Minecraft, quel monstre vert s'approche en silence avant d'exploser ?",
-        "choices": ["Creeper", "Zombie", "Squelette", "Enderman"],
+        "choices": [
+          "Creeper",
+          "Zombie",
+          "Squelette",
+          "Enderman"
+        ],
         "answer": 0,
         "explanation": "Le Creeper serait né d'une erreur de modélisation : son créateur voulait dessiner un cochon, et il l'a raté.",
         "fingerprint": "creeper minecraft monstre explosif",
         "news": false,
-        "translation": null
+        "translation": null,
+        "wiki": "Minecraft"
       },
       {
         "id": "2026-12-16-4",
         "question": "Dans quelle ville fictive de l'Indiana se déroule « Stranger Things » ?",
-        "choices": ["Derry", "Sunnydale", "Riverdale", "Hawkins"],
+        "choices": [
+          "Derry",
+          "Sunnydale",
+          "Riverdale",
+          "Hawkins"
+        ],
         "answer": 3,
         "explanation": "La série de Netflix, lancée en 2016, se passe dans les années 1980 à Hawkins, avec un laboratoire plutôt louche.",
         "fingerprint": "stranger things ville hawkins",
         "news": false,
-        "translation": null
+        "translation": null,
+        "wiki": "Stranger Things"
       },
       {
         "id": "2026-12-16-5",
         "question": "Quel studio a produit « Toy Story » (1995), premier long métrage entièrement en images de synthèse ?",
-        "choices": ["DreamWorks", "Pixar", "Illumination", "Blue Sky"],
+        "choices": [
+          "DreamWorks",
+          "Pixar",
+          "Illumination",
+          "Blue Sky"
+        ],
         "answer": 1,
         "explanation": "Woody et Buzz l'Éclair ont ouvert la voie : depuis, l'animation 3D est devenue la norme au cinéma.",
         "fingerprint": "toy story pixar premier long metrage numerique",
         "news": false,
-        "translation": null
+        "translation": null,
+        "wiki": "Toy Story"
       }
     ]
   }
