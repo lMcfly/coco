@@ -10,10 +10,24 @@ import { readJson } from './lib/files';
 
 type Q = { id: string; question: string; choices: string[]; answer: number; wiki?: string };
 
-// Wikimedia demande un User-Agent explicite aux robots (générique : aucune donnée perso).
+// Wikimedia demande un User-Agent explicite aux robots (générique : aucune donnée perso)
+// et limite le débit : on patiente et on réessaie sur 429.
 const baseFetch = globalThis.fetch;
-globalThis.fetch = (input, init) =>
-  baseFetch(input, { ...init, headers: { 'User-Agent': 'quiz-illustration-audit/1.0' } });
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+let limited = 0;
+globalThis.fetch = async (input, init) => {
+  for (let attempt = 0; ; attempt += 1) {
+    const res = await baseFetch(input, {
+      ...init,
+      headers: { 'User-Agent': 'quiz-illustration-audit/1.0 (educational quiz; contact via repo)' },
+    });
+    if (res.status !== 429 || attempt === 5) {
+      if (res.status === 429) limited += 1;
+      return res;
+    }
+    await sleep(Number(res.headers.get('retry-after') ?? 0) * 1000 || 2000 * 2 ** attempt);
+  }
+};
 
 const from = process.argv[2] ?? todayKey(new Date());
 const files = readdirSync('public/questions')
@@ -28,7 +42,7 @@ for (const file of files) {
   for (const q of Object.values(day.sets ?? {}).flat()) {
     total += 1;
     const ill = await fetchIllustration(q.wiki, q.choices[q.answer]);
-    await new Promise((r) => setTimeout(r, 150));
+    await sleep(700);
     if (ill?.image) continue;
     missing += 1;
     const why = ill ? 'article sans photo' : 'article introuvable';
@@ -44,4 +58,8 @@ const report = [
     : ['Toutes les questions ont une photo.']),
 ].join('\n');
 console.log(report);
+if (limited)
+  console.log(
+    `⚠️ ${limited} requête(s) refusée(s) par Wikipédia (trop rapides) : résultat incomplet.`,
+  );
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, report + '\n');
