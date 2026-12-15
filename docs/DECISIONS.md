@@ -2,6 +2,9 @@
 
 > Choix déjà tranchés. Ne pas les rediscuter sans raison nouvelle. Plus récent en haut.
 
+### 2026-12-15 — PWA : mise à jour et cache
+- **Choix** : `registerType: autoUpdate` (pas de bouton « mettre à jour ») ; app précachée ; `questions/` et `data/` en NetworkFirst (timeout 5 s, 45 jours max) pour toujours avoir les questions du jour en ligne et rester utilisable hors ligne sur les jours déjà vus. Icônes générées par `@vite-pwa/assets-generator` (dev) depuis `public/icons/coco.svg`.
+
 ### 2026-12-15 — Outillage et chemin de base
 - **Choix** : Vite `base` = `/coco/` (GitHub Pages de projet), surchargeable par `BASE_PATH` ; TS strict renforcé (`noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`) ; ESLint flat config + Prettier ; tests dans `tests/`.
 - **Conséquence** : si le repo change de nom, changer `BASE_PATH` ou `vite.config.ts`.

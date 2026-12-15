@@ -4,7 +4,7 @@
 Construire la v1 de Coco en suivant le plan ci-dessous, étape par étape.
 
 ## Prochaine étape
-- [ ] Étape 0.3 — PWA : manifest, icônes pièce, service worker (vite-plugin-pwa)
+- [ ] Étape 0.4 — `styles/tokens.css` : palette de base + 6 palettes de thème, typo, rayons, durées
 
 ## Plan de développement
 Chaque étape se termine par : check + tests + build OK → commit + push → PROGRESS à jour.
@@ -13,7 +13,7 @@ Une étape = idéalement une session.
 ### Phase 0 — Fondations
 - [x] 0.1 Projet Svelte 5 + Vite + TS strict, Vitest, ESLint/Prettier, scripts npm
 - [x] 0.2 Workflow `deploy.yml` : build + publication GitHub Pages à chaque push sur main
-- [ ] 0.3 PWA : manifest (nom « Coco », icônes pièce), service worker, installable
+- [x] 0.3 PWA : manifest (nom « Coco », icônes pièce), service worker, installable
 - [ ] 0.4 `styles/tokens.css` : palette de base + palettes des 6 thèmes, typo, rayons, durées
 
 ### Phase 1 — Cœur logique (100 % testé)
@@ -66,9 +66,13 @@ Une étape = idéalement une session.
 ## Fait
 - 0.1 : Svelte 5.61 + Vite 8 + TS 6 strict, Vitest 5, ESLint 10 + Prettier ; scripts `dev`, `build`, `check`, `test`, `lint`, `format`.
 - 0.2 : `.github/workflows/deploy.yml` (check + lint + test + build → Pages, base via `configure-pages`). Site : https://lmcfly.github.io/coco/
+- 0.3 : PWA (vite-plugin-pwa, autoUpdate) ; icône Coco SVG maison → PNG via `npm run icons` ; JSON questions/données en NetworkFirst. Vérifié : installable, SW actif, 0 erreur (Chromium).
 
 ## Bugs connus
 -
+
+## À tester sur appareil
+- 0.3 : installation réelle sur iPhone (Safari → Sur l'écran d'accueil) et Android (non testable ici).
 
 ## Bloquants / questions ouvertes
 - Hypothèse : base Vite `/coco/` (nom du repo) ; surchargeable via `BASE_PATH`.
@@ -79,4 +83,4 @@ Une étape = idéalement une session.
 
 ## Dernière session
 - Date : 2026-12-15
-- Résumé : kit découpé en fichiers ; étapes 0.1 et 0.2 faites ; repo relié à github.com/lMcfly/coco.
+- Résumé : kit découpé en fichiers ; étapes 0.1 à 0.3 faites ; repo relié à github.com/lMcfly/coco.

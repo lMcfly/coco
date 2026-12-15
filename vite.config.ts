@@ -1,13 +1,61 @@
 /// <reference types="vitest/config" />
 import { defineConfig } from 'vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
+import { VitePWA } from 'vite-plugin-pwa';
 
 // GitHub Pages sert le site sous /<nom-du-repo>/ ; surchargeable via BASE_PATH.
 const base = process.env.BASE_PATH ?? '/coco/';
 
+const icon = (file: string, size: string, purpose?: string) => ({
+  src: `icons/${file}`,
+  sizes: size,
+  type: 'image/png',
+  ...(purpose ? { purpose } : {}),
+});
+
 export default defineConfig({
   base,
-  plugins: [svelte()],
+  plugins: [
+    svelte(),
+    VitePWA({
+      registerType: 'autoUpdate',
+      includeAssets: ['icons/favicon.ico', 'icons/apple-touch-icon-180x180.png', 'icons/coco.svg'],
+      manifest: {
+        id: base,
+        name: 'Coco',
+        short_name: 'Coco',
+        description: 'Le quiz du jour : 5 questions, 2 minutes, une route de pièces.',
+        lang: 'fr',
+        start_url: base,
+        scope: base,
+        display: 'standalone',
+        orientation: 'portrait',
+        background_color: '#fff4d6',
+        theme_color: '#f5b301',
+        icons: [
+          icon('pwa-64x64.png', '64x64'),
+          icon('pwa-192x192.png', '192x192'),
+          icon('pwa-512x512.png', '512x512', 'any'),
+          icon('maskable-icon-512x512.png', '512x512', 'maskable'),
+        ],
+      },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
+        // Questions et données du jour : toujours le réseau d'abord (contenu quotidien).
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => /\/(questions|data)\/.+\.json$/.test(url.pathname),
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'coco-data',
+              networkTimeoutSeconds: 5,
+              expiration: { maxEntries: 120, maxAgeSeconds: 60 * 60 * 24 * 45 },
+            },
+          },
+        ],
+      },
+    }),
+  ],
   test: {
     include: ['tests/**/*.test.ts', 'src/**/*.test.ts'],
     environment: 'node',
