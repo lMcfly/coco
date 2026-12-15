@@ -5,6 +5,11 @@
 > Zéro coût : abonnement Claude. N'utilise JAMAIS de clé ANTHROPIC_API_KEY.
 
 ## Étapes (dans le dossier du repo lMcfly/coco, branche main)
+0. Accès en écriture : le dépôt doit être attaché avec l'outil `add_repo` (owner `lMcfly`,
+   repo `coco`, access `push`), PAS seulement cloné. Vérifie avec
+   `git push --dry-run origin main` (doit dire « Everything up-to-date ») ; sinon appelle
+   `add_repo`, suis ses consignes de clonage, et revérifie. Toujours refusé : arrête-toi et
+   dis-le (rien n'est publiable).
 1. `git checkout main && git pull --ff-only origin main` puis `npm ci`.
 2. `npx tsx scripts/prepare-day.ts` → lis la sortie (date, day, theme, theme_name,
    difficulty, history_file, exists).
