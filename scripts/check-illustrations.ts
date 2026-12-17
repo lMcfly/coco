@@ -50,7 +50,10 @@ const fileName = (url: string) => decodeURIComponent(url.split(/File:|Fichier:/)
 async function candidates(id: string, photo: string | undefined): Promise<void> {
   for (const query of photoChoices(photo).filter((p) => !/^File:/i.test(p))) {
     const res = await fetch(commonsSearchUrl(query, 30));
-    const found = res.ok ? commonsImages(await res.json()).map((i) => fileName(i.fileUrl)) : [];
+    const data: unknown = res.ok ? await res.json() : null;
+    const found = commonsImages(data).map((i) => fileName(i.fileUrl));
+    if (res.ok && !found.length)
+      console.log(`diag ${query}: ${JSON.stringify(data).slice(0, 600)}`);
     const none = res.ok ? 'rien' : `erreur HTTP ${res.status}`;
     picks.push(`- ${id} « ${query} » : ${found.slice(0, 12).join(' · ') || none}`);
     await sleep(700);
