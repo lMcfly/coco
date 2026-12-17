@@ -121,6 +121,8 @@ Une étape = idéalement une session.
 ## Photos ciblées (2026-12-15)
 - Champ `photo` (mots-clés Commons) sur les 35 questions du stock ; affiché en priorité ; rapport `illustrations` = fichier retenu par question.
 
+- 2026-12-17 : stock 17→21 = 25/25 photos fixées en `File:…` ; routine du matin corrige les photos seule (2 passes max, aucune question à l'utilisateur).
+
 ## À faire plus tard
 
 ## Idées (v2)
