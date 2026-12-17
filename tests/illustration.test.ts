@@ -4,6 +4,7 @@ import {
   commonsImages,
   commonsSearchUrl,
   photoChoices,
+  isSearchBusy,
   parseCommonsSearch,
   fileDescriptionUrl,
   isTall,
@@ -237,5 +238,14 @@ describe('photoChoices', () => {
   it('sépare les choix et ignore les vides', () => {
     expect(photoChoices(' File:A.jpg | lion |')).toEqual(['File:A.jpg', 'lion']);
     expect(photoChoices(undefined)).toEqual([]);
+  });
+});
+
+describe('isSearchBusy', () => {
+  it('repère l’erreur « trop occupé »', () => {
+    expect(isSearchBusy({ error: { code: 'cirrussearch-too-busy-error' } })).toBe(true);
+    expect(isSearchBusy({ error: { code: 'other' } })).toBe(false);
+    expect(isSearchBusy({ query: {} })).toBe(false);
+    expect(isSearchBusy(null)).toBe(false);
   });
 });

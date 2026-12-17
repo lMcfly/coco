@@ -5,8 +5,8 @@
  */
 import { appendFileSync, readdirSync } from 'node:fs';
 import { todayKey } from '../src/lib/core/dates';
-import { commonsImages, commonsSearchUrl, photoChoices } from '../src/lib/core/illustration';
-import { fetchIllustration } from '../src/lib/data/illustration';
+import { commonsImages, isSearchBusy, photoChoices } from '../src/lib/core/illustration';
+import { fetchIllustration, searchCommons } from '../src/lib/data/illustration';
 import { readJson } from './lib/files';
 
 type Q = {
@@ -49,12 +49,9 @@ const fileName = (url: string) => decodeURIComponent(url.split(/File:|Fichier:/)
 /** Mots-clés `photo` : liste les fichiers trouvés, pour en fixer un (« File:… »). */
 async function candidates(id: string, photo: string | undefined): Promise<void> {
   for (const query of photoChoices(photo).filter((p) => !/^File:/i.test(p))) {
-    const res = await fetch(commonsSearchUrl(query, 30));
-    const data: unknown = res.ok ? await res.json() : null;
+    const data = await searchCommons(query, 30);
     const found = commonsImages(data).map((i) => fileName(i.fileUrl));
-    if (res.ok && !found.length)
-      console.log(`diag ${query}: ${JSON.stringify(data).slice(0, 600)}`);
-    const none = res.ok ? 'rien' : `erreur HTTP ${res.status}`;
+    const none = isSearchBusy(data) || !data ? 'Commons indisponible' : 'rien';
     picks.push(`- ${id} « ${query} » : ${found.slice(0, 12).join(' · ') || none}`);
     await sleep(700);
   }

@@ -3,6 +3,7 @@ import {
   commonsSearchUrl,
   parseCommonsSearch,
   photoChoices,
+  isSearchBusy,
   IMG_SIZES,
   srcsetFor,
   mediaListUrl,
@@ -42,9 +43,18 @@ async function resolve(titles: string[]): Promise<Illustration | null> {
 }
 
 /** Photo trouvée par recherche Commons (null si rien de convenable). */
+/** Recherche Commons, réessayée quand le moteur répond « trop occupé ». */
+export async function searchCommons(query: string, limit?: number): Promise<unknown> {
+  for (let attempt = 0; ; attempt += 1) {
+    const data = await getJson(commonsSearchUrl(query, limit));
+    if (!isSearchBusy(data) || attempt === 4) return data;
+    await new Promise((r) => setTimeout(r, 1000 * 2 ** attempt));
+  }
+}
+
 async function fromCommons(photo: string | undefined): Promise<Illustration['image']> {
   for (const query of photoChoices(photo)) {
-    const image = parseCommonsSearch(await getJson(commonsSearchUrl(query)));
+    const image = parseCommonsSearch(await searchCommons(query));
     if (image) return image;
   }
   return null;

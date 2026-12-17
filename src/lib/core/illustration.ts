@@ -153,6 +153,12 @@ export function isTall(width: number, height: number): boolean {
 export const COMMONS_API = 'https://commons.wikimedia.org/w/api.php';
 
 /** Recherche de photos (fichiers bitmap) sur Commons ; CORS autorisé via `origin=*`. */
+/** Réponse « recherche trop occupée » de Commons (HTTP 200 mais erreur) : à réessayer. */
+export function isSearchBusy(data: unknown): boolean {
+  const code = (data as { error?: { code?: unknown } } | null)?.error?.code;
+  return typeof code === 'string' && code.includes('too-busy');
+}
+
 /** Choix de photo séparés par « | », essayés dans l'ordre (ex. « File:A.jpg | lion »). */
 export function photoChoices(photo: string | undefined): string[] {
   return (photo ?? '')
