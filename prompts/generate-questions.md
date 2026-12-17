@@ -47,6 +47,7 @@ Tu écris les questions du jour de Coco, un quiz grand public, léger et clair.
   Concret et visible : objet, lieu, personne, costume, scène réelle ; jamais un mot abstrait.
   Peu de mots (la recherche exige TOUS les mots). Si tu connais un fichier Commons précis,
   écris son nom exact : « File:Nom_du_fichier.jpg » (prioritaire sur la recherche).
+  Plusieurs choix possibles, séparés par « | », essayés dans l’ordre (ex. « File:A.jpg | lion »).
 - `wiki` : titre EXACT d'un article de Wikipédia en français qui illustre la RÉPONSE avec une
   belle photo (l'app affiche sa photo et son résumé après la réponse). Préfère l'article de la
   bonne réponse ou de l'œuvre/lieu/personne en jeu (ex. « James Cameron », « Abbey Road »).

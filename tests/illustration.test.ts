@@ -3,6 +3,7 @@ import {
   candidateTitles,
   commonsImages,
   commonsSearchUrl,
+  photoChoices,
   parseCommonsSearch,
   fileDescriptionUrl,
   isTall,
@@ -229,5 +230,12 @@ describe('photo ciblée (Commons)', () => {
     expect(parseCommonsSearch({})).toBeNull();
     expect(parseCommonsSearch(null)).toBeNull();
     expect(commonsImages({ query: { pages: 'x' } })).toEqual([]);
+  });
+});
+
+describe('photoChoices', () => {
+  it('sépare les choix et ignore les vides', () => {
+    expect(photoChoices(' File:A.jpg | lion |')).toEqual(['File:A.jpg', 'lion']);
+    expect(photoChoices(undefined)).toEqual([]);
   });
 });

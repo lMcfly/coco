@@ -2,6 +2,7 @@ import {
   candidateTitles,
   commonsSearchUrl,
   parseCommonsSearch,
+  photoChoices,
   IMG_SIZES,
   srcsetFor,
   mediaListUrl,
@@ -41,8 +42,12 @@ async function resolve(titles: string[]): Promise<Illustration | null> {
 }
 
 /** Photo trouvée par recherche Commons (null si rien de convenable). */
-async function fromCommons(query: string | undefined): Promise<Illustration['image']> {
-  return query ? parseCommonsSearch(await getJson(commonsSearchUrl(query))) : null;
+async function fromCommons(photo: string | undefined): Promise<Illustration['image']> {
+  for (const query of photoChoices(photo)) {
+    const image = parseCommonsSearch(await getJson(commonsSearchUrl(query)));
+    if (image) return image;
+  }
+  return null;
 }
 
 /**

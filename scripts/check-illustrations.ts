@@ -5,7 +5,7 @@
  */
 import { appendFileSync, readdirSync } from 'node:fs';
 import { todayKey } from '../src/lib/core/dates';
-import { commonsImages, commonsSearchUrl } from '../src/lib/core/illustration';
+import { commonsImages, commonsSearchUrl, photoChoices } from '../src/lib/core/illustration';
 import { fetchIllustration } from '../src/lib/data/illustration';
 import { readJson } from './lib/files';
 
@@ -48,11 +48,13 @@ const fileName = (url: string) => decodeURIComponent(url.split(/File:|Fichier:/)
 
 /** Mots-clés `photo` : liste les fichiers trouvés, pour en fixer un (« File:… »). */
 async function candidates(id: string, photo: string | undefined): Promise<void> {
-  if (!photo || /^File:/i.test(photo)) return;
-  const res = await fetch(commonsSearchUrl(photo, 30));
-  const found = res.ok ? commonsImages(await res.json()).map((i) => fileName(i.fileUrl)) : [];
-  picks.push(`- ${id} « ${photo} » : ${found.slice(0, 12).join(' · ') || 'rien'}`);
-  await sleep(700);
+  for (const query of photoChoices(photo).filter((p) => !/^File:/i.test(p))) {
+    const res = await fetch(commonsSearchUrl(query, 30));
+    const found = res.ok ? commonsImages(await res.json()).map((i) => fileName(i.fileUrl)) : [];
+    const none = res.ok ? 'rien' : `erreur HTTP ${res.status}`;
+    picks.push(`- ${id} « ${query} » : ${found.slice(0, 12).join(' · ') || none}`);
+    await sleep(700);
+  }
 }
 let missing = 0;
 let total = 0;
