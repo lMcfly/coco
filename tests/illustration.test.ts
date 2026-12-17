@@ -182,6 +182,8 @@ describe('photo ciblée (Commons)', () => {
     expect(url.origin).toBe('https://commons.wikimedia.org');
     expect(url.searchParams.get('gsrsearch')).toBe('Pikachu balloon filetype:bitmap');
     expect(url.searchParams.get('origin')).toBe('*');
+    expect(url.searchParams.get('gsrlimit')).toBe('8');
+    expect(new URL(commonsSearchUrl('x', 30)).searchParams.get('gsrlimit')).toBe('30');
     const file = new URL(commonsSearchUrl('File:Pikachu balloon.jpg'));
     expect(file.searchParams.get('titles')).toBe('File:Pikachu balloon.jpg');
     expect(file.searchParams.has('generator')).toBe(false);

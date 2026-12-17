@@ -49,9 +49,9 @@ const fileName = (url: string) => decodeURIComponent(url.split(/File:|Fichier:/)
 /** Mots-clés `photo` : liste les fichiers trouvés, pour en fixer un (« File:… »). */
 async function candidates(id: string, photo: string | undefined): Promise<void> {
   if (!photo || /^File:/i.test(photo)) return;
-  const res = await fetch(commonsSearchUrl(photo));
+  const res = await fetch(commonsSearchUrl(photo, 30));
   const found = res.ok ? commonsImages(await res.json()).map((i) => fileName(i.fileUrl)) : [];
-  picks.push(`- ${id} « ${photo} » : ${found.slice(0, 6).join(' · ') || 'rien'}`);
+  picks.push(`- ${id} « ${photo} » : ${found.slice(0, 12).join(' · ') || 'rien'}`);
   await sleep(700);
 }
 let missing = 0;

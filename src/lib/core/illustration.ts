@@ -157,11 +157,16 @@ export const COMMONS_API = 'https://commons.wikimedia.org/w/api.php';
  * Requête Commons : un nom exact (« File:… », choisi à la main, le plus fiable) ou des
  * mots-clés (recherche, 8 résultats classés).
  */
-export function commonsSearchUrl(query: string): string {
+export function commonsSearchUrl(query: string, limit = 8): string {
   const q = query.trim();
   const target: Record<string, string> = /^File:/i.test(q)
     ? { titles: q }
-    : { generator: 'search', gsrnamespace: '6', gsrlimit: '8', gsrsearch: `${q} filetype:bitmap` };
+    : {
+        generator: 'search',
+        gsrnamespace: '6',
+        gsrlimit: String(limit),
+        gsrsearch: `${q} filetype:bitmap`,
+      };
   const params = new URLSearchParams({
     action: 'query',
     format: 'json',
