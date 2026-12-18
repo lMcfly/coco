@@ -1,6 +1,9 @@
 <script lang="ts">
   // Coco sur la route : on peut le toucher, il saute et lance une phrase.
+  // (Mais pas 15 fois d'affilée.)
+  import { EGG_AFTER, isEgg, nextTap, NO_STREAK } from '../../core/egg';
   import Coco from '../coco/Coco.svelte';
+  import Dread from '../coco/Dread.svelte';
   import { PHRASES } from '../coco/phrases';
   import { haptic } from '../motion';
   import type { ThemeId } from '../../core/themes';
@@ -15,8 +18,12 @@
     $props();
 
   let pokes = $state(0);
+  let streak = NO_STREAK;
+  let dread = $state(false);
 
   function poke() {
+    streak = nextTap(streak, performance.now());
+    if (isEgg(streak)) return void (dread = true);
     pokes += 1;
     haptic(12);
     const lines = PHRASES.poke;
@@ -31,6 +38,15 @@
     </span>
   {/key}
 </button>
+{#if dread}
+  <Dread
+    onclose={() => {
+      dread = false;
+      streak = NO_STREAK;
+      onpoke(EGG_AFTER);
+    }}
+  />
+{/if}
 
 <style>
   .tap {

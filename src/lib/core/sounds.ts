@@ -11,7 +11,7 @@ export type Note = {
   dur: number;
   /** Volume relatif 0–1. */
   gain: number;
-  wave: 'sine' | 'triangle';
+  wave: 'sine' | 'triangle' | 'square';
 };
 
 export type SoundName = 'correct' | 'wrong' | 'win' | 'lose' | 'chest';

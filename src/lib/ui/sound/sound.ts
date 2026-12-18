@@ -51,3 +51,8 @@ export function play(name: SoundName): void {
 export function playCorrect(combo: number): void {
   playNotes(comboSound(combo));
 }
+
+/** « Voix » de Coco quand il parle lettre par lettre : petit bip carré, un peu irrégulier. */
+export function playBlip(seed: number): void {
+  playNotes([{ freq: 150 + (seed % 3) * 12, at: 0, dur: 0.045, gain: 0.55, wave: 'square' }]);
+}

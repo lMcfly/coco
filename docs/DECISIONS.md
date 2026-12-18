@@ -135,3 +135,8 @@
 - **Accueil** : barre du bas `[Menu] [action du jour] [❤️ Survie]`. Le menu quitte le haut droit pour le bas gauche. Quand le quiz est fait (et sans bonus), l'action du jour devient « ❤️ Mode survie » si la partie du jour est encore jouable.
 - **Pages** : `ActionBar` en bas (retour rond à gauche, à la même place que le menu, puis l'action principale) ; le haut ne garde que le titre. Les onglets des Réglages sont dans la barre. Quitter un quiz reste en haut, exprès, pour éviter les sorties accidentelles.
 - **Flou** : plus de `backdrop-filter` sur l'interface (en-tête et barres en fond plein ou en dégradé net). Restent seulement les flous décoratifs : fond photo de la réponse, halo des pièces.
+
+### 2026-12-18 — Fond épuré, barres décollées du bord, easter egg
+- **Fond** : collines du décor retirées (aplats aux bords nets, jugés moches) ; ciel en dégradé doux + lueur basse ; neige plus fine et inégale.
+- **Barres du bas** : marge = `max(zone sûre, 12px) + 16px`, côtés 16px : les boutons ronds ne mordent plus sur les coins arrondis et la barre de geste de l'iPhone.
+- **Easter egg** (idée utilisateur, ambiance RPG rétro, rien de copié) : 15 touches d'affilée sur Coco (< 800 ms d'écart) → 3 éclairs rouges à 2 Hz (sous le seuil WCAG de 3 flashs/s, aucun si mouvement réduit), Coco aux orbites noires et à l'œil rouge parle lettre par lettre avec des bips carrés, et finit par « ne refais plus jamais ça ». Logique dans `core/egg.ts` (testée).
