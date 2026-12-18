@@ -97,3 +97,37 @@ export function comboOf(state: QuizState): number {
   }
   return combo;
 }
+
+/** Ce qu'il faut pour relire une question après le quiz. */
+export type ReviewItem = {
+  question: string;
+  picked: string;
+  right: string;
+  ok: boolean;
+  explanation: string;
+};
+
+/** Relecture des questions répondues : ma réponse, la bonne, l'explication. */
+export function reviewOf(
+  questions: readonly {
+    question: string;
+    choices: readonly string[];
+    answer: number;
+    explanation: string;
+  }[],
+  state: QuizState,
+): ReviewItem[] {
+  return state.picks.flatMap((pick, i) => {
+    const q = questions[i];
+    if (!q) return [];
+    return [
+      {
+        question: q.question,
+        picked: q.choices[pick] ?? '—',
+        right: q.choices[q.answer] ?? '—',
+        ok: pick === q.answer,
+        explanation: q.explanation,
+      },
+    ];
+  });
+}

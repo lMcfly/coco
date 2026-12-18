@@ -1,6 +1,6 @@
 /** Lecture des sons de Coco (Web Audio, volume doux). Coupés si l'option est désactivée. */
 import { comboSound, SOUNDS, type Note, type SoundName } from '../../core/sounds';
-import { loadPrefs, savePrefs } from '../../storage/prefs';
+import { loadPrefs, updatePrefs } from '../../storage/prefs';
 
 const VOLUME = 0.16;
 let ctx: AudioContext | null = null;
@@ -12,7 +12,7 @@ export function soundsEnabled(): boolean {
 
 export function setSoundsEnabled(on: boolean): void {
   enabled = on;
-  savePrefs(localStorage, { sounds: on });
+  updatePrefs(localStorage, { sounds: on });
   if (on) play('correct');
 }
 

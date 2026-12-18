@@ -4,6 +4,7 @@
 import { clearAllProgress } from '../storage/rescue';
 import { monthOf, todayKey, type DateKey, type MonthKey } from '../core/dates';
 import type { Chest } from '../core/chests';
+import type { ReviewItem } from '../core/quiz';
 import { themeOf, type ThemeId, type ThemeSchedule } from '../core/themes';
 import { recapToShow } from '../core/archive';
 import { fetchSchedule } from '../data/questions';
@@ -29,6 +30,8 @@ export type Screen =
       chest: Chest | null;
       /** Juste / faux pour chaque question (bilan en mini-pièces). */
       answers?: boolean[];
+      /** Relecture : ma réponse, la bonne, l'explication. */
+      review?: ReviewItem[];
     }
   | { name: 'settings' }
   | { name: 'archive' }

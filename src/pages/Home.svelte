@@ -3,6 +3,8 @@
   import { onMount, untrack } from 'svelte';
   import { haptic, ms } from '../lib/ui/motion';
   import { play } from '../lib/ui/sound/sound';
+  import { needsIconUpdate, setQuizBadge } from '../lib/ui/app-icon';
+  import IconUpdateSheet from '../lib/ui/settings/IconUpdateSheet.svelte';
   import { app } from '../lib/app/app.svelte';
   import { CHOOSE_THEME_URL, QUESTIONS_HOUR, QUESTIONS_MINUTE } from '../lib/app/config';
   import { buildChests, CHEST_COINS_NEEDED, CHEST_EVERY } from '../lib/core/chests';
@@ -38,6 +40,13 @@
     const day = dayOfMonth(party);
     const chest = chests.find((c) => day > c.afterDay - CHEST_EVERY && day <= c.afterDay);
     return chest?.status === 'open' && chest.won === CHEST_COINS_NEEDED ? chest.id : null;
+  });
+
+  // iPhone : guide « nouvelle icône » proposé une fois (pas pendant une fête).
+  let iconGuide = $state(false);
+  onMount(() => {
+    const t = setTimeout(() => (iconGuide = !party && needsIconUpdate()), ms(900) || 1);
+    return () => clearTimeout(t);
   });
 
   type TodayState = 'loading' | 'ready' | 'sleeping' | 'late' | 'offline' | 'done';
@@ -77,6 +86,9 @@
       if (waiting || due) load(app.today);
     });
   });
+
+  // Pastille sur l'icône tant que le quiz du jour attend.
+  $effect(() => setQuizBadge(todayState === 'ready'));
 
   function load(today: string) {
     void fetchQuestions(today).then((r) => {
@@ -183,6 +195,8 @@
     {/if}
   </footer>
 </div>
+
+{#if iconGuide}<IconUpdateSheet onclose={() => (iconGuide = false)} />{/if}
 
 {#if repairCoin}
   <Sheet onclose={() => (repairCoin = null)}>

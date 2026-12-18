@@ -14,6 +14,10 @@
   import { DUR, ms } from '../lib/ui/motion';
   import { askPermission, canNotify, isInstalled, isIos, syncPush } from '../lib/ui/notifications';
   import IosInstallTip from '../lib/ui/onboarding/IosInstallTip.svelte';
+  import { markIconCurrent } from '../lib/ui/app-icon';
+
+  // Nouvelle installation : elle a déjà l'icône actuelle, pas besoin du guide.
+  markIconCurrent();
 
   type Step = 'welcome' | 'name' | 'level' | 'test' | 'result' | 'notifications';
 

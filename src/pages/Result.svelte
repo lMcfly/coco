@@ -5,7 +5,7 @@
   import { app } from '../lib/app/app.svelte';
   import type { Chest as ChestData } from '../lib/core/chests';
   import { dayOfMonth } from '../lib/core/dates';
-  import { isWinningScore } from '../lib/core/quiz';
+  import { isWinningScore, type ReviewItem } from '../lib/core/quiz';
   import { markChestSeen } from '../lib/storage/progress';
   import Bubble from '../lib/ui/common/Bubble.svelte';
   import Button from '../lib/ui/common/Button.svelte';
@@ -18,6 +18,7 @@
   import Coin from '../lib/ui/road/Coin.svelte';
   import CoinTrack from '../lib/ui/quiz/CoinTrack.svelte';
   import ShareScore from '../lib/ui/share/ShareScore.svelte';
+  import ReviewSheet from '../lib/ui/quiz/ReviewSheet.svelte';
 
   let {
     date,
@@ -27,6 +28,7 @@
     repaired,
     chest,
     answers = [],
+    review = [],
   }: {
     date: string;
     score: number;
@@ -35,7 +37,10 @@
     repaired: boolean;
     chest: ChestData | null;
     answers?: boolean[];
+    review?: ReviewItem[];
   } = $props();
+
+  let reviewing = $state(false);
 
   const won = $derived(isWinningScore(score));
   const perfect = $derived(score === total);
@@ -127,10 +132,15 @@
 
     <div class="actions">
       <Button size="lg" onclick={backToRoad}>Retour à la route</Button>
+      {#if review.length}
+        <Button variant="ghost" onclick={() => (reviewing = true)}>Revoir mes réponses</Button>
+      {/if}
       {#if answers.length}<ShareScore {date} {score} {total} {answers} />{/if}
     </div>
   </main>
 </div>
+
+{#if reviewing}<ReviewSheet items={review} onclose={() => (reviewing = false)} />{/if}
 
 <style>
   .actions {

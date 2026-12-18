@@ -10,6 +10,7 @@
   import {
     answerTrail,
     comboOf,
+    reviewOf,
     isCurrentCorrect,
     nextQuestion,
     pickAnswer,
@@ -101,7 +102,8 @@
           before[i]?.status !== 'open' &&
           !app.progress.chestsSeen.includes(c.id),
       ) ?? null;
-    app.go({ name: 'result', date, score, total, repair, repaired, chest, answers });
+    const review = quiz ? reviewOf(questions, quiz) : [];
+    app.go({ name: 'result', date, score, total, repair, repaired, chest, answers, review });
   }
 </script>
 

@@ -15,6 +15,17 @@
     if (file) text = await file.text();
   }
 
+  // Collage d'un geste (l'iPhone demande « Coller ») ; sinon collage manuel dans le champ.
+  const canPaste = typeof navigator.clipboard?.readText === 'function';
+  async function paste() {
+    try {
+      text = (await navigator.clipboard.readText()).trim();
+      error = '';
+    } catch {
+      error = 'Collage refusé : appuie longuement dans le champ puis « Coller ».';
+    }
+  }
+
   function restore() {
     try {
       if (!app.restore(importBackup(text))) {
@@ -32,6 +43,7 @@
   <div class="import">
     <h2>Restaurer une sauvegarde</h2>
     <p class="soft">⚠️ Remplace la progression actuelle de ce téléphone.</p>
+    {#if canPaste}<Button variant="soft" onclick={paste}>Coller mon code</Button>{/if}
     <textarea bind:value={text} rows="4" placeholder="Colle ton code COCO1.…"></textarea>
     <label class="file">
       ou choisir un fichier

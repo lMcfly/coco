@@ -20,6 +20,7 @@
   import RescueCopies from '../lib/ui/settings/RescueCopies.svelte';
   import { listRescueCopies } from '../lib/storage/rescue';
   import { setSoundsEnabled, soundsEnabled } from '../lib/ui/sound/sound';
+  import IconUpdateSheet from '../lib/ui/settings/IconUpdateSheet.svelte';
 
   const player = $derived(app.progress.player);
   let name = $state(app.progress.player?.name ?? '');
@@ -64,6 +65,7 @@
     URL.revokeObjectURL(a.href);
   }
 
+  let iconGuide = $state(false);
   let sounds = $state(soundsEnabled());
   function toggleSounds() {
     sounds = !sounds;
@@ -121,6 +123,15 @@
           <p class="soft">Ce navigateur ne gère pas les notifications.</p>
         {/if}
       </section>
+
+      {#if isIos() && isInstalled()}
+        <section>
+          <h2>Icône de l’app</h2>
+          <Button variant="soft" onclick={() => (iconGuide = true)}>
+            Mettre la nouvelle icône
+          </Button>
+        </section>
+      {/if}
 
       <section>
         <h2>Sons</h2>
@@ -186,6 +197,8 @@
     </div>
   </Sheet>
 {/if}
+
+{#if iconGuide}<IconUpdateSheet onclose={() => (iconGuide = false)} />{/if}
 
 <style>
   .page {

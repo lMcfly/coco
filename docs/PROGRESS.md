@@ -127,6 +127,10 @@ Une étape = idéalement une session.
 - Sons doux synthétisés (Web Audio, aucun fichier) : bonne réponse qui monte avec la série, erreur, victoire/défaite, coffre ; réglage « Sons » (clé séparée `coco:prefs`, progression inchangée).
 - Défi entre joueurs : bouton « Défier un ami » sur le résultat → carte PNG 1080² + texte façon 🟡⚫ (aucune réponse dévoilée), partage natif ou copie.
 - Icône refaite avec la vraie mascotte (page dev `#/dev/icon`, capture Playwright 1024 px puis réductions) + écran de démarrage assorti.
+- Relecture « Revoir mes réponses » (ma réponse, la bonne, l'explication) sur le résultat.
+- Pastille sur l'icône quand le quiz attend (Badging API ; aussi à la réception du rappel).
+- iPhone : icône figée à l'installation (aucune app web ne peut la changer) → guide « nouvelle icône » proposé une fois (copie du code de sauvegarde + 3 étapes), rouvrable dans Réglages ; bouton « Coller mon code » à la restauration. `ICON_VERSION` dans storage/prefs.ts : +1 à chaque nouvelle icône.
+- Écran de démarrage : sortie en fondu + zoom de l'icône.
 
 ## À faire plus tard
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { comboSound, pitch, SOUNDS } from '../src/lib/core/sounds';
-import { loadPrefs, PREFS_KEY, savePrefs } from '../src/lib/storage/prefs';
+import { ICON_VERSION, loadPrefs, PREFS_KEY, updatePrefs } from '../src/lib/storage/prefs';
 
 function memory(initial?: string) {
   const data = new Map<string, string>(initial === undefined ? [] : [[PREFS_KEY, initial]]);
@@ -36,15 +36,17 @@ describe('sons', () => {
 
 describe('préférences', () => {
   it('sons activés par défaut', () => {
-    expect(loadPrefs(memory())).toEqual({ sounds: true });
-    expect(loadPrefs(memory('pas du json'))).toEqual({ sounds: true });
-    expect(loadPrefs(memory('null'))).toEqual({ sounds: true });
-    expect(loadPrefs(memory('{"sounds":"oui"}'))).toEqual({ sounds: true });
+    const d = { sounds: true, icon: 0 };
+    expect(loadPrefs(memory())).toEqual(d);
+    expect(loadPrefs(memory('pas du json'))).toEqual(d);
+    expect(loadPrefs(memory('null'))).toEqual(d);
+    expect(loadPrefs(memory('{"sounds":"oui","icon":"x"}'))).toEqual(d);
   });
   it('enregistre et relit', () => {
     const s = memory();
-    savePrefs(s, { sounds: false });
-    expect(loadPrefs(s)).toEqual({ sounds: false });
+    updatePrefs(s, { sounds: false });
+    expect(updatePrefs(s, { icon: ICON_VERSION })).toEqual({ sounds: false, icon: ICON_VERSION });
+    expect(loadPrefs(s)).toEqual({ sounds: false, icon: ICON_VERSION });
   });
   it('stockage bloqué : ne plante pas', () => {
     const s = {
@@ -53,6 +55,6 @@ describe('préférences', () => {
         throw new Error('plein');
       },
     };
-    expect(() => savePrefs(s, { sounds: false })).not.toThrow();
+    expect(updatePrefs(s, { sounds: false }).sounds).toBe(false);
   });
 });

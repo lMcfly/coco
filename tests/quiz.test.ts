@@ -10,6 +10,7 @@ import {
   pickAnswer,
   progress,
   quizResult,
+  reviewOf,
   startQuiz,
   WIN_THRESHOLD,
   type QuizQuestion,
@@ -142,5 +143,30 @@ describe('parcours et série', () => {
     expect(comboOf(state([0, 1, 2]))).toBe(3);
     expect(comboOf(state([0, 2, 2, 3]))).toBe(2);
     expect(comboOf(state([0, 1, 1]))).toBe(0);
+  });
+});
+
+describe('reviewOf', () => {
+  const qs = [
+    { question: 'Q1', choices: ['a', 'b', 'c', 'd'], answer: 1, explanation: 'E1' },
+    { question: 'Q2', choices: ['a', 'b', 'c', 'd'], answer: 0, explanation: 'E2' },
+  ];
+  it('liste ma réponse et la bonne', () => {
+    let s = startQuiz(qs as never);
+    s = pickAnswer(s, 1);
+    s = nextQuestion(s);
+    s = pickAnswer(s, 3);
+    expect(reviewOf(qs, s)).toEqual([
+      { question: 'Q1', picked: 'b', right: 'b', ok: true, explanation: 'E1' },
+      { question: 'Q2', picked: 'd', right: 'a', ok: false, explanation: 'E2' },
+    ]);
+  });
+  it('ignore ce qui manque', () => {
+    const s = { key: [0, 0], picks: [9, 0], index: 1, phase: 'feedback' as const };
+    expect(reviewOf(qs.slice(0, 1), s)).toEqual([
+      { question: 'Q1', picked: '—', right: 'b', ok: false, explanation: 'E1' },
+    ]);
+    const odd = [{ ...qs[0]!, answer: 7 }];
+    expect(reviewOf(odd, { ...s, picks: [0] })[0]?.right).toBe('—');
   });
 });

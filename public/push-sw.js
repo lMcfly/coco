@@ -7,6 +7,8 @@ self.addEventListener('push', (event) => {
     /* texte par défaut */
   }
   const scope = self.registration.scope;
+  // Pastille « 1 » sur l'icône (si l'appareil la gère).
+  self.navigator.setAppBadge?.(1).catch(() => undefined);
   event.waitUntil(
     self.registration.showNotification(data.title, {
       body: data.body,

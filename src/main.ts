@@ -22,7 +22,7 @@ function hideSplash(): void {
   if (!splash) return;
   requestAnimationFrame(() => {
     splash.classList.add('out');
-    setTimeout(() => splash.remove(), 350);
+    setTimeout(() => splash.remove(), 420);
   });
 }
 
