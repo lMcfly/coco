@@ -92,3 +92,7 @@
 - **Choix** : `photo` facultatif (≤ 80 car.) = mots-clés anglais cherchés sur Wikimedia Commons ; l'image trouvée passe avant celle de l'article `wiki`.
 - **Pourquoi** : la photo d'un article Wikipédia montre souvent autre chose que la réponse ; l'utilisateur veut une image en lien avec la réponse ET le sujet.
 - **Compatibilité** : facultatif → les anciens JSON restent valides ; sans `photo`, chaîne précédente (wiki → recherche de la réponse).
+
+### 2026-12-18 — Préférences hors progression ; défi sans serveur
+- **Choix** : préférence « sons » dans une clé séparée `coco:prefs` (valeur par défaut si illisible) : le format validé de `coco:progress` ne bouge pas.
+- **Défi** : un joueur = un téléphone et zéro serveur → défi façon carte de score partagée par message (image + texte), pas de lien à paramètres (sur iPhone un lien ouvre Safari, dont le stockage est séparé de l'app installée).

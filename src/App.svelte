@@ -16,6 +16,8 @@
   let DevPage = $state<Component | null>(null);
   if (import.meta.env.DEV && location.hash === '#/dev/coco') {
     void import('./pages/dev/DevCoco.svelte').then((m) => (DevPage = m.default));
+  } else if (import.meta.env.DEV && location.hash.startsWith('#/dev/icon')) {
+    void import('./pages/dev/DevIcon.svelte').then((m) => (DevPage = m.default));
   } else {
     app.init();
   }

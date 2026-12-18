@@ -123,6 +123,11 @@ Une étape = idéalement une session.
 
 - 2026-12-17 : stock 17→21 = 25/25 photos fixées en `File:…` ; routine du matin corrige les photos seule (2 passes max, aucune question à l'utilisateur).
 
+## Améliorations 2026-12-18
+- Sons doux synthétisés (Web Audio, aucun fichier) : bonne réponse qui monte avec la série, erreur, victoire/défaite, coffre ; réglage « Sons » (clé séparée `coco:prefs`, progression inchangée).
+- Défi entre joueurs : bouton « Défier un ami » sur le résultat → carte PNG 1080² + texte façon 🟡⚫ (aucune réponse dévoilée), partage natif ou copie.
+- Icône refaite avec la vraie mascotte (page dev `#/dev/icon`, capture Playwright 1024 px puis réductions) + écran de démarrage assorti.
+
 ## À faire plus tard
 
 ## Idées (v2)

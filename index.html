@@ -16,11 +16,56 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Coco" />
     <link rel="icon" href="/icons/favicon.ico" sizes="48x48" />
-    <link rel="icon" href="/icons/coco.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon-180x180.png" />
     <title>Coco</title>
+    <style>
+      /* Écran de démarrage (avant le chargement de l'app), aux couleurs de l'icône. */
+      #splash {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 18px;
+        background:
+          radial-gradient(circle at 50% 38%, #5b47b8 0%, transparent 55%),
+          linear-gradient(180deg, #3b2f86 0%, #1d1747 100%);
+        color: #ffe27a;
+        font:
+          800 2rem ui-rounded,
+          'SF Pro Rounded',
+          system-ui,
+          sans-serif;
+        transition: opacity 300ms ease;
+      }
+      #splash img {
+        width: 132px;
+        height: 132px;
+        border-radius: 30px;
+        box-shadow: 0 18px 40px rgb(0 0 0 / 0.4);
+        animation: splash-bob 1.4s ease-in-out infinite;
+      }
+      #splash.out {
+        opacity: 0;
+      }
+      @keyframes splash-bob {
+        50% {
+          transform: translateY(-8px);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #splash img {
+          animation: none;
+        }
+      }
+    </style>
   </head>
   <body>
+    <div id="splash" aria-hidden="true">
+      <img src="/icons/pwa-192x192.png" alt="" />
+      Coco
+    </div>
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>
