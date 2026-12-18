@@ -53,17 +53,38 @@ body::before {
   content: '';
   position: fixed;
   inset: 0 0 auto;
-  height: env(safe-area-inset-top);
-  background: var(--c-status);
+  /* Bande pleine sous l'heure, puis fondu vers le fond : pas de cassure nette. */
+  height: calc(var(--safe-t) * 1.45);
+  background: linear-gradient(
+    to bottom,
+    var(--c-status) 0,
+    var(--c-status) var(--safe-t),
+    transparent 100%
+  );
   z-index: 100;
   pointer-events: none;
   transition: background var(--dur-slow) var(--ease-in-out);
 }
 
+/*
+ * Zones sûres (encoche, barre d'état, barre de geste) en variables : un seul endroit à
+ * régler, et simulables en test.
+ */
+:root {
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+}
+
+/*
+ * L'app occupe TOUT l'écran : en haut elle commence sous la barre d'état ; en bas les
+ * fonds descendent jusqu'au bord (plus de bande vide) et seuls les boutons et la fin des
+ * listes s'écartent de la barre de geste.
+ */
 #app {
   height: 100%;
-  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
-    env(safe-area-inset-left);
+  padding: var(--safe-t) var(--safe-r) 0 var(--safe-l);
 }
 
 .scroll {
@@ -71,6 +92,13 @@ body::before {
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
+}
+
+/* Fin de chaque liste défilante : place pour la barre de geste. */
+.scroll::after {
+  content: '';
+  display: block;
+  height: var(--safe-b);
 }
 
 img,

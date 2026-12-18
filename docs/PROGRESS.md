@@ -131,6 +131,8 @@ Une étape = idéalement une session.
 - Pastille sur l'icône quand le quiz attend (Badging API ; aussi à la réception du rappel).
 - iPhone : icône figée à l'installation (aucune app web ne peut la changer) → guide « nouvelle icône » proposé une fois (copie du code de sauvegarde + 3 étapes), rouvrable dans Réglages ; bouton « Coller mon code » à la restauration. `ICON_VERSION` dans storage/prefs.ts : +1 à chaque nouvelle icône.
 - Écran de démarrage : sortie en fondu + zoom de l'icône.
+- Nouvelle icône iPhone simplifiée : « Préparer » copie UN lien `…/coco/#sauvegarde=COCO1.…` (adresse + sauvegarde, ancre jamais envoyée au serveur) ; collé dans Safari, la progression est reprise ; dans la nouvelle app, « Récupérer ma progression » lit le presse-papiers d'un geste.
+- Écran plein bord : variables `--safe-t/-r/-b/-l` ; fonds jusqu'au bord bas (plus de bande), seuls boutons et fins de listes s'écartent de la barre de geste ; bande de la barre d'état en fondu. Manifeste et theme-color initiaux aux couleurs de l'icône (démarrage Android cohérent).
 
 ## À faire plus tard
 

@@ -1,21 +1,22 @@
 <script lang="ts">
-  // Guide iPhone « nouvelle icône » : la sauvegarde est copiée d'un geste, puis 3 étapes.
+  // Guide iPhone « nouvelle icône » : UN seul copier (adresse + sauvegarde), puis les deux
+  // gestes qu'Apple réserve à l'utilisateur. La progression revient toute seule.
   import { app } from '../../app/app.svelte';
-  import { exportBackupCode } from '../../storage/backup';
+  import { APP_URL } from '../../core/share';
+  import { moveLink } from '../../storage/backup';
   import { markIconCurrent } from '../app-icon';
   import Button from '../common/Button.svelte';
   import Sheet from '../common/Sheet.svelte';
 
   let { onclose }: { onclose: () => void } = $props();
 
-  const code = exportBackupCode(app.progress);
+  const link = moveLink(app.progress, APP_URL);
   let copied = $state<'no' | 'yes' | 'manual'>('no');
   const iconUrl = `${import.meta.env.BASE_URL}icons/pwa-192x192.png`;
-  const address = 'lmcfly.github.io/coco';
 
-  async function copy() {
+  async function prepare() {
     try {
-      await navigator.clipboard.writeText(code);
+      await navigator.clipboard.writeText(link);
       copied = 'yes';
     } catch {
       copied = 'manual';
@@ -36,19 +37,18 @@
     </div>
     <h2>Coco a une nouvelle tête ✨</h2>
     <p class="soft">
-      Sur iPhone, l’icône de l’écran d’accueil ne change pas toute seule. 1 minute, et ta
-      progression est gardée :
+      L’iPhone ne change pas l’icône tout seul. 3 gestes, et ta progression te suit.
     </p>
 
     <ol>
       <li class:done={copied !== 'no'}>
-        <strong>Copie ta sauvegarde</strong>
         {#if copied === 'yes'}
-          <span class="ok">✓ Copiée ! (colle-la aussi dans Notes, par sécurité)</span>
+          <p><strong>C’est prêt !</strong> <span class="ok">Lien copié.</span></p>
         {:else if copied === 'manual'}
-          <textarea readonly rows="3" onfocus={(e) => e.currentTarget.select()}>{code}</textarea>
+          <p><strong>Copie ce lien</strong> (appui long → Copier) :</p>
+          <textarea readonly rows="3" onfocus={(e) => e.currentTarget.select()}>{link}</textarea>
         {:else}
-          <Button size="md" onclick={copy}>Copier mon code</Button>
+          <Button size="md" onclick={prepare}>Préparer</Button>
         {/if}
       </li>
       <li>
@@ -56,17 +56,15 @@
       </li>
       <li>
         <p>
-          <strong>Dans Safari</strong>, ouvre <em>{address}</em> → Partager → « Sur l’écran d’accueil
-          ».
-        </p>
-      </li>
-      <li>
-        <p>
-          <strong>Ouvre la nouvelle Coco</strong> → « J’ai déjà une sauvegarde » → Coller mon code → c’est
-          reparti !
+          <strong>Ouvre Safari</strong>, touche la barre d’adresse → « Coller et aller », puis
+          Partager → « Sur l’écran d’accueil ».
         </p>
       </li>
     </ol>
+    <p class="soft small">
+      Ta progression revient toute seule. Sinon, dans la nouvelle Coco : « Récupérer ma progression
+      ».
+    </p>
 
     <Button variant="ghost" onclick={close}>{copied === 'no' ? 'Plus tard' : 'Fermer'}</Button>
   </div>
@@ -170,6 +168,9 @@
   li.done::before {
     content: '✓';
     background: var(--c-success);
+  }
+  .small {
+    font-size: var(--fs-sm);
   }
   .ok {
     color: var(--c-success);

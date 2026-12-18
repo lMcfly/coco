@@ -15,6 +15,7 @@
   import { askPermission, canNotify, isInstalled, isIos, syncPush } from '../lib/ui/notifications';
   import IosInstallTip from '../lib/ui/onboarding/IosInstallTip.svelte';
   import { markIconCurrent } from '../lib/ui/app-icon';
+  import { findBackupCode, importBackup } from '../lib/storage/backup';
 
   // Nouvelle installation : elle a déjà l'icône actuelle, pas besoin du guide.
   markIconCurrent();
@@ -57,6 +58,20 @@
     step = 'notifications';
   }
 
+  // Un geste : lit le presse-papiers (lien de déménagement ou code), sinon ouvre le collage.
+  let recoverError = $state('');
+  async function recover() {
+    try {
+      const text = await navigator.clipboard.readText();
+      if (!findBackupCode(text)) throw new Error('vide');
+      if (!app.restore(importBackup(text))) throw new Error('écriture');
+      app.go({ name: 'home' });
+    } catch {
+      recoverError = 'Pas de sauvegarde copiée : colle ton code ou choisis le fichier.';
+      restoreOpen = true;
+    }
+  }
+
   async function finish(withNotifications: boolean) {
     const granted = withNotifications ? await askPermission() : false;
     app.update((p) => setNotifications(setPlayer(p, cleanName, level), granted));
@@ -78,9 +93,8 @@
           <h1>Coco</h1>
           <p class="soft">5 questions par jour, 2 minutes, une route de pièces d’or.</p>
           <Button size="lg" onclick={() => (step = 'name')}>On y va !</Button>
-          <Button variant="ghost" onclick={() => (restoreOpen = true)}>
-            J’ai déjà une sauvegarde
-          </Button>
+          <Button variant="ghost" onclick={recover}>Récupérer ma progression</Button>
+          {#if recoverError}<p class="soft" role="status">{recoverError}</p>{/if}
           <RescueCopies ondone={() => app.progress.player && app.go({ name: 'home' })} />
         {:else if step === 'name'}
           <label for="name">Ton prénom</label>

@@ -40,7 +40,7 @@
     background: var(--c-surface);
     color: var(--c-text);
     border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-    padding: var(--sp-3) var(--sp-5) calc(var(--sp-5) + env(safe-area-inset-bottom));
+    padding: var(--sp-3) var(--sp-5) calc(var(--sp-5) + var(--safe-b));
     box-shadow: var(--shadow-lg);
   }
   .grip {

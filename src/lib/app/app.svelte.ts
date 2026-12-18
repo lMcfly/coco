@@ -5,6 +5,7 @@ import { clearAllProgress } from '../storage/rescue';
 import { monthOf, todayKey, type DateKey, type MonthKey } from '../core/dates';
 import type { Chest } from '../core/chests';
 import type { ReviewItem } from '../core/quiz';
+import { findBackupCode, importBackup, MOVE_ANCHOR } from '../storage/backup';
 import { themeOf, type ThemeId, type ThemeSchedule } from '../core/themes';
 import { recapToShow } from '../core/archive';
 import { fetchSchedule } from '../data/questions';
@@ -59,6 +60,7 @@ class AppState {
     const { progress, issue } = loadProgress(localStorage);
     this.progress = progress;
     this.loadIssue = issue;
+    this.adoptMoveLink();
     this.screen = this.startScreen();
     void fetchSchedule().then((s) => (this.schedule = s));
     setInterval(() => this.tick(), MINUTE_MS);
@@ -66,6 +68,22 @@ class AppState {
       if (document.visibilityState === 'visible') this.tick();
     });
     window.addEventListener('online', () => this.tick());
+  }
+
+  /**
+   * Lien de déménagement (`#sauvegarde=COCO1.…`, nouvelle icône sur iPhone) : reprend la
+   * progression si ce navigateur n'en a pas encore, puis efface l'ancre de l'adresse.
+   */
+  private adoptMoveLink(): void {
+    if (!location.hash.includes(MOVE_ANCHOR)) return;
+    const code = findBackupCode(location.hash);
+    history.replaceState(null, '', location.pathname + location.search);
+    if (!code || this.progress.player) return;
+    try {
+      this.restore(importBackup(code));
+    } catch {
+      // Lien abîmé : on démarre normalement (récupération possible depuis l'accueil).
+    }
   }
 
   /** Avance l'horloge ; au changement de mois, montre le récap si l'accueil est affiché. */

@@ -3,7 +3,9 @@ import {
   BACKUP_PREFIX,
   exportBackupCode,
   exportBackupJson,
+  findBackupCode,
   importBackup,
+  moveLink,
 } from '../src/lib/storage/backup';
 import { emptyProgress, recordDay, setPlayer } from '../src/lib/storage/progress';
 
@@ -25,6 +27,14 @@ describe('sauvegarde', () => {
     const json = exportBackupJson(progress);
     expect(JSON.parse(json)).toEqual(progress);
     expect(importBackup(json)).toEqual(progress);
+  });
+
+  it('lien de déménagement : adresse + sauvegarde en un seul copier', () => {
+    const link = moveLink(progress, 'https://lmcfly.github.io/coco/');
+    expect(link).toMatch(/^https:\/\/lmcfly\.github\.io\/coco\/#sauvegarde=COCO1\./);
+    expect(findBackupCode(link)).toBe(exportBackupCode(progress));
+    expect(importBackup(`Ouvre ça : ${link} merci`)).toEqual(progress);
+    expect(findBackupCode('rien ici')).toBeNull();
   });
 
   it('progression vide', () => {

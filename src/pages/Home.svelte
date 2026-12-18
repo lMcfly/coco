@@ -256,7 +256,7 @@
   }
   footer {
     display: grid;
-    padding: var(--sp-3) var(--sp-4) var(--sp-4);
+    padding: var(--sp-3) var(--sp-4) calc(var(--sp-4) + var(--safe-b));
     background: linear-gradient(transparent, color-mix(in srgb, var(--c-bg) 92%, transparent) 35%);
     margin-top: -64px;
     position: relative;
