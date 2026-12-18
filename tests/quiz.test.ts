@@ -10,6 +10,7 @@ import {
   pickAnswer,
   progress,
   quizResult,
+  fiftyFifty,
   reviewOf,
   startQuiz,
   WIN_THRESHOLD,
@@ -168,5 +169,16 @@ describe('reviewOf', () => {
     ]);
     const odd = [{ ...qs[0]!, answer: 7 }];
     expect(reviewOf(odd, { ...s, picks: [0] })[0]?.right).toBe('—');
+  });
+});
+
+describe('fiftyFifty', () => {
+  it('masque deux mauvaises réponses, stable', () => {
+    for (const seed of ['a', 'b', 'c', '2026-12-18-3']) {
+      const hidden = fiftyFifty(2, 4, seed);
+      expect(hidden).toHaveLength(2);
+      expect(hidden).not.toContain(2);
+      expect(fiftyFifty(2, 4, seed)).toEqual(hidden);
+    }
   });
 });

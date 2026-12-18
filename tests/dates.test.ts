@@ -9,6 +9,8 @@ import {
   isDateKey,
   isMonthKey,
   isParisTimeReached,
+  minutesUntilParis,
+  waitLabel,
   monthOf,
   parisParts,
   todayKey,
@@ -145,5 +147,19 @@ describe('mois', () => {
     expect(addMonths('2026-05', 0)).toBe('2026-05');
     expect(addMonths('2026-05', 14)).toBe('2027-07');
     expect(addMonths('2026-05', -17)).toBe('2024-12');
+  });
+});
+
+describe('minutesUntilParis / waitLabel', () => {
+  // 18/12 en hiver : Paris = UTC+1.
+  it('compte jusqu’au prochain 8h30', () => {
+    expect(minutesUntilParis(new Date('2026-12-18T06:00:00Z'), 8, 30)).toBe(90);
+    expect(minutesUntilParis(new Date('2026-12-18T19:25:00Z'), 8, 30)).toBe(12 * 60 + 5);
+    expect(minutesUntilParis(new Date('2026-12-18T07:30:00Z'), 8, 30)).toBe(1440);
+    expect(minutesUntilParis(new Date('2026-12-18T22:00:00Z'), 8)).toBe(9 * 60);
+  });
+  it('formate', () => {
+    expect(waitLabel(42)).toBe('42 min');
+    expect(waitLabel(785)).toBe('13 h 05');
   });
 });

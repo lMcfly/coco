@@ -10,6 +10,8 @@ export const MIGRATIONS: Readonly<Record<number, Migration>> = {
   1: (data) => ({ ...data, version: 2, recapsSeen: [] }),
   // 2 → 3 : champs facultatifs `picks` et `bonus` sur les jours (rien à convertir).
   2: (data) => ({ ...data, version: 3 }),
+  // 3 → 4 : champ facultatif `joker` sur les jours (rien à convertir).
+  3: (data) => ({ ...data, version: 4 }),
 };
 
 /** Applique les migrations successives jusqu'à `target`. Données sans version : inchangées. */

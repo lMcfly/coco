@@ -11,7 +11,7 @@ import { ENGLISH_LEVELS, type EnglishLevel } from '../core/themes';
 import { migrateToCurrent } from './migrations';
 
 export const STORAGE_KEY = 'coco:progress';
-export const CURRENT_VERSION = 3;
+export const CURRENT_VERSION = 4;
 export const NAME_MAX_LENGTH = 30;
 
 const dateKey = z.string().refine(isDateKey, { message: 'Date invalide' });
@@ -24,6 +24,8 @@ export const dayRecordSchema = z.strictObject({
   picks: z.array(z.number().int().min(0).max(3)).max(15).optional(),
   /** Question bonus du dimanche réussie (v3). */
   bonus: z.boolean().optional(),
+  /** Joker 50/50 utilisé ce jour-là (v4). */
+  joker: z.boolean().optional(),
 });
 
 export const progressSchema = z.strictObject({
@@ -82,12 +84,14 @@ export function recordDay(
   score: number,
   now: Date,
   picks?: readonly number[],
+  joker = false,
 ): Progress {
   if (p.days[date]) throw new Error(`Le quiz du ${date} a déjà été joué`);
   const day = dayRecordSchema.parse({
     score,
     playedAt: now.toISOString(),
     ...(picks ? { picks: [...picks] } : {}),
+    ...(joker ? { joker: true } : {}),
   });
   return { ...p, days: { ...p.days, [date]: day } };
 }
@@ -108,8 +112,15 @@ export function recordRepair(
     playedAt: before?.playedAt ?? now.toISOString(),
     ...(before?.picks ? { picks: before.picks } : {}),
     ...(before?.bonus !== undefined ? { bonus: before.bonus } : {}),
+    ...(before?.joker ? { joker: true } : {}),
   };
   return { progress: { ...p, days: { ...p.days, [date]: day } }, repaired: true };
+}
+
+/** Jokers 50/50 disponibles : un par coffre ouvert, moins ceux déjà utilisés. */
+export function jokersLeft(p: Progress): number {
+  const used = Object.values(p.days).filter((d) => d.joker).length;
+  return Math.max(0, p.chestsSeen.length - used);
 }
 
 /** Question bonus du dimanche : une seule tentative, après le quiz du jour. */

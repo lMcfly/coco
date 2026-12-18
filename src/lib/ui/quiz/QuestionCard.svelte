@@ -9,25 +9,28 @@
     onpick,
     number,
     total,
+    hidden = [],
   }: {
     question: Question;
     picked: number | null;
     onpick: (choice: number) => void;
     number: number;
     total: number;
+    /** Réponses écartées par le joker 50/50. */
+    hidden?: readonly number[];
   } = $props();
 
   let showTranslation = $state(false);
   const LETTERS = ['A', 'B', 'C', 'D'];
 
   function pick(i: number) {
-    if (picked !== null) return;
+    if (picked !== null || hidden.includes(i)) return;
     haptic(i === question.answer ? 15 : [30, 40, 30]);
     onpick(i);
   }
 
   function stateOf(i: number): string {
-    if (picked === null) return '';
+    if (picked === null) return hidden.includes(i) ? 'gone' : '';
     if (i === question.answer) return 'right';
     if (i === picked) return 'wrong';
     return 'dim';
@@ -53,7 +56,7 @@
       <li style:--i={i}>
         <button
           class="choice {stateOf(i)}"
-          disabled={picked !== null}
+          disabled={picked !== null || hidden.includes(i)}
           aria-pressed={picked === i}
           onclick={() => pick(i)}
         >
@@ -223,6 +226,14 @@
   }
   .dim {
     opacity: 0.45;
+  }
+  /* Écartée par le joker : la réponse s'efface et se barre. */
+  .gone {
+    opacity: 0.3;
+    transform: scale(0.96);
+  }
+  .gone .label {
+    text-decoration: line-through;
   }
   .choice:disabled {
     cursor: default;

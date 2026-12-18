@@ -131,3 +131,14 @@ export function reviewOf(
     ];
   });
 }
+
+/**
+ * Joker 50/50 : deux mauvaises réponses à masquer, choisies de façon stable (même question,
+ * même graine → mêmes réponses masquées).
+ */
+export function fiftyFifty(answer: number, choices: number, seed: string): number[] {
+  const wrong = Array.from({ length: choices }, (_, i) => i).filter((i) => i !== answer);
+  const hash = [...seed].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 11);
+  const keep = wrong[hash % wrong.length];
+  return wrong.filter((i) => i !== keep).slice(0, 2);
+}

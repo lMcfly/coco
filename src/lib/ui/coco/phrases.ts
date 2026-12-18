@@ -6,6 +6,17 @@
  * change à chaque rendu ; la graine est typiquement la date ou `date + question`.
  */
 export const PHRASES = {
+  /** Quand on touche Coco sur la route. */
+  poke: [
+    'Hé ! Ça chatouille, je suis en métal sensible.',
+    'Pile ou face ? Ni l’un ni l’autre : je suis Coco.',
+    'Tu me lances pour décider ? Je tombe toujours sur « joue ».',
+    'Doucement, tu vas me rayer !',
+    'Je brille encore plus quand tu réponds juste.',
+    'Encore un tapotis et je te fais un clin d’œil.',
+    'Je ne suis pas un bouton… enfin, presque.',
+    'Range-moi dans ta poche, je connais toutes les réponses. Ou pas.',
+  ],
   welcome: [
     'Salut ! Moi c’est Coco. Une pièce qui parle, oui. On s’habitue.',
     'Coucou ! J’ai deux faces mais une seule passion : te cuisiner.',

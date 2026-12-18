@@ -16,6 +16,8 @@
   import { needsNextThemeReminder, THEME_NAMES } from '../lib/core/themes';
   import { fetchQuestions } from '../lib/data/questions';
   import Bubble from '../lib/ui/common/Bubble.svelte';
+  import CocoTap from '../lib/ui/road/CocoTap.svelte';
+  import { minutesUntilParis, waitLabel } from '../lib/core/dates';
   import Button from '../lib/ui/common/Button.svelte';
   import Sheet from '../lib/ui/common/Sheet.svelte';
   import Coco from '../lib/ui/coco/Coco.svelte';
@@ -111,6 +113,7 @@
           ? 'happy'
           : 'thinking',
   );
+  let pokeLine = $state<string | null>(null);
   const phrase = $derived.by(() => {
     const seed = app.today;
     if (todayState === 'done') return pickPhrase('done', seed);
@@ -178,21 +181,21 @@
       {openingChest}
     >
       {#snippet marker()}
-        <div class="hop" class:party>
-          <Coco emotion={party ? 'very-happy' : emotion} theme={app.theme} size={92} />
-        </div>
+        <CocoTap {emotion} theme={app.theme} party={!!party} onpoke={(l) => (pokeLine = l)} />
       {/snippet}
     </Road>
   </div>
 
   <footer>
-    <div class="speech"><Bubble text={phrase} /></div>
+    <div class="speech"><Bubble text={pokeLine ?? phrase} /></div>
     {#if todayState === 'ready'}
       <Button size="lg" onclick={startToday}>Le quiz du jour</Button>
     {:else if todayState === 'done' && bonusOpen}
       <Button size="lg" onclick={() => app.go({ name: 'bonus' })}>💎 Question bonus</Button>
     {:else if todayState === 'done'}
-      <Button size="lg" variant="soft" disabled>À demain !</Button>
+      <Button size="lg" variant="soft" disabled>
+        À demain ! · ⏳ {waitLabel(minutesUntilParis(app.now, QUESTIONS_HOUR, QUESTIONS_MINUTE))}
+      </Button>
     {:else}
       <Button size="lg" disabled>Le quiz du jour</Button>
     {/if}
@@ -281,18 +284,5 @@
   .soft {
     color: var(--c-text-soft);
     font-size: var(--fs-sm);
-  }
-  .hop.party {
-    animation: hop var(--dur-slow) var(--ease-bounce) 350ms 2 alternate;
-  }
-  @keyframes hop {
-    to {
-      transform: translateY(-18px) rotate(-6deg);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .hop.party {
-      animation: none;
-    }
   }
 </style>

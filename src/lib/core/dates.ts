@@ -63,6 +63,19 @@ export function isParisTimeReached(now: Date, hour: number, minute = 0): boolean
   return p.hour * 60 + p.minute >= hour * 60 + minute;
 }
 
+/** Minutes avant le prochain `hour`:`minute` à Paris (demain si l'heure est passée). */
+export function minutesUntilParis(now: Date, hour: number, minute = 0): number {
+  const p = parisParts(now);
+  const left = (hour * 60 + minute - (p.hour * 60 + p.minute) + 1440) % 1440;
+  return left === 0 ? 1440 : left;
+}
+
+/** « 13 h 05 » ou « 42 min » : durée courte lisible. */
+export function waitLabel(minutes: number): string {
+  if (minutes < 60) return `${minutes} min`;
+  return `${Math.floor(minutes / 60)} h ${pad(minutes % 60)}`;
+}
+
 function assertInteger(n: number, label: string): void {
   if (!Number.isInteger(n)) throw new Error(`${label} doit être un entier : ${n}`);
 }

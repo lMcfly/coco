@@ -29,6 +29,9 @@
   import CoinTrack from '../lib/ui/quiz/CoinTrack.svelte';
   import Reveal from '../lib/ui/quiz/Reveal.svelte';
   import QuestionCard from '../lib/ui/quiz/QuestionCard.svelte';
+  import JokerButton from '../lib/ui/quiz/JokerButton.svelte';
+  import { fiftyFifty } from '../lib/core/quiz';
+  import { jokersLeft } from '../lib/storage/progress';
 
   let { date, repair }: { date: string; repair: boolean } = $props();
 
@@ -36,6 +39,9 @@
   let quiz = $state<QuizState | null>(null);
   let error = $state<string | null>(null);
   let confirmQuit = $state(false);
+  /** Joker 50/50 : un par quiz du jour (pas en réparation), index de la question visée. */
+  let jokerAt = $state<number | null>(null);
+  const jokers = $derived(repair ? 0 : jokersLeft(app.progress));
 
   onMount(async () => {
     setBusy(true);
@@ -55,6 +61,11 @@
   onDestroy(() => setBusy(false));
 
   const current = $derived(quiz ? questions[quiz.index] : undefined);
+  const hidden = $derived(
+    quiz && current && jokerAt === quiz.index
+      ? fiftyFifty(current.answer, current.choices.length, `${date}-${jokerAt}`)
+      : [],
+  );
   // Toutes les photos du jour se chargent dès le début (déjà prêtes au moment des réponses).
   $effect(() => {
     questions.forEach((q) => preloadIllustration(q.wiki, q.choices[q.answer], q.photo));
@@ -93,7 +104,8 @@
       app.update(() => r.progress);
     } else if (!app.progress.days[date]) {
       const picks = quiz?.picks ?? [];
-      app.update((p) => recordDay(p, date, score, now, picks)); // un seul essai, même en 2 onglets
+      const joker = jokerAt !== null;
+      app.update((p) => recordDay(p, date, score, now, picks, joker)); // un seul essai, même en 2 onglets
     }
     const after = buildChests(month, buildRoad(month, app.today, app.progress.days));
     const chest =
@@ -156,8 +168,16 @@
           {onpick}
           number={quiz.index + 1}
           total={quiz.key.length}
+          {hidden}
         />
       {/key}
+      {#if jokers > 0 && quiz.phase === 'question' && (jokerAt === null || jokerAt === quiz.index)}
+        <JokerButton
+          count={jokers}
+          used={jokerAt !== null}
+          onuse={() => (jokerAt = quiz?.index ?? null)}
+        />
+      {/if}
     {/if}
   </div>
 

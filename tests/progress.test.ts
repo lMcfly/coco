@@ -6,6 +6,7 @@ import {
   markChestSeen,
   parseProgress,
   recordDay,
+  jokersLeft,
   recordBonus,
   recordRepair,
   saveProgress,
@@ -153,7 +154,7 @@ describe('migration réelle 1 → 2', () => {
     const { storage } = fakeStorage({ [STORAGE_KEY]: JSON.stringify(v1) });
     const { progress, issue } = loadProgress(storage);
     expect(issue).toBeNull();
-    expect(progress).toEqual({ ...v1, version: 3, recapsSeen: [] });
+    expect(progress).toEqual({ ...v1, version: 4, recapsSeen: [] });
   });
   it('markRecapSeen', () => {
     const p = markRecapSeen(emptyProgress(), '2026-11');
@@ -207,8 +208,17 @@ describe('v3 : réponses et bonus', () => {
       bonus: false,
     });
   });
-  it('migre une progression v2', () => {
+  it('migre une progression v2 et v3', () => {
     const v2 = { ...emptyProgress(), version: 2 };
-    expect(migrateToCurrent(v2, 3)).toEqual({ ...v2, version: 3 });
+    expect(migrateToCurrent(v2, 4)).toEqual({ ...v2, version: 4 });
+  });
+  it('joker : un par coffre, enregistré avec le jour, gardé à la réparation', () => {
+    let p = { ...emptyProgress(), chestsSeen: ['a', 'b'] };
+    expect(jokersLeft(p)).toBe(2);
+    p = recordDay(p, '2026-12-13', 1, NOW3, [0, 0, 0, 0, 0], true);
+    expect(jokersLeft(p)).toBe(1);
+    expect(jokersLeft({ ...p, chestsSeen: [] })).toBe(0);
+    const { progress } = recordRepair(p, '2026-12-13', '2026-12-15', 4, NOW3);
+    expect(progress.days['2026-12-13']?.joker).toBe(true);
   });
 });
