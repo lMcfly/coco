@@ -201,3 +201,13 @@ html[data-nav='back']::view-transition-new(root) {
     animation: none !important;
   }
 }
+
+/* Coco « voyage » d'un écran à l'autre (route → quiz → résultat → route). */
+.vt-coco {
+  display: inline-block;
+  view-transition-name: coco;
+}
+::view-transition-group(coco) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.3, 1.3, 0.5, 1);
+}

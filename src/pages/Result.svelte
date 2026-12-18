@@ -111,7 +111,7 @@
           celebrate={revealed && won}
         />
       </div>
-      <Coco {emotion} theme={app.theme} size={140} />
+      <span class="vt-coco"><Coco {emotion} theme={app.theme} size={140} /></span>
     </div>
 
     {#if answers.length}<CoinTrack results={answers} size={26} stagger />{/if}

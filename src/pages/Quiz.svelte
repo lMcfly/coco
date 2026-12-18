@@ -160,7 +160,7 @@
       <QuizSkeleton />
     {:else}
       <div class="peek" aria-hidden="true">
-        <Coco emotion="thinking" theme={app.theme} size={64} />
+        <span class="vt-coco"><Coco emotion="thinking" theme={app.theme} size={64} /></span>
       </div>
       {#key quiz.index}
         <QuestionCard

@@ -24,7 +24,7 @@
   }
 </script>
 
-<button class="tap" onclick={poke} aria-label="Toucher Coco">
+<button class="tap vt-coco" onclick={poke} aria-label="Toucher Coco">
   {#key pokes}
     <span class="hop" class:party class:jump={pokes > 0}>
       <Coco emotion={party || pokes > 0 ? 'very-happy' : emotion} {theme} size={92} />

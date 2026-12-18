@@ -5,7 +5,7 @@
 </script>
 
 <div class="skeleton" aria-busy="true" aria-label="Chargement des questions">
-  <Coco emotion="thinking" theme={app.theme} size={64} />
+  <span class="vt-coco"><Coco emotion="thinking" theme={app.theme} size={64} /></span>
   <div class="q"><span></span><span class="short"></span></div>
   {#each [0, 1, 2, 3] as i (i)}<div class="choice" style:--i={i}></div>{/each}
 </div>
