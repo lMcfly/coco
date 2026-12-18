@@ -110,3 +110,7 @@
 - **Carte de classement** : 7e champ facultatif `week` (points depuis lundi) ; les anciennes cartes (6 champs) restent lisibles (semaine = 0). Une carte par ami ET par mois (max 12) pour garder le mois passé → « Champion du mois » (succès 👑) calculé, rien de stocké en plus.
 - **Ambiances** (`coco:prefs.skin`) : `data-skin` sur <html>, prioritaire sur le thème du mois ; débloquées à 2/4/6/8/11 succès ; contrastes testés comme les thèmes.
 - **web.dev** : raccourcis d'icône (`?ouvrir=classement|revision|stats`), captures pour la fiche d'installation Android (hors précache), `launch_handler` focus-existing, squelette de chargement du quiz.
+
+### 2026-12-18 — Transitions d'écran et notifications empilées (web.dev)
+- **View Transitions** : `app.go` passe par `navigate()` → `document.startViewTransition(() => flushSync(...))`, glissement avant/arrière selon la profondeur de l'écran. Sans l'API (iOS < 18) ou en mouvement réduit : ancien fondu Svelte, rien ne casse.
+- **Toasts** : une seule pile (`ui/toast`), `<output aria-live>`, 3 visibles max, non bloquante (pointer-events), `view-transition-name` propre pour ne pas glisser avec l'écran. Remplace les messages en ligne (succès, copie, partage, classement, sauvegarde).

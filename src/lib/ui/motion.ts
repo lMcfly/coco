@@ -1,5 +1,5 @@
 /** Durées d'animation JS (transitions Svelte) alignées sur tokens.css, nulles si mouvement réduit. */
-const reduced = (): boolean =>
+export const reduced = (): boolean =>
   typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export const DUR = { fast: 150, base: 250, slow: 400 } as const;

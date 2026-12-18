@@ -9,6 +9,7 @@ import { findBackupCode, importBackup, MOVE_ANCHOR } from '../storage/backup';
 import { themeOf, type ThemeId, type ThemeSchedule } from '../core/themes';
 import { recapToShow } from '../core/archive';
 import { fetchSchedule } from '../data/questions';
+import { navigate } from '../ui/view-transition';
 import {
   emptyProgress,
   loadProgress,
@@ -147,7 +148,7 @@ class AppState {
   }
 
   go(screen: Screen): void {
-    this.screen = screen;
+    navigate(this.screen.name, screen.name, () => (this.screen = screen));
   }
 
   themeFor(month: MonthKey): ThemeId | null {

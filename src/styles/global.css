@@ -151,3 +151,53 @@ button {
     scroll-behavior: auto !important;
   }
 }
+
+/* Changement d'écran (View Transitions) : glissement léger + fondu, sens selon la navigation. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+html[data-nav='forward']::view-transition-old(root) {
+  animation-name: vt-out-left;
+}
+html[data-nav='forward']::view-transition-new(root) {
+  animation-name: vt-in-right;
+}
+html[data-nav='back']::view-transition-old(root) {
+  animation-name: vt-out-right;
+}
+html[data-nav='back']::view-transition-new(root) {
+  animation-name: vt-in-left;
+}
+@keyframes vt-out-left {
+  to {
+    opacity: 0;
+    transform: translateX(-24%);
+  }
+}
+@keyframes vt-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(24%);
+  }
+}
+@keyframes vt-out-right {
+  to {
+    opacity: 0;
+    transform: translateX(24%);
+  }
+}
+@keyframes vt-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-24%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

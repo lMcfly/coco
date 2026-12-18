@@ -20,6 +20,11 @@
   import { unlockedIds } from './lib/core/achievements';
   import { currentStats, extraOf } from './lib/ui/learn/achievements';
   import Bonus from './pages/Bonus.svelte';
+  import Toaster from './lib/ui/toast/Toaster.svelte';
+  import { hasViewTransitions } from './lib/ui/view-transition';
+
+  // Avec View Transitions, c'est le navigateur qui anime le changement d'écran.
+  const vt = hasViewTransitions();
 
   // Page de démo interne : jamais incluse dans le build de production.
   let DevPage = $state<Component | null>(null);
@@ -47,7 +52,7 @@
   <DevPage />
 {:else}
   {#key screenKey}
-    <div class="screen" in:fly={{ y: 14, duration: ms(DUR.slow), opacity: 0 }}>
+    <div class="screen" in:fly={{ y: 14, duration: vt ? 0 : ms(DUR.slow), opacity: 0 }}>
       {#if app.screen.name === 'onboarding'}
         <Onboarding />
       {:else if app.screen.name === 'quiz'}
@@ -79,6 +84,7 @@
       {/if}
     </div>
   {/key}
+  <Toaster />
 {/if}
 
 <style>
