@@ -64,6 +64,7 @@ Une étape = idéalement une session.
 -
 
 ## Fait
+- 2026-12-18 — Classement « Cette semaine / Mois » + champion du mois 👑 (succès), pièces rares scintillantes pour les sans-faute, 5 ambiances de couleur à débloquer avec les succès (Réglages), animation « Tu passes devant Max ! » au résultat ; d'après web.dev : raccourcis d'icône, captures d'installation, squelette de chargement. Idées web.dev restantes : View Transitions entre écrans (Safari 18), @starting-style pour les feuilles, toasts empilés.
 - 2026-12-18 — Joker 50/50 (gagné avec les coffres, progression v4), compte à rebours « À demain ! · ⏳ 12 h 05 », Coco réagit quand on le touche sur la route, écran **Classement** (cartes de score dans les messages de défi, collées par l'ami).
 - 0.1 : Svelte 5.61 + Vite 8 + TS 6 strict, Vitest 5, ESLint 10 + Prettier ; scripts `dev`, `build`, `check`, `test`, `lint`, `format`.
 - 0.2 : `.github/workflows/deploy.yml` (check + lint + test + build → Pages, base via `configure-pages`). Site : https://lmcfly.github.io/coco/

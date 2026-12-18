@@ -105,3 +105,8 @@
 ### 2026-12-18 — Joker 50/50 (progression v4) et classement sans serveur
 - **Joker** : 1 joker par coffre ouvert (`chestsSeen`), 1 par quiz du jour (pas en réparation). Jour marqué `joker: true` (facultatif) → version 4 + migration identité, même logique que v3.
 - **Classement** : pas de serveur → le message « Défier un ami » contient une carte `COCO-R1.…` (nom, points du mois, pièces, série). L'ami colle le message dans Classement ; les cartes vivent dans `coco:prefs.friends` (max 5). Points = bonnes réponses du mois, départage par pièces dorées. Quand le relais sera installé, il pourra échanger ces cartes tout seul.
+
+### 2026-12-18 — Classement semaine/mois, champion, ambiances, raccourcis
+- **Carte de classement** : 7e champ facultatif `week` (points depuis lundi) ; les anciennes cartes (6 champs) restent lisibles (semaine = 0). Une carte par ami ET par mois (max 12) pour garder le mois passé → « Champion du mois » (succès 👑) calculé, rien de stocké en plus.
+- **Ambiances** (`coco:prefs.skin`) : `data-skin` sur <html>, prioritaire sur le thème du mois ; débloquées à 2/4/6/8/11 succès ; contrastes testés comme les thèmes.
+- **web.dev** : raccourcis d'icône (`?ouvrir=classement|revision|stats`), captures pour la fiche d'installation Android (hors précache), `launch_handler` focus-existing, squelette de chargement du quiz.

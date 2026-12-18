@@ -68,6 +68,7 @@ class AppState {
     this.loadIssue = issue;
     this.adoptMoveLink();
     this.screen = this.startScreen();
+    this.openShortcut();
     void fetchSchedule().then((s) => (this.schedule = s));
     setInterval(() => this.tick(), MINUTE_MS);
     document.addEventListener('visibilitychange', () => {
@@ -90,6 +91,23 @@ class AppState {
     } catch {
       // Lien abîmé : on démarre normalement (récupération possible depuis l'accueil).
     }
+  }
+
+  /**
+   * Raccourci de l'icône (appui long, Android) : `?ouvrir=classement` ouvre l'écran voulu,
+   * puis l'adresse redevient propre.
+   */
+  private openShortcut(): void {
+    const target = new URLSearchParams(location.search).get('ouvrir');
+    if (!target) return;
+    history.replaceState(null, '', location.pathname + location.hash);
+    const screens: Record<string, Screen> = {
+      classement: { name: 'ranking' },
+      revision: { name: 'revision' },
+      stats: { name: 'stats' },
+    };
+    const screen = screens[target];
+    if (screen && this.progress.player && this.screen.name === 'home') this.screen = screen;
   }
 
   /** Avance l'horloge ; au changement de mois, montre le récap si l'accueil est affiché. */

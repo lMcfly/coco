@@ -6,6 +6,11 @@ import { VitePWA } from 'vite-plugin-pwa';
 // GitHub Pages sert le site sous /<nom-du-repo>/ ; surchargeable via BASE_PATH.
 const base = process.env.BASE_PATH ?? '/coco/';
 
+const shortcut = (name: string, query: string) => ({
+  name,
+  url: `${base}${query}`,
+  icons: [{ src: `${base}icons/pwa-192x192.png`, sizes: '192x192', type: 'image/png' }],
+});
 const icon = (file: string, size: string, purpose?: string) => ({
   src: `icons/${file}`,
   sizes: size,
@@ -38,9 +43,25 @@ export default defineConfig({
           icon('pwa-512x512.png', '512x512', 'any'),
           icon('maskable-icon-512x512.png', '512x512', 'maskable'),
         ],
+        // Appui long sur l'icône (Android) : accès direct.
+        shortcuts: [
+          shortcut('Classement', '?ouvrir=classement'),
+          shortcut('Révision', '?ouvrir=revision'),
+          shortcut('Statistiques', '?ouvrir=stats'),
+        ],
+        // Fiche d'installation enrichie (Android) : captures d'écran.
+        screenshots: [1, 2, 3].map((n) => ({
+          src: `screenshots/coco-${n}.png`,
+          sizes: '780x1688',
+          type: 'image/png',
+          form_factor: 'narrow',
+        })),
+        // Rouvrir l'app déjà ouverte plutôt qu'une seconde fenêtre.
+        launch_handler: { client_mode: 'focus-existing' },
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
+        globIgnores: ['screenshots/**'],
         importScripts: ['push-sw.js'], // notifications (public/push-sw.js)
         // Questions et données du jour : toujours le réseau d'abord (contenu quotidien).
         runtimeCaching: [

@@ -30,6 +30,7 @@
   import Reveal from '../lib/ui/quiz/Reveal.svelte';
   import QuestionCard from '../lib/ui/quiz/QuestionCard.svelte';
   import JokerButton from '../lib/ui/quiz/JokerButton.svelte';
+  import QuizSkeleton from '../lib/ui/quiz/QuizSkeleton.svelte';
   import { fiftyFifty } from '../lib/core/quiz';
   import { jokersLeft } from '../lib/storage/progress';
 
@@ -156,7 +157,7 @@
         <Button onclick={() => app.go({ name: 'home' })}>Retour</Button>
       </div>
     {:else if !quiz || !current}
-      <div class="center"><Coco emotion="thinking" theme={app.theme} size={110} /></div>
+      <QuizSkeleton />
     {:else}
       <div class="peek" aria-hidden="true">
         <Coco emotion="thinking" theme={app.theme} size={64} />
