@@ -19,6 +19,7 @@
   import RestoreSheet from '../lib/ui/settings/RestoreSheet.svelte';
   import RescueCopies from '../lib/ui/settings/RescueCopies.svelte';
   import { listRescueCopies } from '../lib/storage/rescue';
+  import { setSoundsEnabled, soundsEnabled } from '../lib/ui/sound/sound';
 
   const player = $derived(app.progress.player);
   let name = $state(app.progress.player?.name ?? '');
@@ -61,6 +62,12 @@
     a.download = `coco-sauvegarde-${app.today}.json`;
     a.click();
     URL.revokeObjectURL(a.href);
+  }
+
+  let sounds = $state(soundsEnabled());
+  function toggleSounds() {
+    sounds = !sounds;
+    setSoundsEnabled(sounds);
   }
 
   function restored() {
@@ -113,6 +120,14 @@
         {:else}
           <p class="soft">Ce navigateur ne gère pas les notifications.</p>
         {/if}
+      </section>
+
+      <section>
+        <h2>Sons</h2>
+        <Button variant="soft" onclick={toggleSounds}>
+          {sounds ? 'Couper' : 'Activer'} les sons
+        </Button>
+        <p class="soft">Petits sons doux pendant le quiz (suivent le volume du téléphone).</p>
       </section>
 
       {#if hasRescue}

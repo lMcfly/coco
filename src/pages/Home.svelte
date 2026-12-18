@@ -1,7 +1,8 @@
 <script lang="ts">
   import RescueCopies from '../lib/ui/settings/RescueCopies.svelte';
   import { onMount, untrack } from 'svelte';
-  import { haptic } from '../lib/ui/motion';
+  import { haptic, ms } from '../lib/ui/motion';
+  import { play } from '../lib/ui/sound/sound';
   import { app } from '../lib/app/app.svelte';
   import { CHOOSE_THEME_URL, QUESTIONS_HOUR, QUESTIONS_MINUTE } from '../lib/app/config';
   import { buildChests, CHEST_COINS_NEEDED, CHEST_EVERY } from '../lib/core/chests';
@@ -26,8 +27,9 @@
   onMount(() => {
     if (!party) return;
     haptic([15, 80, 15]);
+    const chime = setTimeout(() => openingChest && play('chest'), ms(450) || 1);
     const t = setTimeout(() => (app.celebrate = null), 1600);
-    return () => clearTimeout(t);
+    return () => (clearTimeout(t), clearTimeout(chime));
   });
 
   /** Le coffre de la semaine s'ouvre si la pièce fêtée est la 5e gagnée de son bloc. */

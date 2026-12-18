@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { play, playCorrect } from '../lib/ui/sound/sound';
   import { preloadIllustration } from '../lib/data/illustration';
   import { canRepair } from '../lib/core/repair';
   import { onDestroy, onMount } from 'svelte';
@@ -63,7 +64,11 @@
   const isLast = $derived(quiz ? quiz.index === quiz.key.length - 1 : false);
 
   function onpick(choice: number) {
-    if (quiz) quiz = pickAnswer(quiz, choice);
+    if (!quiz) return;
+    quiz = pickAnswer(quiz, choice);
+    const streak = comboOf(quiz);
+    if (streak > 0) playCorrect(streak);
+    else play('wrong');
   }
 
   function next() {

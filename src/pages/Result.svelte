@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { play } from '../lib/ui/sound/sound';
   import { onMount } from 'svelte';
   import { scale } from 'svelte/transition';
   import { app } from '../lib/app/app.svelte';
@@ -79,6 +80,7 @@
       () => {
         revealed = true;
         haptic(won ? [20, 60, 20] : 40);
+        play(won ? 'win' : 'lose');
       },
       ms(700) || 1,
     );
