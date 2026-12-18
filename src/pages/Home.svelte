@@ -15,9 +15,8 @@
   import { computeStreak, streakWarning } from '../lib/core/streak';
   import { needsNextThemeReminder, THEME_NAMES } from '../lib/core/themes';
   import { fetchQuestions } from '../lib/data/questions';
-  import Bubble from '../lib/ui/common/Bubble.svelte';
+  import HomeFooter from '../lib/ui/road/HomeFooter.svelte';
   import CocoTap from '../lib/ui/road/CocoTap.svelte';
-  import { minutesUntilParis, waitLabel } from '../lib/core/dates';
   import Button from '../lib/ui/common/Button.svelte';
   import Sheet from '../lib/ui/common/Sheet.svelte';
   import Coco from '../lib/ui/coco/Coco.svelte';
@@ -150,7 +149,6 @@
     title={app.theme ? THEME_NAMES[app.theme] : 'Coco'}
     won={score.won}
     elapsed={score.elapsed}
-    onmenu={() => (menuOpen = true)}
   />
 
   {#if app.loadIssue === 'corrupt'}
@@ -189,20 +187,13 @@
     </Road>
   </main>
 
-  <footer>
-    <div class="speech"><Bubble text={pokeLine ?? phrase} /></div>
-    {#if todayState === 'ready'}
-      <Button size="lg" onclick={startToday}>Le quiz du jour</Button>
-    {:else if todayState === 'done' && bonusOpen}
-      <Button size="lg" onclick={() => app.go({ name: 'bonus' })}>💎 Question bonus</Button>
-    {:else if todayState === 'done'}
-      <Button size="lg" variant="soft" disabled>
-        À demain ! · ⏳ {waitLabel(minutesUntilParis(app.now, QUESTIONS_HOUR, QUESTIONS_MINUTE))}
-      </Button>
-    {:else}
-      <Button size="lg" disabled>Le quiz du jour</Button>
-    {/if}
-  </footer>
+  <HomeFooter
+    state={todayState}
+    {bonusOpen}
+    phrase={pokeLine ?? phrase}
+    onstart={startToday}
+    onmenu={() => (menuOpen = true)}
+  />
 </div>
 
 <HomeOverlays bind:menuOpen party={!!party} />
@@ -254,21 +245,6 @@
   }
   .road-area {
     min-height: 0;
-    position: relative;
-  }
-  .speech {
-    display: flex;
-    justify-content: center;
-    margin-bottom: var(--sp-3);
-  }
-  .speech :global(.bubble) {
-    max-width: 320px;
-  }
-  footer {
-    display: grid;
-    padding: var(--sp-3) var(--sp-4) calc(var(--sp-4) + var(--safe-b));
-    background: linear-gradient(transparent, color-mix(in srgb, var(--c-bg) 92%, transparent) 35%);
-    margin-top: -64px;
     position: relative;
   }
   .repair {

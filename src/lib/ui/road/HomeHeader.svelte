@@ -1,14 +1,12 @@
 <script lang="ts">
-  // Capsule du haut de la route : série, thème du mois, pièces gagnées, menu.
-  import Button from '../common/Button.svelte';
-
+  // Capsule du haut de la route : série, thème du mois, pièces gagnées (le menu est en bas,
+  // à portée de pouce).
   let {
     streak,
     title,
     won,
     elapsed,
-    onmenu,
-  }: { streak: number; title: string; won: number; elapsed: number; onmenu: () => void } = $props();
+  }: { streak: number; title: string; won: number; elapsed: number } = $props();
 </script>
 
 <header>
@@ -22,14 +20,7 @@
     <span class="theme">{title}</span>
     <span class="score">{won}/{elapsed} pièces</span>
   </div>
-  <Button variant="ghost" label="Menu" onclick={onmenu}>
-    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="currentColor">
-      <rect x="3.5" y="3.5" width="7" height="7" rx="2.2" />
-      <rect x="13.5" y="3.5" width="7" height="7" rx="2.2" />
-      <rect x="3.5" y="13.5" width="7" height="7" rx="2.2" />
-      <rect x="13.5" y="13.5" width="7" height="7" rx="3.5" />
-    </svg>
-  </Button>
+  <span class="spacer" aria-hidden="true"></span>
 </header>
 
 <style>
@@ -38,17 +29,19 @@
     align-items: center;
     justify-content: space-between;
     margin: var(--sp-2) var(--sp-3) var(--sp-1);
-    padding: var(--sp-1) var(--sp-2) var(--sp-1) var(--sp-3);
+    padding: var(--sp-2) var(--sp-3);
     border-radius: var(--radius-lg);
-    background: color-mix(in srgb, var(--c-surface) 72%, transparent);
-    -webkit-backdrop-filter: blur(14px) saturate(1.4);
-    backdrop-filter: blur(14px) saturate(1.4);
+    /* Fond plein, sans flou : le texte reste net quoi qu'il y ait dessous. */
+    background: var(--c-surface);
     box-shadow:
       inset 0 1px 0 var(--c-sheen),
       0 0 0 1px var(--c-hairline),
       var(--shadow-sm);
     position: relative;
     z-index: 2;
+  }
+  .spacer {
+    min-width: 64px;
   }
   .streak {
     display: flex;
