@@ -81,7 +81,7 @@
 <style>
   footer {
     display: grid;
-    padding: var(--sp-3) 20px calc(max(var(--safe-b), 24px) + var(--sp-4));
+    padding: var(--sp-3) 20px var(--bottom-gap);
     /* Fond net (sans flou) qui fond vers la route. */
     background: linear-gradient(transparent, var(--c-bg) 42%);
     margin-top: -64px;

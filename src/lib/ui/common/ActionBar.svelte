@@ -11,7 +11,7 @@
 <style>
   .bar {
     display: grid;
-    padding: var(--sp-2) 20px calc(max(var(--safe-b), 24px) + var(--sp-2));
+    padding: var(--sp-2) 20px var(--bottom-gap);
     background: linear-gradient(transparent, var(--c-bg) 30%);
     margin-top: calc(-1 * var(--sp-4));
     position: relative;

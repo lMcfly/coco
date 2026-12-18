@@ -148,3 +148,6 @@
 
 ### 2026-12-18 — Retour en haut à gauche (retour utilisateur : « boutons mal mis »)
 - Le retour rond en bas des pages est annulé : retour en haut à gauche (convention iPhone) + glissement depuis le bord. En bas des pages : seulement l'action principale, en pleine largeur (`ActionBar`, masquée si vide). Onglets des Réglages de nouveau en haut (collants). Accueil inchangé dans l'esprit (menu bas gauche demandé), boutons alignés à 60 px.
+
+### 2026-12-18 — Marge du bas fixe (`--bottom-gap`)
+- Retour utilisateur sur iPhone : boutons encore sur la ligne de balayage, donc iOS y annonce une zone sûre trop faible (voire nulle). Marge unique `--bottom-gap = max(zone sûre, 34px) + 16px` utilisée par toutes les barres, feuilles, « Suivant », écrans de questions ; fin des listes : `max(zone sûre, 34px)`.

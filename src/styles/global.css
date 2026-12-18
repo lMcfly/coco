@@ -83,6 +83,11 @@ body::before {
   --safe-r: env(safe-area-inset-right, 0px);
   --safe-b: env(safe-area-inset-bottom, 0px);
   --safe-l: env(safe-area-inset-left, 0px);
+  /*
+   * Marge sous les boutons du bas : au-dessus de la barre de geste de l'iPhone (34 pt) + un
+   * vrai écart, même si iOS annonce une zone sûre nulle (cas vu sur l'app installée).
+   */
+  --bottom-gap: calc(max(var(--safe-b), 34px) + 16px);
 }
 
 /*
@@ -106,7 +111,7 @@ body::before {
 .scroll::after {
   content: '';
   display: block;
-  height: var(--safe-b);
+  height: max(var(--safe-b), 34px);
 }
 
 img,
@@ -228,7 +233,7 @@ html[data-nav='back']::view-transition-new(root) {
 .thumb {
   display: flex;
   flex-direction: column;
-  padding: var(--sp-3) var(--sp-4) calc(max(var(--safe-b), 24px) + var(--sp-2));
+  padding: var(--sp-3) var(--sp-4) var(--bottom-gap);
 }
 .thumb > :first-child {
   margin-top: auto;

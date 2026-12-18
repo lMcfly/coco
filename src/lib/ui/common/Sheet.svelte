@@ -111,7 +111,7 @@
     background: var(--c-surface);
     color: var(--c-text);
     border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-    padding: var(--sp-3) var(--sp-5) calc(max(var(--safe-b), 24px) + var(--sp-4));
+    padding: var(--sp-3) var(--sp-5) var(--bottom-gap);
     box-shadow: var(--shadow-lg);
     transition: transform var(--dur-base) var(--ease-out);
   }

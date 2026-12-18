@@ -64,6 +64,7 @@ Une étape = idéalement une session.
 -
 
 ## Fait
+- 2026-12-18 — Boutons du bas toujours au moins 50 px au-dessus du bord (au-dessus de la ligne de balayage iPhone), même si iOS annonce une zone sûre nulle.
 - 2026-12-18 — Boutons replacés : retour en haut à gauche, action principale seule en bas en pleine largeur, onglets des Réglages en haut, barre de l'accueil alignée.
 - 2026-12-18 — Easter egg plus creepy avec thème arcade original ; « Suivant » et barres décollés de la barre de geste ; réponses du quiz/survie calées en bas ; fond du quiz sans colline.
 - 2026-12-18 — Fond épuré (sans collines), barres du bas décollées du bord de l'écran, easter egg : 15 touches sur Coco.

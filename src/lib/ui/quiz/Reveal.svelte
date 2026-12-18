@@ -305,7 +305,7 @@
   }
   footer {
     display: grid;
-    padding: var(--sp-3) var(--sp-4) calc(max(var(--safe-b), 24px) + var(--sp-2));
+    padding: var(--sp-3) var(--sp-4) var(--bottom-gap);
     border-top: 1px solid var(--c-hairline);
   }
   @keyframes shimmer {

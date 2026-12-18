@@ -103,7 +103,7 @@
     place-items: center;
     align-content: center;
     gap: var(--sp-6);
-    padding: calc(var(--safe-t) + var(--sp-4)) 20px calc(max(var(--safe-b), 24px) + var(--sp-6));
+    padding: calc(var(--safe-t) + var(--sp-4)) 20px var(--bottom-gap);
     background: radial-gradient(circle at 50% 38%, #1a0006 0%, #000 60%);
     color: #f2f2f2;
     font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
