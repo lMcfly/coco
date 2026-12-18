@@ -4,6 +4,8 @@
   import { app } from '../lib/app/app.svelte';
   import { missedItems } from '../lib/core/learn';
   import type { Question } from '../lib/schema/question';
+  import type { LearnItem } from '../lib/core/learn';
+  import NoteCard from '../lib/ui/learn/NoteCard.svelte';
   import Button from '../lib/ui/common/Button.svelte';
   import PageHeader from '../lib/ui/common/PageHeader.svelte';
   import Coco from '../lib/ui/coco/Coco.svelte';
@@ -13,12 +15,14 @@
 
   const MAX = 5;
   let questions = $state<Question[] | null>(null);
+  let items = $state<LearnItem<Question>[]>([]);
   let playing = $state(false);
   let score = $state<number | null>(null);
 
   onMount(async () => {
     const dates = lastPlayed(app.progress, 30, (d) => !!app.progress.days[d]?.picks);
     const missed = missedItems(await loadPlayedDays(app.progress, dates), MAX);
+    items = missed;
     questions = missed.map((m) => m.question);
   });
 
@@ -69,6 +73,9 @@
             Tes dernières erreurs, pour t’entraîner. La route n’est pas touchée : zéro risque.
           </p>
           <Button size="lg" onclick={() => (playing = true)}>C’est parti</Button>
+          <ul class="list" aria-label="Questions à revoir">
+            {#each items as item (item.question.id)}<li><NoteCard {item} /></li>{/each}
+          </ul>
         {/if}
       </main>
     </div>
@@ -97,5 +104,15 @@
   .soft {
     color: var(--c-text-soft);
     max-width: 320px;
+  }
+  /* Les erreurs, en fiches repliées (réponse + explication au toucher). */
+  .list {
+    list-style: none;
+    width: min(100%, 520px);
+    margin: var(--sp-3) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--sp-2);
+    text-align: left;
   }
 </style>

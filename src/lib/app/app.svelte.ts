@@ -40,7 +40,6 @@ export type Screen =
   | { name: 'month'; month: MonthKey }
   | { name: 'recap'; month: MonthKey }
   | { name: 'revision' }
-  | { name: 'notebook' }
   | { name: 'stats' }
   | { name: 'achievements' }
   | { name: 'ranking' }

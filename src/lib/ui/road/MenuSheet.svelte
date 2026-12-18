@@ -24,21 +24,9 @@
 
   const GROUPS: { title: string; items: Item[]; row?: boolean }[] = [
     {
-      title: 'Apprendre',
-      items: [
-        { icon: '🎯', label: 'Révision', hint: 'Rejoue tes erreurs', to: { name: 'revision' } },
-        {
-          icon: '📒',
-          label: 'Mon carnet',
-          hint: 'Tout ce que tu as appris',
-          value: `${stats.days * 5}`,
-          to: { name: 'notebook' },
-        },
-      ],
-    },
-    {
       title: 'Progresser',
       items: [
+        { icon: '🎯', label: 'Révision', hint: 'Rejoue tes erreurs', to: { name: 'revision' } },
         {
           icon: '🏆',
           label: 'Classement',

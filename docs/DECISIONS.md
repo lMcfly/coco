@@ -126,3 +126,4 @@
 - **Retour sans saut** : la route garde sa position par mois pendant la visite (Map en `<script module>`) ; la remontée animée ne se fait qu'à l'ouverture de l'app ou pour fêter une pièce.
 - **Glisser pour revenir** : depuis le bord gauche (28 px), écouteurs tactiles passifs ; au-delà de 90 px on « touche » le bouton Retour de l'écran (`data-back`), même chemin que le bouton.
 - **Moins de défilement** : succès en 3 colonnes, carnet en fiches repliées (explication au toucher), Réglages en 3 onglets (Profil / Apparence / Sauvegarde) ; « Mes routes » retiré des Réglages (dans le menu).
+- **Carnet retiré** (retour utilisateur : « pas fou ») : ses fiches ne gardent que l'utile, les questions ratées, affichées dans Révision sous le bouton pour les rejouer.

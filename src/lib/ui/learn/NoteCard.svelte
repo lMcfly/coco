@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Fiche du carnet, compacte : photo (chargée à l'arrivée à l'écran), question, réponse ;
+  // Fiche compacte d'une question ratée (Révision) : photo (chargée à l'arrivée à l'écran), question, réponse ;
   // l'explication s'ouvre au toucher (moins de défilement).
   import { slide } from 'svelte/transition';
   import { DUR, ms } from '../motion';

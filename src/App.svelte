@@ -12,7 +12,6 @@
   import Result from './pages/Result.svelte';
   import Settings from './pages/Settings.svelte';
   import Revision from './pages/Revision.svelte';
-  import Notebook from './pages/Notebook.svelte';
   import Stats from './pages/Stats.svelte';
   import Achievements from './pages/Achievements.svelte';
   import Ranking from './pages/Ranking.svelte';
@@ -69,8 +68,6 @@
         <Recap month={app.screen.month} />
       {:else if app.screen.name === 'revision'}
         <Revision />
-      {:else if app.screen.name === 'notebook'}
-        <Notebook />
       {:else if app.screen.name === 'stats'}
         <Stats />
       {:else if app.screen.name === 'achievements'}
