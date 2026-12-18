@@ -62,7 +62,7 @@ body::before {
   position: fixed;
   inset: 0 0 auto;
   /* Bande pleine sous l'heure, puis fondu vers le fond : pas de cassure nette. */
-  height: calc(var(--safe-t) * 1.45);
+  height: calc(var(--safe-t) + 6px);
   background: linear-gradient(
     to bottom,
     var(--c-status) 0,
