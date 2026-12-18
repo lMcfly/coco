@@ -24,6 +24,14 @@ const prefsSchema = z.object({
   installAsked: z.string().catch(''),
   /** Lundi du dernier bilan de semaine montré. */
   weekSeen: z.string().catch(''),
+  /** Mode survie : record, dernier jour joué, dernier score. */
+  survival: z
+    .object({
+      best: z.number().int().min(0),
+      lastDay: z.string(),
+      lastScore: z.number().int().min(0),
+    })
+    .catch({ best: 0, lastDay: '', lastScore: 0 }),
   /** Cartes de classement des amis (lues dans leurs messages de défi). */
   friends: z
     .array(
@@ -50,6 +58,7 @@ const DEFAULTS: Prefs = {
   skin: 'theme',
   installAsked: '',
   weekSeen: '',
+  survival: { best: 0, lastDay: '', lastScore: 0 },
   friends: [],
 };
 

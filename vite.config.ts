@@ -46,7 +46,7 @@ export default defineConfig({
         // Appui long sur l'icône (Android) : accès direct.
         shortcuts: [
           shortcut('Classement', '?ouvrir=classement'),
-          shortcut('Révision', '?ouvrir=revision'),
+          shortcut('Survie', '?ouvrir=survie'),
           shortcut('Statistiques', '?ouvrir=stats'),
         ],
         // Fiche d'installation enrichie (Android) : captures d'écran.

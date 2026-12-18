@@ -44,6 +44,7 @@ describe('préférences', () => {
       skin: 'theme',
       installAsked: '',
       weekSeen: '',
+      survival: { best: 0, lastDay: '', lastScore: 0 },
       friends: [],
     };
     expect(loadPrefs(memory())).toEqual(d);
@@ -64,6 +65,7 @@ describe('préférences', () => {
       skin: 'theme',
       installAsked: '',
       weekSeen: '',
+      survival: { best: 0, lastDay: '', lastScore: 0 },
       friends: [],
     };
     expect(updatePrefs(s, { icon: ICON_VERSION, achievements: ['first'], text: 'large' })).toEqual(

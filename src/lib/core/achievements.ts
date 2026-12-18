@@ -14,6 +14,8 @@ export interface AchievementExtra {
   chests: number;
   /** Mois terminés en tête du classement entre amis. */
   champion?: number;
+  /** Record du mode survie. */
+  survival?: number;
 }
 
 const ratio = (value: number, goal: number) => Math.min(value / goal, 1);
@@ -103,6 +105,13 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
     title: 'Champion du mois',
     hint: 'Finis un mois en tête du classement',
     progress: (_s, e) => ratio(e.champion ?? 0, 1),
+  },
+  {
+    id: 'survivor',
+    icon: '❤️‍🔥',
+    title: 'Survivant',
+    hint: '10 d’affilée en mode survie',
+    progress: (_s, e) => ratio(e.survival ?? 0, 10),
   },
 ];
 

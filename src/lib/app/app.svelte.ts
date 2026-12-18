@@ -103,7 +103,7 @@ class AppState {
     history.replaceState(null, '', location.pathname + location.hash);
     const screens: Record<string, Screen> = {
       classement: { name: 'ranking' },
-      revision: { name: 'revision' },
+      survie: { name: 'revision' },
       stats: { name: 'stats' },
     };
     const screen = screens[target];

@@ -9,6 +9,7 @@
   import Sheet from '../common/Sheet.svelte';
   import { currentStats, extraOf } from '../learn/achievements';
   import { loadFriends } from '../learn/friends';
+  import { loadPrefs } from '../../storage/prefs';
 
   let { onclose }: { onclose: () => void } = $props();
 
@@ -21,12 +22,19 @@
   const rows = ranking(me, loadFriends(), 'week');
   const myRank = rows.find((r) => r.me)?.rank ?? 1;
   const streak = computeStreak(app.progress.days, app.today).current;
+  const survival = loadPrefs(localStorage).survival;
 
   const GROUPS: { title: string; items: Item[]; row?: boolean }[] = [
     {
       title: 'Progresser',
       items: [
-        { icon: '🎯', label: 'Révision', hint: 'Rejoue tes erreurs', to: { name: 'revision' } },
+        {
+          icon: '❤️',
+          label: 'Survie',
+          hint: 'Une vie, questions sans fin',
+          value: survival.best ? `🏆 ${survival.best}` : '',
+          to: { name: 'revision' },
+        },
         {
           icon: '🏆',
           label: 'Classement',

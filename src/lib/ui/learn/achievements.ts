@@ -13,7 +13,8 @@ export function currentStats() {
 export function extraOf() {
   const name = app.progress.player?.name ?? '';
   const champion = championMonths(name, app.progress.days, loadFriends(), app.today).length;
-  return { chests: app.progress.chestsSeen.length, champion };
+  const survival = loadPrefs(localStorage).survival.best;
+  return { chests: app.progress.chestsSeen.length, champion, survival };
 }
 
 /** Succès débloqués pas encore fêtés (et désormais marqués comme fêtés). */
