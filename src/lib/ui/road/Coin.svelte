@@ -65,6 +65,10 @@
         <stop offset="0.5" stop-color={c[1]} />
         <stop offset="1" stop-color={c[4]} />
       </linearGradient>
+      <!-- Relief du chiffre : reflet clair juste en dessous (un seul texte à lire). -->
+      <filter id="{uid}-emb" x="-20%" y="-20%" width="140%" height="160%">
+        <feDropShadow dx="0" dy="1.5" stdDeviation="0" flood-color="#fff" flood-opacity="0.55" />
+      </filter>
       <clipPath id="{uid}-clip"><circle cx="50" cy="50" r="29" /></clipPath>
     </defs>
 
@@ -89,8 +93,7 @@
           <rect class="shine" x="-30" y="0" width="14" height="100" />
         </g>
       {/if}
-      <text class="emboss" x="50" y="61.5">{coin.day}</text>
-      <text x="50" y="60">{coin.day}</text>
+      <text x="50" y="60" filter="url(#{uid}-emb)">{coin.day}</text>
       {#if cracked}
         <path class="crack" d="M32 26 L44 40 L37 50 L53 61 L47 76" />
       {/if}
@@ -156,9 +159,6 @@
     font: 800 25px var(--font-num);
     text-anchor: middle;
     fill: rgb(80 45 0 / 78%);
-  }
-  .emboss {
-    fill: rgb(255 255 255 / 55%);
   }
   .silver text {
     fill: rgb(60 62 72 / 60%);

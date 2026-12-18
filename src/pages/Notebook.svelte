@@ -35,7 +35,8 @@
       {/each}
     </nav>
   {/if}
-  <div class="scroll">
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+  <div class="scroll" tabindex="0">
     <main>
       {#if items === null}
         <div class="center"><Coco emotion="thinking" theme={app.theme} size={100} /></div>

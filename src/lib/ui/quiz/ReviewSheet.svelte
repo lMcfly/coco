@@ -6,7 +6,7 @@
   let { items, onclose }: { items: ReviewItem[]; onclose: () => void } = $props();
 </script>
 
-<Sheet {onclose}>
+<Sheet {onclose} label="Mes réponses">
   <h2>Tes réponses</h2>
   <ol>
     {#each items as item, i (i)}

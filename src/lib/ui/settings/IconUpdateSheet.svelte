@@ -29,7 +29,7 @@
   }
 </script>
 
-<Sheet onclose={close}>
+<Sheet onclose={close} label="Nouvelle icône">
   <div class="guide">
     <div class="hero" aria-hidden="true">
       <span class="glow"></span>

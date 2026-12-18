@@ -90,7 +90,7 @@
     margin-left: var(--sp-1);
     padding: 1px 8px;
     border-radius: var(--radius-pill);
-    background: color-mix(in srgb, var(--c-error) 18%, transparent);
+    background: var(--c-error-bg);
     color: var(--c-error);
     font-size: 0.75rem;
     vertical-align: middle;

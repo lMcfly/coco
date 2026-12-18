@@ -19,7 +19,8 @@
 
 <div class="page">
   <PageHeader title="Mes statistiques" onback={() => app.go({ name: 'home' })} />
-  <div class="scroll">
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+  <div class="scroll" tabindex="0">
     <main>
       {#if s.days === 0}
         <div class="center">

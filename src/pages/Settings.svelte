@@ -183,7 +183,7 @@
 {/if}
 
 {#if resetOpen}
-  <Sheet onclose={() => (resetOpen = false)}>
+  <Sheet onclose={() => (resetOpen = false)} label="Tout effacer">
     <div class="reset">
       <h2>Tout effacer ?</h2>
       <p class="soft">

@@ -16,7 +16,7 @@
   ];
 </script>
 
-<Sheet {onclose}>
+<Sheet {onclose} label="Menu">
   <nav aria-label="Menu">
     {#each ITEMS as item, i (item.label)}
       <button onclick={() => app.go(item.to)} style:animation-delay="{i * 35}ms">

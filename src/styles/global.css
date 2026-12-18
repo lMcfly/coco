@@ -211,3 +211,12 @@ html[data-nav='back']::view-transition-new(root) {
   animation-duration: 420ms;
   animation-timing-function: cubic-bezier(0.3, 1.3, 0.5, 1);
 }
+
+/* Zones de défilement atteignables au clavier : contour seulement au clavier. */
+.scroll:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: -2px;
+}
+.scroll:focus:not(:focus-visible) {
+  outline: none;
+}

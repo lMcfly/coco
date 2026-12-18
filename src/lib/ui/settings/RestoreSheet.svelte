@@ -39,7 +39,7 @@
   }
 </script>
 
-<Sheet {onclose}>
+<Sheet {onclose} label="Restaurer ma progression">
   <div class="import">
     <h2>Restaurer une sauvegarde</h2>
     <p class="soft">⚠️ Remplace la progression actuelle de ce téléphone.</p>

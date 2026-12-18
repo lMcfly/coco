@@ -195,7 +195,7 @@
 </div>
 
 {#if confirmQuit}
-  <Sheet onclose={() => (confirmQuit = false)}>
+  <Sheet onclose={() => (confirmQuit = false)} label="Quitter le quiz">
     <div class="quit">
       <Coco emotion="sad" theme={app.theme} size={80} />
       <h2>Tu me laisses en plan ?</h2>

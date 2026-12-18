@@ -15,7 +15,8 @@
 
 <div class="page">
   <PageHeader title="Succès" onback={() => app.go({ name: 'home' })} />
-  <div class="scroll">
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+  <div class="scroll" tabindex="0">
     <main>
       <p class="count"><strong>{done}</strong> / {list.length} débloqués</p>
       <ul>
