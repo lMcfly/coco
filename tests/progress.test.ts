@@ -6,6 +6,7 @@ import {
   markChestSeen,
   parseProgress,
   recordDay,
+  recordBonus,
   recordRepair,
   saveProgress,
   setNotifications,
@@ -152,7 +153,7 @@ describe('migration réelle 1 → 2', () => {
     const { storage } = fakeStorage({ [STORAGE_KEY]: JSON.stringify(v1) });
     const { progress, issue } = loadProgress(storage);
     expect(issue).toBeNull();
-    expect(progress).toEqual({ ...v1, version: 2, recapsSeen: [] });
+    expect(progress).toEqual({ ...v1, version: 3, recapsSeen: [] });
   });
   it('markRecapSeen', () => {
     const p = markRecapSeen(emptyProgress(), '2026-11');
@@ -177,5 +178,37 @@ describe('migrations', () => {
   });
   it('version actuelle sans migration nécessaire', () => {
     expect(migrateToCurrent(emptyProgress(), CURRENT_VERSION)).toEqual(emptyProgress());
+  });
+});
+
+describe('v3 : réponses et bonus', () => {
+  const NOW3 = new Date('2026-12-15T09:00:00Z');
+  it('garde les réponses choisies', () => {
+    const p = recordDay(emptyProgress(), '2026-12-15', 4, NOW3, [0, 1, 2, 3, 0]);
+    expect(p.days['2026-12-15']?.picks).toEqual([0, 1, 2, 3, 0]);
+    expect(
+      recordDay(emptyProgress(), '2026-12-15', 4, NOW3).days['2026-12-15']?.picks,
+    ).toBeUndefined();
+  });
+  it('bonus : une seule tentative, après le quiz', () => {
+    const p = recordDay(emptyProgress(), '2026-12-13', 4, NOW3);
+    const won = recordBonus(p, '2026-12-13', true);
+    expect(won.days['2026-12-13']?.bonus).toBe(true);
+    expect(recordBonus(won, '2026-12-13', false)).toBe(won);
+    expect(recordBonus(p, '2026-12-14', true)).toBe(p);
+  });
+  it('réparation : garde réponses et bonus du jour', () => {
+    let p = recordDay(emptyProgress(), '2026-12-13', 1, NOW3, [1, 1, 1, 1, 1]);
+    p = recordBonus(p, '2026-12-13', false);
+    const { progress } = recordRepair(p, '2026-12-13', '2026-12-15', 4, NOW3);
+    expect(progress.days['2026-12-13']).toMatchObject({
+      score: 4,
+      picks: [1, 1, 1, 1, 1],
+      bonus: false,
+    });
+  });
+  it('migre une progression v2', () => {
+    const v2 = { ...emptyProgress(), version: 2 };
+    expect(migrateToCurrent(v2, 3)).toEqual({ ...v2, version: 3 });
   });
 });

@@ -8,6 +8,8 @@ type Migration = (data: Record<string, unknown>) => Record<string, unknown>;
 export const MIGRATIONS: Readonly<Record<number, Migration>> = {
   // 1 → 2 : ajout de `recapsSeen` (récaps de fin de mois déjà montrés).
   1: (data) => ({ ...data, version: 2, recapsSeen: [] }),
+  // 2 → 3 : champs facultatifs `picks` et `bonus` sur les jours (rien à convertir).
+  2: (data) => ({ ...data, version: 3 }),
 };
 
 /** Applique les migrations successives jusqu'à `target`. Données sans version : inchangées. */

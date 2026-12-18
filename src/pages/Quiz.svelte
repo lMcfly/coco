@@ -92,7 +92,8 @@
       repaired = r.repaired;
       app.update(() => r.progress);
     } else if (!app.progress.days[date]) {
-      app.update((p) => recordDay(p, date, score, now)); // un seul essai, même en 2 onglets
+      const picks = quiz?.picks ?? [];
+      app.update((p) => recordDay(p, date, score, now, picks)); // un seul essai, même en 2 onglets
     }
     const after = buildChests(month, buildRoad(month, app.today, app.progress.days));
     const chest =

@@ -11,7 +11,7 @@ import { ENGLISH_LEVELS, type EnglishLevel } from '../core/themes';
 import { migrateToCurrent } from './migrations';
 
 export const STORAGE_KEY = 'coco:progress';
-export const CURRENT_VERSION = 2;
+export const CURRENT_VERSION = 3;
 export const NAME_MAX_LENGTH = 30;
 
 const dateKey = z.string().refine(isDateKey, { message: 'Date invalide' });
@@ -20,6 +20,10 @@ export const dayRecordSchema = z.strictObject({
   score: z.number().int().min(0).max(5),
   playedAt: z.iso.datetime(),
   repairedOn: dateKey.optional(),
+  /** Réponses choisies (index 0–3), dans l'ordre des questions (v3 ; révision, carnet). */
+  picks: z.array(z.number().int().min(0).max(3)).max(15).optional(),
+  /** Question bonus du dimanche réussie (v3). */
+  bonus: z.boolean().optional(),
 });
 
 export const progressSchema = z.strictObject({
@@ -72,9 +76,19 @@ export function setPlayer(p: Progress, name: string, englishLevel: EnglishLevel)
 }
 
 /** Enregistre le quiz du jour. Un seul essai par jour : un 2e enregistrement est refusé. */
-export function recordDay(p: Progress, date: DateKey, score: number, now: Date): Progress {
+export function recordDay(
+  p: Progress,
+  date: DateKey,
+  score: number,
+  now: Date,
+  picks?: readonly number[],
+): Progress {
   if (p.days[date]) throw new Error(`Le quiz du ${date} a déjà été joué`);
-  const day = dayRecordSchema.parse({ score, playedAt: now.toISOString() });
+  const day = dayRecordSchema.parse({
+    score,
+    playedAt: now.toISOString(),
+    ...(picks ? { picks: [...picks] } : {}),
+  });
   return { ...p, days: { ...p.days, [date]: day } };
 }
 
@@ -89,8 +103,20 @@ export function recordRepair(
   const before = p.days[date];
   const { repaired, record } = applyRepair(date, today, before, score);
   if (!repaired || !record) return { progress: p, repaired: false };
-  const day: StoredDay = { ...record, playedAt: before?.playedAt ?? now.toISOString() };
+  const day: StoredDay = {
+    ...record,
+    playedAt: before?.playedAt ?? now.toISOString(),
+    ...(before?.picks ? { picks: before.picks } : {}),
+    ...(before?.bonus !== undefined ? { bonus: before.bonus } : {}),
+  };
   return { progress: { ...p, days: { ...p.days, [date]: day } }, repaired: true };
+}
+
+/** Question bonus du dimanche : une seule tentative, après le quiz du jour. */
+export function recordBonus(p: Progress, date: DateKey, ok: boolean): Progress {
+  const day = p.days[date];
+  if (!day || day.bonus !== undefined) return p;
+  return { ...p, days: { ...p.days, [date]: { ...day, bonus: ok } } };
 }
 
 export function markChestSeen(p: Progress, chestId: string): Progress {
