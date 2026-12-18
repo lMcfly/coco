@@ -101,3 +101,7 @@
 - **Choix** : ajout facultatif `picks` (index des réponses) et `bonus` par jour ; version 3 + migration identité (une ancienne version de l'app voit « version plus récente » et n'écrase rien).
 - **Succès / taille du texte** : dans `coco:prefs` (préférences de l'appareil), recalculés depuis la progression.
 - **Bonus** : pas de 6e question générée (format des JSON inchangé) : question de la semaine, de préférence ratée.
+
+### 2026-12-18 — Joker 50/50 (progression v4) et classement sans serveur
+- **Joker** : 1 joker par coffre ouvert (`chestsSeen`), 1 par quiz du jour (pas en réparation). Jour marqué `joker: true` (facultatif) → version 4 + migration identité, même logique que v3.
+- **Classement** : pas de serveur → le message « Défier un ami » contient une carte `COCO-R1.…` (nom, points du mois, pièces, série). L'ami colle le message dans Classement ; les cartes vivent dans `coco:prefs.friends` (max 5). Points = bonnes réponses du mois, départage par pièces dorées. Quand le relais sera installé, il pourra échanger ces cartes tout seul.

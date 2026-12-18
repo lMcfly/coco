@@ -17,11 +17,24 @@ const prefsSchema = z.object({
   achievements: z.array(z.string()).catch([]),
   /** Taille du texte (Réglages). */
   text: z.enum(['normal', 'large', 'xlarge']).catch('normal'),
+  /** Cartes de classement des amis (lues dans leurs messages de défi). */
+  friends: z
+    .array(
+      z.object({
+        name: z.string(),
+        month: z.string(),
+        points: z.number(),
+        coins: z.number(),
+        streak: z.number(),
+        at: z.string(),
+      }),
+    )
+    .catch([]),
 });
 
 export type Prefs = z.infer<typeof prefsSchema>;
 
-const DEFAULTS: Prefs = { sounds: true, icon: 0, achievements: [], text: 'normal' };
+const DEFAULTS: Prefs = { sounds: true, icon: 0, achievements: [], text: 'normal', friends: [] };
 
 export function loadPrefs(storage: KeyValueStorage): Prefs {
   try {

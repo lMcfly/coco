@@ -9,6 +9,7 @@
     { icon: '🎯', label: 'Révision', hint: 'Rejoue tes erreurs', to: { name: 'revision' } },
     { icon: '📒', label: 'Mon carnet', hint: 'Tout ce que tu as appris', to: { name: 'notebook' } },
     { icon: '📊', label: 'Statistiques', hint: 'Tes chiffres', to: { name: 'stats' } },
+    { icon: '🏆', label: 'Classement', hint: 'Toi contre tes amis', to: { name: 'ranking' } },
     { icon: '🏅', label: 'Succès', hint: 'Tes médailles', to: { name: 'achievements' } },
     { icon: '🗺️', label: 'Mes routes', hint: 'Les mois passés', to: { name: 'archive' } },
     { icon: '⚙️', label: 'Réglages', hint: 'Sons, texte, sauvegarde', to: { name: 'settings' } },

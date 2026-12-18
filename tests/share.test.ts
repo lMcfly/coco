@@ -38,3 +38,18 @@ describe('partage du score', () => {
     expect(anon.split('\n')[0]).toBe('🪙 Coco — x');
   });
 });
+
+describe('shareText avec classement', () => {
+  it('ajoute la carte avant le lien', () => {
+    const text = shareText({
+      name: null,
+      dateLabel: 'jeudi',
+      theme: null,
+      score: 1,
+      total: 5,
+      answers: [true],
+      rank: 'COCO-R1.abc',
+    });
+    expect(text).toContain('🏆 Classement : COCO-R1.abc\nhttps://');
+  });
+});

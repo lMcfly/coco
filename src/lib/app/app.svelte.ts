@@ -42,6 +42,7 @@ export type Screen =
   | { name: 'notebook' }
   | { name: 'stats' }
   | { name: 'achievements' }
+  | { name: 'ranking' }
   | { name: 'bonus' };
 
 const MINUTE_MS = 60_000;

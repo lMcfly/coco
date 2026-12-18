@@ -15,6 +15,7 @@
   import Notebook from './pages/Notebook.svelte';
   import Stats from './pages/Stats.svelte';
   import Achievements from './pages/Achievements.svelte';
+  import Ranking from './pages/Ranking.svelte';
   import Bonus from './pages/Bonus.svelte';
 
   // Page de démo interne : jamais incluse dans le build de production.
@@ -67,6 +68,8 @@
         <Stats />
       {:else if app.screen.name === 'achievements'}
         <Achievements />
+      {:else if app.screen.name === 'ranking'}
+        <Ranking />
       {:else if app.screen.name === 'bonus'}
         <Bonus />
       {:else}

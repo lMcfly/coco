@@ -1,6 +1,7 @@
 <script lang="ts">
   import { app } from '../../app/app.svelte';
   import { shareText, type ShareInput } from '../../core/share';
+  import { encodeRank, rankCardOf } from '../../core/ranking';
   import { THEME_NAMES } from '../../core/themes';
   import Button from '../common/Button.svelte';
   import { longDate } from '../format';
@@ -17,8 +18,10 @@
   let busy = $state(false);
 
   function input(): ShareInput {
+    const name = app.progress.player?.name ?? null;
     return {
-      name: app.progress.player?.name ?? null,
+      name,
+      ...(name ? { rank: encodeRank(rankCardOf(name, app.progress.days, app.today)) } : {}),
       dateLabel: longDate(date),
       theme: app.theme ? THEME_NAMES[app.theme] : null,
       score,

@@ -36,7 +36,7 @@ describe('sons', () => {
 
 describe('préférences', () => {
   it('sons activés par défaut', () => {
-    const d = { sounds: true, icon: 0, achievements: [], text: 'normal' };
+    const d = { sounds: true, icon: 0, achievements: [], text: 'normal', friends: [] };
     expect(loadPrefs(memory())).toEqual(d);
     expect(loadPrefs(memory('pas du json'))).toEqual(d);
     expect(loadPrefs(memory('null'))).toEqual(d);
@@ -47,7 +47,13 @@ describe('préférences', () => {
   it('enregistre et relit', () => {
     const s = memory();
     updatePrefs(s, { sounds: false });
-    const want = { sounds: false, icon: ICON_VERSION, achievements: ['first'], text: 'large' };
+    const want = {
+      sounds: false,
+      icon: ICON_VERSION,
+      achievements: ['first'],
+      text: 'large',
+      friends: [],
+    };
     expect(updatePrefs(s, { icon: ICON_VERSION, achievements: ['first'], text: 'large' })).toEqual(
       want,
     );

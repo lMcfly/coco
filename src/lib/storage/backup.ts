@@ -3,22 +3,10 @@
  * Code = `COCO1.` + JSON encodé en base64url. L'import accepte le code OU le JSON brut
  * (contenu d'un fichier), le migre et le valide ; il REMPLACE la progression actuelle.
  */
+import { fromBase64Url, toBase64Url } from '../core/b64';
 import { parseProgress, progressSchema, type Progress } from './progress';
 
 export const BACKUP_PREFIX = 'COCO1.';
-
-function toBase64Url(text: string): string {
-  const bytes = new TextEncoder().encode(text);
-  let binary = '';
-  bytes.forEach((b) => (binary += String.fromCharCode(b)));
-  return btoa(binary).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
-}
-
-function fromBase64Url(code: string): string {
-  const b64 = code.replaceAll('-', '+').replaceAll('_', '/');
-  const binary = atob(b64 + '='.repeat((4 - (b64.length % 4)) % 4));
-  return new TextDecoder().decode(Uint8Array.from(binary, (c) => c.charCodeAt(0)));
-}
 
 /** JSON lisible, pour un fichier `coco-sauvegarde-AAAA-MM-JJ.json`. */
 export function exportBackupJson(p: Progress): string {

@@ -12,6 +12,8 @@ export type ShareInput = {
   score: number;
   total: number;
   answers: boolean[];
+  /** Carte de classement (`COCO-R1.…`), lue par l'app de l'ami. */
+  rank?: string;
 };
 
 /** 🟡 bonne réponse, ⚫ mauvaise ; complété en ⚪ si la série est incomplète. */
@@ -36,6 +38,7 @@ export function shareText(input: ShareInput): string {
     `🪙 ${who} — ${input.dateLabel}${theme}`,
     `${answerTrail(input.answers, input.total)} ${input.score}/${input.total}`,
     challengeLine(input.score, input.total),
+    ...(input.rank ? [`🏆 Classement : ${input.rank}`] : []),
     APP_URL,
   ].join('\n');
 }
