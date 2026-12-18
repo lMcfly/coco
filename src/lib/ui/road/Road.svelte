@@ -1,5 +1,7 @@
 <script module lang="ts">
   /** Position de la route par mois, le temps de la visite (retour sans saut). */
+  // Simple mémoire (rien à afficher quand elle change) : une Map normale suffit.
+  // eslint-disable-next-line svelte/prefer-svelte-reactivity
   const remembered = new Map<string, number>();
 </script>
 

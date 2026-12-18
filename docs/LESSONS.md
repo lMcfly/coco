@@ -40,3 +40,7 @@
 - **Symptôme** : affichage mal calé sur iPhone 14 (app installée, barre d'état translucide) ; bande en bas.
 - **Cause probable** : iOS donne à la page la hauteur de l'écran moins la barre d'état.
 - **Règle** : `--app-h` = vraie hauteur d'écran (viewport.ts, iPhone installé seulement), body ancré en haut ; mesures affichées en bas des Réglages pour diagnostiquer à distance.
+
+## 2026-12-18 — Push avec un lint en échec
+- **Erreur** : `npm run lint | tail -1` affichait une ligne vide ; la chaîne `&&` a continué et le commit est parti → déploiement refusé par la CI (rien de cassé en prod).
+- **Règle** : vérifier avec les codes de sortie (`set -o pipefail`, pas de `| tail` dans une chaîne `&&`), un script qui s'arrête au premier échec.
