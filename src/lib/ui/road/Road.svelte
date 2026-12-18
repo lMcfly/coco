@@ -20,6 +20,7 @@
     markerDate = null,
     marker,
     daysLeft,
+    gems,
     onCoin,
     celebrate = null,
     openingChest = null,
@@ -30,6 +31,7 @@
     markerDate?: string | null;
     marker?: Snippet;
     daysLeft?: (coin: CoinData) => number | null;
+    gems?: (coin: CoinData) => boolean;
     onCoin?: (coin: CoinData) => void;
     /** Pièce qui vient d'être gagnée : pirouette + éclats. */
     celebrate?: string | null;
@@ -175,6 +177,7 @@
           <Coin
             {coin}
             daysLeft={daysLeft?.(coin) ?? null}
+            gem={gems?.(coin) ?? false}
             onclick={onCoin}
             celebrate={coin.date === celebrate}
           />

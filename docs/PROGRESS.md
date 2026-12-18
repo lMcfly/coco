@@ -134,6 +134,11 @@ Une étape = idéalement une session.
 - Nouvelle icône iPhone simplifiée : « Préparer » copie UN lien `…/coco/#sauvegarde=COCO1.…` (adresse + sauvegarde, ancre jamais envoyée au serveur) ; collé dans Safari, la progression est reprise ; dans la nouvelle app, « Récupérer ma progression » lit le presse-papiers d'un geste.
 - Écran plein bord : variables `--safe-t/-r/-b/-l` ; fonds jusqu'au bord bas (plus de bande), seuls boutons et fins de listes s'écartent de la barre de geste ; bande de la barre d'état en fondu. Manifeste et theme-color initiaux aux couleurs de l'icône (démarrage Android cohérent).
 
+## Apprendre et progresser (2026-12-18)
+- Stockage v3 : `picks` (réponses du jour) et `bonus` par jour (migration 2→3 sans conversion).
+- Menu (bouton en haut à droite de la route) : Révision (5 dernières erreurs, hors route), Mon carnet (questions + photos + explications par mois), Statistiques (taux, séries, mois, thèmes), Succès (11 médailles, toast à l'accueil), Mes routes, Réglages.
+- Bonus du dimanche : après le quiz, une question de la semaine (ratée de préférence) ; réussie → 💎 sur la pièce. core/learn, core/stats, core/achievements testés à 100 %.
+
 ## À faire plus tard
 
 ## Idées (v2)

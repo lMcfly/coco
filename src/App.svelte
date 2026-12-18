@@ -11,6 +11,11 @@
   import Recap from './pages/Recap.svelte';
   import Result from './pages/Result.svelte';
   import Settings from './pages/Settings.svelte';
+  import Revision from './pages/Revision.svelte';
+  import Notebook from './pages/Notebook.svelte';
+  import Stats from './pages/Stats.svelte';
+  import Achievements from './pages/Achievements.svelte';
+  import Bonus from './pages/Bonus.svelte';
 
   // Page de démo interne : jamais incluse dans le build de production.
   let DevPage = $state<Component | null>(null);
@@ -54,6 +59,16 @@
         <MonthView month={app.screen.month} />
       {:else if app.screen.name === 'recap'}
         <Recap month={app.screen.month} />
+      {:else if app.screen.name === 'revision'}
+        <Revision />
+      {:else if app.screen.name === 'notebook'}
+        <Notebook />
+      {:else if app.screen.name === 'stats'}
+        <Stats />
+      {:else if app.screen.name === 'achievements'}
+        <Achievements />
+      {:else if app.screen.name === 'bonus'}
+        <Bonus />
       {:else}
         <Home />
       {/if}

@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Capsule du haut de la route : série, thème du mois, pièces gagnées, réglages.
+  // Capsule du haut de la route : série, thème du mois, pièces gagnées, menu.
   import Button from '../common/Button.svelte';
 
   let {
@@ -7,9 +7,8 @@
     title,
     won,
     elapsed,
-    onsettings,
-  }: { streak: number; title: string; won: number; elapsed: number; onsettings: () => void } =
-    $props();
+    onmenu,
+  }: { streak: number; title: string; won: number; elapsed: number; onmenu: () => void } = $props();
 </script>
 
 <header>
@@ -23,12 +22,12 @@
     <span class="theme">{title}</span>
     <span class="score">{won}/{elapsed} pièces</span>
   </div>
-  <Button variant="ghost" label="Réglages" onclick={onsettings}>
-    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
-      <path
-        fill="currentColor"
-        d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.4-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.4L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.4 2.5-1c.5.4 1.1.8 1.7 1L11 21h4l.4-2.6c.6-.2 1.2-.6 1.7-1l2.5 1 2-3.4ZM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"
-      />
+  <Button variant="ghost" label="Menu" onclick={onmenu}>
+    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="currentColor">
+      <rect x="3.5" y="3.5" width="7" height="7" rx="2.2" />
+      <rect x="13.5" y="3.5" width="7" height="7" rx="2.2" />
+      <rect x="3.5" y="13.5" width="7" height="7" rx="2.2" />
+      <rect x="13.5" y="13.5" width="7" height="7" rx="3.5" />
     </svg>
   </Button>
 </header>

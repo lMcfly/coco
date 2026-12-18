@@ -36,17 +36,22 @@ describe('sons', () => {
 
 describe('préférences', () => {
   it('sons activés par défaut', () => {
-    const d = { sounds: true, icon: 0 };
+    const d = { sounds: true, icon: 0, achievements: [], text: 'normal' };
     expect(loadPrefs(memory())).toEqual(d);
     expect(loadPrefs(memory('pas du json'))).toEqual(d);
     expect(loadPrefs(memory('null'))).toEqual(d);
-    expect(loadPrefs(memory('{"sounds":"oui","icon":"x"}'))).toEqual(d);
+    expect(
+      loadPrefs(memory('{"sounds":"oui","icon":"x","achievements":3,"text":"géant"}')),
+    ).toEqual(d);
   });
   it('enregistre et relit', () => {
     const s = memory();
     updatePrefs(s, { sounds: false });
-    expect(updatePrefs(s, { icon: ICON_VERSION })).toEqual({ sounds: false, icon: ICON_VERSION });
-    expect(loadPrefs(s)).toEqual({ sounds: false, icon: ICON_VERSION });
+    const want = { sounds: false, icon: ICON_VERSION, achievements: ['first'], text: 'large' };
+    expect(updatePrefs(s, { icon: ICON_VERSION, achievements: ['first'], text: 'large' })).toEqual(
+      want,
+    );
+    expect(loadPrefs(s)).toEqual(want);
   });
   it('stockage bloqué : ne plante pas', () => {
     const s = {

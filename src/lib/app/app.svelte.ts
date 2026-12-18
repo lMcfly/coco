@@ -37,7 +37,12 @@ export type Screen =
   | { name: 'settings' }
   | { name: 'archive' }
   | { name: 'month'; month: MonthKey }
-  | { name: 'recap'; month: MonthKey };
+  | { name: 'recap'; month: MonthKey }
+  | { name: 'revision' }
+  | { name: 'notebook' }
+  | { name: 'stats' }
+  | { name: 'achievements' }
+  | { name: 'bonus' };
 
 const MINUTE_MS = 60_000;
 

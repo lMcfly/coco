@@ -3,8 +3,9 @@
   import { onMount, untrack } from 'svelte';
   import { haptic, ms } from '../lib/ui/motion';
   import { play } from '../lib/ui/sound/sound';
-  import { needsIconUpdate, setQuizBadge } from '../lib/ui/app-icon';
-  import IconUpdateSheet from '../lib/ui/settings/IconUpdateSheet.svelte';
+  import { setQuizBadge } from '../lib/ui/app-icon';
+  import HomeOverlays from '../lib/ui/road/HomeOverlays.svelte';
+  import { isSunday } from '../lib/core/learn';
   import { app } from '../lib/app/app.svelte';
   import { CHOOSE_THEME_URL, QUESTIONS_HOUR, QUESTIONS_MINUTE } from '../lib/app/config';
   import { buildChests, CHEST_COINS_NEEDED, CHEST_EVERY } from '../lib/core/chests';
@@ -42,12 +43,11 @@
     return chest?.status === 'open' && chest.won === CHEST_COINS_NEEDED ? chest.id : null;
   });
 
-  // iPhone : guide « nouvelle icône » proposé une fois (pas pendant une fête).
-  let iconGuide = $state(false);
-  onMount(() => {
-    const t = setTimeout(() => (iconGuide = !party && needsIconUpdate()), ms(900) || 1);
-    return () => clearTimeout(t);
-  });
+  let menuOpen = $state(false);
+  // Dimanche, quiz fait : une question bonus de la semaine (une seule tentative).
+  const bonusOpen = $derived(
+    isSunday(app.today) && app.progress.days[app.today]?.bonus === undefined,
+  );
 
   type TodayState = 'loading' | 'ready' | 'sleeping' | 'late' | 'offline' | 'done';
 
@@ -145,7 +145,7 @@
     title={app.theme ? THEME_NAMES[app.theme] : 'Coco'}
     won={score.won}
     elapsed={score.elapsed}
-    onsettings={() => app.go({ name: 'settings' })}
+    onmenu={() => (menuOpen = true)}
   />
 
   {#if app.loadIssue === 'corrupt'}
@@ -172,6 +172,7 @@
       theme={app.theme}
       markerDate={app.today}
       daysLeft={(c) => repairDaysLeft(c.date, app.today, app.progress.days[c.date])}
+      gems={(c) => app.progress.days[c.date]?.bonus === true}
       {onCoin}
       celebrate={party}
       {openingChest}
@@ -188,6 +189,8 @@
     <div class="speech"><Bubble text={phrase} /></div>
     {#if todayState === 'ready'}
       <Button size="lg" onclick={startToday}>Le quiz du jour</Button>
+    {:else if todayState === 'done' && bonusOpen}
+      <Button size="lg" onclick={() => app.go({ name: 'bonus' })}>💎 Question bonus</Button>
     {:else if todayState === 'done'}
       <Button size="lg" variant="soft" disabled>À demain !</Button>
     {:else}
@@ -196,7 +199,7 @@
   </footer>
 </div>
 
-{#if iconGuide}<IconUpdateSheet onclose={() => (iconGuide = false)} />{/if}
+<HomeOverlays bind:menuOpen party={!!party} />
 
 {#if repairCoin}
   <Sheet onclose={() => (repairCoin = null)}>

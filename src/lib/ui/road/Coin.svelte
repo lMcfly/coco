@@ -12,6 +12,7 @@
     onclick,
     celebrate = false,
     bare = false,
+    gem = false,
   }: {
     coin: Coin;
     daysLeft?: number | null;
@@ -19,6 +20,8 @@
     celebrate?: boolean;
     /** Sans socle (écran de résultat). */
     bare?: boolean;
+    /** Bonus du dimanche réussi : éclat de diamant. */
+    gem?: boolean;
   } = $props();
 
   const uid = $props.id();
@@ -93,6 +96,7 @@
     </g>
   </svg>
   {#if celebrate}<Burst />{/if}
+  {#if gem}<span class="gem" aria-label="Bonus réussi">💎</span>{/if}
   {#if coin.repairable && daysLeft !== null}
     <span class="badge">🔧 {daysLeft === 0 ? 'dernier jour' : `${daysLeft + 1} j`}</span>
   {/if}
@@ -202,6 +206,19 @@
     font-weight: var(--fw-bold);
     white-space: nowrap;
     box-shadow: var(--shadow-sm);
+  }
+  .gem {
+    position: absolute;
+    left: -10px;
+    top: -6px;
+    font-size: 1.15rem;
+    filter: drop-shadow(0 0 6px rgb(120 200 255 / 0.9));
+    animation: twinkle 2.4s ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    50% {
+      transform: scale(1.15) rotate(8deg);
+    }
   }
   .celebrate .token {
     transform-box: fill-box;

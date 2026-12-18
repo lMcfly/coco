@@ -13,11 +13,15 @@ const prefsSchema = z.object({
   sounds: z.boolean().catch(true),
   /** Dernière version d'icône installée ou déjà proposée sur cet appareil. */
   icon: z.number().int().catch(0),
+  /** Succès déjà fêtés sur cet appareil. */
+  achievements: z.array(z.string()).catch([]),
+  /** Taille du texte (Réglages). */
+  text: z.enum(['normal', 'large', 'xlarge']).catch('normal'),
 });
 
 export type Prefs = z.infer<typeof prefsSchema>;
 
-const DEFAULTS: Prefs = { sounds: true, icon: 0 };
+const DEFAULTS: Prefs = { sounds: true, icon: 0, achievements: [], text: 'normal' };
 
 export function loadPrefs(storage: KeyValueStorage): Prefs {
   try {

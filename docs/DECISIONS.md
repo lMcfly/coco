@@ -96,3 +96,8 @@
 ### 2026-12-18 — Préférences hors progression ; défi sans serveur
 - **Choix** : préférence « sons » dans une clé séparée `coco:prefs` (valeur par défaut si illisible) : le format validé de `coco:progress` ne bouge pas.
 - **Défi** : un joueur = un téléphone et zéro serveur → défi façon carte de score partagée par message (image + texte), pas de lien à paramètres (sur iPhone un lien ouvre Safari, dont le stockage est séparé de l'app installée).
+
+### 2026-12-18 — Progression v3 (demande utilisateur : révision, carnet, stats, bonus)
+- **Choix** : ajout facultatif `picks` (index des réponses) et `bonus` par jour ; version 3 + migration identité (une ancienne version de l'app voit « version plus récente » et n'écrase rien).
+- **Succès / taille du texte** : dans `coco:prefs` (préférences de l'appareil), recalculés depuis la progression.
+- **Bonus** : pas de 6e question générée (format des JSON inchangé) : question de la semaine, de préférence ratée.
