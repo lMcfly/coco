@@ -140,3 +140,8 @@
 - **Fond** : collines du décor retirées (aplats aux bords nets, jugés moches) ; ciel en dégradé doux + lueur basse ; neige plus fine et inégale.
 - **Barres du bas** : marge = `max(zone sûre, 12px) + 16px`, côtés 16px : les boutons ronds ne mordent plus sur les coins arrondis et la barre de geste de l'iPhone.
 - **Easter egg** (idée utilisateur, ambiance RPG rétro, rien de copié) : 15 touches d'affilée sur Coco (< 800 ms d'écart) → 3 éclairs rouges à 2 Hz (sous le seuil WCAG de 3 flashs/s, aucun si mouvement réduit), Coco aux orbites noires et à l'œil rouge parle lettre par lettre avec des bips carrés, et finit par « ne refais plus jamais ça ». Logique dans `core/egg.ts` (testée).
+
+### 2026-12-18 — Easter egg plus creepy, thème arcade original, boutons hors des bords
+- **Musique** : l'utilisateur a proposé les notes d'un thème de jeu existant ; refusé (œuvre protégée, règle « rien de copié »). Boucle arcade **originale** à la place (`DREAD_LOOP`, ré mineur, carrés, 160 bpm, basse ré → si♭ → la → sol♯, triton final), jouée seulement si les sons sont activés.
+- **Visuel** : pièce ternie et fendue, orbites qui coulent, œil rouge, sourire cousu, grain d'écran, lignes CRT, lettres « corrompues » pendant l'écriture ; Coco s'approche lentement, puis se jette en avant sur la dernière phrase (les deux yeux s'allument).
+- **Bords** : toute barre du bas (accueil, pages, feuilles, « Suivant » après une réponse) garde `max(zone sûre, 24px)` sous elle ; « Suivant » n'en avait aucune et mordait sur la barre de geste. Écrans de questions calés en bas (`.thumb`) pour avoir les réponses sous le pouce.

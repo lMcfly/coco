@@ -53,3 +53,47 @@ export function comboSound(combo: number): Note[] {
     freq: Math.round(note.freq * 2 ** (lift / 12) * 100) / 100,
   }));
 }
+
+/**
+ * Thème de l'easter egg : boucle arcade originale (ré mineur, ondes carrées, 160 bpm).
+ * La mélodie tourne autour du ré et finit sur un triton tenu ; la basse, en octaves,
+ * descend par demi-tons (ré → si♭ → la → sol♯).
+ */
+const STEP = 60 / 160 / 4; // une double croche
+const square = (semi: number, pos: number, len: number, gain: number): Note =>
+  n(semi, pos * STEP, len * STEP * 0.9, gain, 'square');
+
+// [demi-tons depuis la 440, position, durée] en doubles croches.
+const MELODY = [
+  [-7, 0, 1],
+  [-7, 1, 1],
+  [-4, 2, 2],
+  [-5, 4, 1],
+  [-7, 5, 1],
+  [-8, 6, 2],
+  [-7, 8, 2],
+  [-12, 10, 2],
+  [-11, 12, 1],
+  [-12, 13, 1],
+  [-13, 14, 2],
+  [-4, 16, 1],
+  [-4, 17, 1],
+  [-5, 18, 2],
+  [-7, 20, 2],
+  [-8, 22, 2],
+  [-7, 24, 2],
+  [-5, 26, 1],
+  [-4, 27, 1],
+  [-1, 28, 4],
+] as const;
+// Fondamentale de chaque paire de croches (grave puis octave).
+const BASS_ROOTS = [-31, -31, -31, -31, -35, -35, -36, -37] as const;
+
+export const DREAD_LOOP_LENGTH = 32 * STEP;
+export const DREAD_LOOP: Note[] = [
+  ...MELODY.map(([semi, pos, len]) => square(semi, pos, len, 0.45)),
+  ...BASS_ROOTS.flatMap((root, i) => [
+    square(root, i * 4, 2, 0.6),
+    square(root + 12, i * 4 + 2, 2, 0.4),
+  ]),
+];

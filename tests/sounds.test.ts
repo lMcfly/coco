@@ -83,3 +83,14 @@ describe('préférences', () => {
     expect(updatePrefs(s, { sounds: false }).sounds).toBe(false);
   });
 });
+
+describe('thème de l’easter egg', () => {
+  it('reste dans la boucle, en ondes carrées', async () => {
+    const { DREAD_LOOP, DREAD_LOOP_LENGTH } = await import('../src/lib/core/sounds');
+    expect(DREAD_LOOP.length).toBeGreaterThan(30);
+    for (const note of DREAD_LOOP) {
+      expect(note.wave).toBe('square');
+      expect(note.at + note.dur).toBeLessThanOrEqual(DREAD_LOOP_LENGTH);
+    }
+  });
+});
