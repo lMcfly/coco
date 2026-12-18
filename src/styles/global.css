@@ -15,7 +15,7 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
-  height: 100%;
+  height: var(--app-h, 100%);
   overflow: hidden;
   overscroll-behavior: none;
 }
@@ -39,9 +39,17 @@ body {
     color var(--dur-slow) var(--ease-in-out);
 }
 
+/*
+ * Hauteur de l'app : `--app-h` vaut 100 % ; sur iPhone en app installée, viewport.ts la
+ * remplace par la hauteur RÉELLE de l'écran (iOS calcule parfois la page plus courte que
+ * l'écran : bande noire en bas). Ancré en haut, jamais étiré par le bas.
+ */
 body {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--app-h, 100%);
   overflow: hidden;
 }
 

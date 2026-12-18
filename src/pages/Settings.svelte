@@ -20,6 +20,7 @@
   import RescueCopies from '../lib/ui/settings/RescueCopies.svelte';
   import { listRescueCopies } from '../lib/storage/rescue';
   import { setSoundsEnabled, soundsEnabled } from '../lib/ui/sound/sound';
+  import { screenInfo } from '../lib/ui/viewport';
   import IconUpdateSheet from '../lib/ui/settings/IconUpdateSheet.svelte';
 
   const player = $derived(app.progress.player);
@@ -176,6 +177,7 @@
       </section>
 
       <p class="soft small">Coco · fait maison, sans pub ni compte.</p>
+      <p class="soft small diag">{screenInfo()}</p>
     </main>
   </div>
 </div>
@@ -201,6 +203,10 @@
 {#if iconGuide}<IconUpdateSheet onclose={() => (iconGuide = false)} />{/if}
 
 <style>
+  .diag {
+    opacity: 0.6;
+    font-size: 0.75rem;
+  }
   .page {
     height: 100%;
     display: grid;

@@ -35,3 +35,8 @@
 - **Erreur** : beaucoup de recherches renvoyaient « rien » (même « Panthera leo »).
 - **Cause** : Commons répond HTTP 200 avec l'erreur `cirrussearch-too-busy-error` ; l'app la prenait pour « aucun résultat ».
 - **Règle** : `isSearchBusy` + nouvelles tentatives (`searchCommons`) ; `photo` accepte plusieurs choix « A | B ».
+
+### 2026-12-18 — iPhone installé : page plus courte que l'écran
+- **Symptôme** : affichage mal calé sur iPhone 14 (app installée, barre d'état translucide) ; bande en bas.
+- **Cause probable** : iOS donne à la page la hauteur de l'écran moins la barre d'état.
+- **Règle** : `--app-h` = vraie hauteur d'écran (viewport.ts, iPhone installé seulement), body ancré en haut ; mesures affichées en bas des Réglages pour diagnostiquer à distance.
