@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { toast } from '../lib/ui/toast/toasts.svelte';
   import { app } from '../lib/app/app.svelte';
   import { ENGLISH_LEVEL_NAMES } from '../lib/core/english-test';
   import { ENGLISH_LEVELS } from '../lib/core/themes';
@@ -25,7 +26,6 @@
 
   const player = $derived(app.progress.player);
   let name = $state(app.progress.player?.name ?? '');
-  let message = $state('');
   let importOpen = $state(false);
   let resetOpen = $state(false);
   const hasRescue = listRescueCopies(localStorage).length > 0;
@@ -44,16 +44,17 @@
     const enable = !app.progress.settings.notifications;
     const granted = enable ? await askPermission() : false;
     app.update((p) => setNotifications(p, granted));
-    if (enable && !granted) message = 'Autorisation refusée (réglages du téléphone).';
+    if (enable && !granted)
+      void toast('Autorisation refusée (réglages du téléphone).', { kind: 'error' });
     if (!enable) await unsubscribePush().catch(() => undefined);
   }
 
   async function copyCode() {
     try {
       await navigator.clipboard.writeText(exportBackupCode(app.progress));
-      message = 'Code copié ! Garde-le précieusement (notes, mail à toi-même…).';
+      void toast('Code copié ! Garde-le précieusement.', { kind: 'success', icon: '📋' });
     } catch {
-      message = 'Copie impossible ici : utilise « Télécharger un fichier ».';
+      void toast('Copie impossible ici : utilise « Télécharger un fichier ».', { kind: 'error' });
     }
   }
 
@@ -71,7 +72,7 @@
   function restored() {
     importOpen = false;
     name = app.progress.player?.name ?? '';
-    message = 'Progression restaurée !';
+    void toast('Progression restaurée !', { kind: 'success', icon: '🪙' });
   }
 </script>
 
@@ -79,8 +80,6 @@
   <PageHeader title="Réglages" onback={() => app.go({ name: 'home' })} />
   <div class="scroll">
     <main>
-      {#if message}<p class="toast" role="status">{message}</p>{/if}
-
       <section>
         <h2>Toi</h2>
         <label for="name">Prénom</label>
@@ -263,13 +262,6 @@
   }
   .small {
     text-align: center;
-  }
-  .toast {
-    padding: var(--sp-2) var(--sp-3);
-    border-radius: var(--radius-md);
-    background: var(--c-success-bg);
-    color: var(--c-success);
-    font-weight: var(--fw-bold);
   }
   .reset {
     display: grid;

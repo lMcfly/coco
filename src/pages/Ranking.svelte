@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { toast } from '../lib/ui/toast/toasts.svelte';
   // Classement du mois entre amis : chacun colle le message de défi de l'autre (sans serveur).
   import { app } from '../lib/app/app.svelte';
   import { championOf, rankCardOf, ranking, scoreOf, type RankPeriod } from '../lib/core/ranking';
@@ -10,7 +11,6 @@
   import { addFriendFrom, loadFriends, removeFriend } from '../lib/ui/learn/friends';
 
   let friends = $state(loadFriends());
-  let message = $state('');
   let pasting = $state(false);
   let typed = $state('');
 
@@ -25,14 +25,13 @@
   function add(text: string) {
     const card = addFriendFrom(text);
     if (!card) {
-      message = 'Pas de classement dans ce texte. Colle tout le message de défi de ton ami.';
+      void toast('Pas de classement ici : colle tout le message de défi.', { kind: 'error' });
       return false;
     }
     friends = loadFriends();
-    message =
-      card.month === me.month
-        ? `${card.name} est dans le classement !`
-        : `Le score de ${card.name} date d’un autre mois.`;
+    if (card.month === me.month)
+      void toast(`${card.name} est dans le classement !`, { kind: 'success', icon: '🏆' });
+    else void toast(`Le score de ${card.name} date d’un autre mois.`);
     typed = '';
     pasting = false;
     return true;
@@ -116,7 +115,6 @@
       {:else}
         <Button onclick={paste}>Coller le défi d’un ami</Button>
       {/if}
-      {#if message}<p class="msg" role="status">{message}</p>{/if}
     </main>
   </div>
 </div>
@@ -205,8 +203,7 @@
     white-space: nowrap;
   }
   small,
-  .rule,
-  .msg {
+  .rule {
     color: var(--c-text-soft);
     font-size: var(--fs-sm);
   }
@@ -229,8 +226,7 @@
     text-align: center;
   }
   .alone p,
-  .rule,
-  .msg {
+  .rule {
     margin: 0;
   }
   textarea {

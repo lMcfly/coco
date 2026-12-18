@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { toast } from '../toast/toasts.svelte';
   import { app } from '../../app/app.svelte';
   import { shareText, type ShareInput } from '../../core/share';
   import { encodeRank, rankCardOf } from '../../core/ranking';
@@ -14,7 +15,6 @@
     answers,
   }: { date: string; score: number; total: number; answers: boolean[] } = $props();
 
-  let message = $state('');
   let busy = $state(false);
 
   function input(): ShareInput {
@@ -34,7 +34,6 @@
   async function share() {
     if (busy) return;
     busy = true;
-    message = '';
     const data = input();
     const text = shareText(data);
     try {
@@ -46,10 +45,11 @@
         await navigator.share({ text });
       } else {
         await navigator.clipboard.writeText(text);
-        message = 'Défi copié : colle-le dans un message !';
+        void toast('Défi copié : colle-le dans un message !', { kind: 'success', icon: '📋' });
       }
     } catch (err) {
-      if ((err as Error).name !== 'AbortError') message = 'Partage impossible ici.';
+      if ((err as Error).name !== 'AbortError')
+        void toast('Partage impossible ici.', { kind: 'error' });
     } finally {
       busy = false;
     }
@@ -57,12 +57,3 @@
 </script>
 
 <Button variant="soft" onclick={share} disabled={busy}>Défier un ami 🪙</Button>
-{#if message}<p class="soft" role="status">{message}</p>{/if}
-
-<style>
-  .soft {
-    margin: 0;
-    color: var(--c-text-soft);
-    font-size: var(--fs-sm);
-  }
-</style>
