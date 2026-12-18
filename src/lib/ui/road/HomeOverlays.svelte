@@ -8,6 +8,8 @@
   import { haptic, ms } from '../motion';
   import { toast } from '../toast/toasts.svelte';
   import { install } from '../install.svelte';
+  import { lastWeekSummary, weekLine } from '../../core/week';
+  import { loadPrefs, updatePrefs } from '../../storage/prefs';
   import IconUpdateSheet from '../settings/IconUpdateSheet.svelte';
   import { play } from '../sound/sound';
   import MenuSheet from './MenuSheet.svelte';
@@ -26,6 +28,7 @@
           haptic([20, 50, 20]);
           showMedals(medals);
         } else iconGuide = !party && needsIconUpdate();
+        showWeek();
       },
       party ? 1900 : ms(900) || 1,
     );
@@ -37,6 +40,19 @@
     if (install.available && !party)
       install.suggest(Object.keys(app.progress.days).length, app.today);
   });
+
+  /** Le lundi : bilan de la semaine passée (une fois). */
+  function showWeek() {
+    const week = lastWeekSummary(app.progress.days, app.today);
+    if (!week || loadPrefs(localStorage).weekSeen === week.monday) return;
+    updatePrefs(localStorage, { weekSeen: week.monday });
+    void toast(weekLine(week), {
+      label: 'Ta semaine',
+      icon: '📅',
+      duration: 6000,
+      onclick: () => app.go({ name: 'stats' }),
+    });
+  }
 
   /** Chaque succès arrive dans la pile, un peu après le précédent. */
   function showMedals(ids: string[]) {

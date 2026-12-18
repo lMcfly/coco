@@ -64,6 +64,7 @@ Une étape = idéalement une session.
 -
 
 ## Fait
+- 2026-12-18 — Audit Lighthouse (perf 99, a11y 92 = seul le zoom bloqué volontaire, bonnes pratiques 100, SEO 100) + axe sur tous les écrans : feuilles nommées et focus piégé/restauré, chiffres des pièces lus une fois, contraste « à revoir », zones défilantes au clavier, repère <main> sur la route. Série en danger le soir (19 h), bilan de la semaine le lundi.
 - 2026-12-18 — Feuilles du bas à fermer d'un geste, Coco qui voyage entre les écrans, « Installer Coco » sur Android, messages réseau coupé / revenu.
 - 2026-12-18 — Transitions fluides entre écrans (View Transitions, Safari 18+/Chrome) et notifications empilées (succès, copie, partage, classement, sauvegarde).
 - 2026-12-18 — Classement « Cette semaine / Mois » + champion du mois 👑 (succès), pièces rares scintillantes pour les sans-faute, 5 ambiances de couleur à débloquer avec les succès (Réglages), animation « Tu passes devant Max ! » au résultat ; d'après web.dev : raccourcis d'icône, captures d'installation, squelette de chargement. Idées web.dev restantes : View Transitions entre écrans (Safari 18), @starting-style pour les feuilles, toasts empilés.

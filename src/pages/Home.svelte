@@ -12,7 +12,7 @@
   import { addDays, dayOfMonth, isParisTimeReached, monthOf } from '../lib/core/dates';
   import { canRepair, repairDaysLeft } from '../lib/core/repair';
   import { buildRoad, monthScore, type Coin } from '../lib/core/road';
-  import { computeStreak } from '../lib/core/streak';
+  import { computeStreak, streakWarning } from '../lib/core/streak';
   import { needsNextThemeReminder, THEME_NAMES } from '../lib/core/themes';
   import { fetchQuestions } from '../lib/data/questions';
   import Bubble from '../lib/ui/common/Bubble.svelte';
@@ -121,6 +121,8 @@
     if (todayState === 'late') return 'Les questions sont en route… reviens dans un moment !';
     if (todayState === 'offline') return 'Pas de réseau. Je t’attends ici, bien au chaud.';
     if (todayState === 'loading') return '…';
+    const danger = streakWarning(streak.current, app.now);
+    if (danger) return danger;
     return yesterdayMissed ? pickPhrase('missed', seed) : pickPhrase('today', seed);
   });
 
@@ -168,7 +170,7 @@
     </a>
   {/if}
 
-  <div class="road-area">
+  <main class="road-area">
     <Road
       coins={road}
       {chests}
@@ -185,7 +187,7 @@
         <CocoTap {emotion} theme={app.theme} party={!!party} onpoke={(l) => (pokeLine = l)} />
       {/snippet}
     </Road>
-  </div>
+  </main>
 
   <footer>
     <div class="speech"><Bubble text={pokeLine ?? phrase} /></div>
@@ -206,7 +208,7 @@
 <HomeOverlays bind:menuOpen party={!!party} />
 
 {#if repairCoin}
-  <Sheet onclose={() => (repairCoin = null)}>
+  <Sheet onclose={() => (repairCoin = null)} label="Réparer une pièce">
     <div class="repair">
       <Coco emotion="thinking" theme={app.theme} size={90} />
       <h2>Réparer la pièce du {longDate(repairCoin.date)} ?</h2>

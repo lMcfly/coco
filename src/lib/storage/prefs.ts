@@ -22,6 +22,8 @@ const prefsSchema = z.object({
   skin: z.enum(SKIN_IDS).catch('theme'),
   /** Dernier jour où l'installation a été proposée (Android). */
   installAsked: z.string().catch(''),
+  /** Lundi du dernier bilan de semaine montré. */
+  weekSeen: z.string().catch(''),
   /** Cartes de classement des amis (lues dans leurs messages de défi). */
   friends: z
     .array(
@@ -47,6 +49,7 @@ const DEFAULTS: Prefs = {
   text: 'normal',
   skin: 'theme',
   installAsked: '',
+  weekSeen: '',
   friends: [],
 };
 

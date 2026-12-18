@@ -3,7 +3,14 @@
  * Une réparation rend la pièce gagnée mais ne restaure pas la série.
  * Calcul sur tous les jours enregistrés (la série traverse les mois).
  */
-import { addDays, daysBetween, type DateKey } from './dates';
+import {
+  addDays,
+  daysBetween,
+  isParisTimeReached,
+  minutesUntilParis,
+  waitLabel,
+  type DateKey,
+} from './dates';
 import { isWonRecord, type DayRecord } from './repair';
 
 export interface Streak {
@@ -49,4 +56,11 @@ export function computeStreak(records: Records, today: DateKey): Streak {
     current = 0; // raté aujourd'hui
   else current = runEndingAt(records, addDays(today, -1)); // pas encore joué
   return { current, best: Math.max(current, bestRun(records, today)) };
+}
+
+/** Le soir (19 h à Paris), si une série d'au moins 2 jours n'est pas encore prolongée. */
+export function streakWarning(streak: number, now: Date): string | null {
+  if (streak < 2 || !isParisTimeReached(now, 19)) return null;
+  const left = waitLabel(minutesUntilParis(now, 0));
+  return `Ta série de ${streak} jours est en danger ! Il reste ${left} pour la sauver.`;
 }
