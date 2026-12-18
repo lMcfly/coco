@@ -17,6 +17,7 @@
   import Chest from '../lib/ui/road/Chest.svelte';
   import Coin from '../lib/ui/road/Coin.svelte';
   import CoinTrack from '../lib/ui/quiz/CoinTrack.svelte';
+  import ShareScore from '../lib/ui/share/ShareScore.svelte';
 
   let {
     date,
@@ -124,11 +125,19 @@
       </div>
     {/if}
 
-    <Button size="lg" onclick={backToRoad}>Retour à la route</Button>
+    <div class="actions">
+      <Button size="lg" onclick={backToRoad}>Retour à la route</Button>
+      {#if answers.length}<ShareScore {date} {score} {total} {answers} />{/if}
+    </div>
   </main>
 </div>
 
 <style>
+  .actions {
+    display: grid;
+    gap: var(--sp-2);
+    justify-items: center;
+  }
   main {
     min-height: 100%;
     display: grid;
