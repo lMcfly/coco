@@ -20,6 +20,8 @@ const prefsSchema = z.object({
   text: z.enum(['normal', 'large', 'xlarge']).catch('normal'),
   /** Ambiance de couleur choisie (débloquée par les succès). */
   skin: z.enum(SKIN_IDS).catch('theme'),
+  /** Dernier jour où l'installation a été proposée (Android). */
+  installAsked: z.string().catch(''),
   /** Cartes de classement des amis (lues dans leurs messages de défi). */
   friends: z
     .array(
@@ -44,6 +46,7 @@ const DEFAULTS: Prefs = {
   achievements: [],
   text: 'normal',
   skin: 'theme',
+  installAsked: '',
   friends: [],
 };
 

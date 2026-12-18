@@ -114,3 +114,9 @@
 ### 2026-12-18 — Transitions d'écran et notifications empilées (web.dev)
 - **View Transitions** : `app.go` passe par `navigate()` → `document.startViewTransition(() => flushSync(...))`, glissement avant/arrière selon la profondeur de l'écran. Sans l'API (iOS < 18) ou en mouvement réduit : ancien fondu Svelte, rien ne casse.
 - **Toasts** : une seule pile (`ui/toast`), `<output aria-live>`, 3 visibles max, non bloquante (pointer-events), `view-transition-name` propre pour ne pas glisser avec l'écran. Remplace les messages en ligne (succès, copie, partage, classement, sauvegarde).
+
+### 2026-12-18 — Feuilles à glisser, Coco partagé, installation Android, réseau
+- **Feuilles** : geste vers le bas sur la poignée (bande du haut, `touch-action: none` + capture du pointeur) pour ne pas gêner le défilement du contenu ; Échap ferme aussi.
+- **Coco partagé** : `view-transition-name: coco` sur UN seul Coco par écran (route, quiz, résultat), posé sur un élément à la taille de Coco (sinon déformation).
+- **Installation** : `beforeinstallprompt` gardé ; proposé par notification à un joueur qui revient (≥ 2 jours joués), au plus 1 fois / semaine (`coco:prefs.installAsked`), + bouton dans Réglages.
+- **Réseau** : notification « Le réseau est coupé… » / « Réseau revenu ! » (formulation conseillée par web.dev).

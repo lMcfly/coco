@@ -6,6 +6,8 @@ import { initTextSize } from './lib/ui/text-size';
 import { lockViewport } from './lib/ui/viewport';
 import { syncPush } from './lib/ui/notifications';
 import { app } from './lib/app/app.svelte';
+import { install } from './lib/ui/install.svelte';
+import { watchNetwork } from './lib/ui/network';
 
 const target = document.getElementById('app');
 if (!target) throw new Error('Élément #app introuvable');
@@ -13,6 +15,8 @@ if (!target) throw new Error('Élément #app introuvable');
 lockViewport();
 initTextSize();
 setupPwa();
+install.init();
+watchNetwork();
 
 const root = mount(App, { target });
 syncPush(app.progress.settings.notifications);

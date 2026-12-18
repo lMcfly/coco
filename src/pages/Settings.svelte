@@ -1,5 +1,6 @@
 <script lang="ts">
   import { toast } from '../lib/ui/toast/toasts.svelte';
+  import { install } from '../lib/ui/install.svelte';
   import { app } from '../lib/app/app.svelte';
   import { ENGLISH_LEVEL_NAMES } from '../lib/core/english-test';
   import { ENGLISH_LEVELS } from '../lib/core/themes';
@@ -104,6 +105,13 @@
           {/each}
         </div>
       </section>
+
+      {#if install.available}
+        <section>
+          <h2>Installer Coco</h2>
+          <Button onclick={() => install.prompt()}>📲 Mettre Coco sur l’écran d’accueil</Button>
+        </section>
+      {/if}
 
       <section>
         <h2>Notifications</h2>

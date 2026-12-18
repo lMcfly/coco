@@ -64,6 +64,7 @@ Une étape = idéalement une session.
 -
 
 ## Fait
+- 2026-12-18 — Feuilles du bas à fermer d'un geste, Coco qui voyage entre les écrans, « Installer Coco » sur Android, messages réseau coupé / revenu.
 - 2026-12-18 — Transitions fluides entre écrans (View Transitions, Safari 18+/Chrome) et notifications empilées (succès, copie, partage, classement, sauvegarde).
 - 2026-12-18 — Classement « Cette semaine / Mois » + champion du mois 👑 (succès), pièces rares scintillantes pour les sans-faute, 5 ambiances de couleur à débloquer avec les succès (Réglages), animation « Tu passes devant Max ! » au résultat ; d'après web.dev : raccourcis d'icône, captures d'installation, squelette de chargement. Idées web.dev restantes : View Transitions entre écrans (Safari 18), @starting-style pour les feuilles, toasts empilés.
 - 2026-12-18 — Joker 50/50 (gagné avec les coffres, progression v4), compte à rebours « À demain ! · ⏳ 12 h 05 », Coco réagit quand on le touche sur la route, écran **Classement** (cartes de score dans les messages de défi, collées par l'ami).

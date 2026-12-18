@@ -7,6 +7,7 @@
   import { takeNewAchievements } from '../learn/achievements';
   import { haptic, ms } from '../motion';
   import { toast } from '../toast/toasts.svelte';
+  import { install } from '../install.svelte';
   import IconUpdateSheet from '../settings/IconUpdateSheet.svelte';
   import { play } from '../sound/sound';
   import MenuSheet from './MenuSheet.svelte';
@@ -29,6 +30,12 @@
       party ? 1900 : ms(900) || 1,
     );
     return () => clearTimeout(t);
+  });
+
+  // Android : « Installer Coco », proposé à un joueur qui revient (au plus 1 fois / semaine).
+  $effect(() => {
+    if (install.available && !party)
+      install.suggest(Object.keys(app.progress.days).length, app.today);
   });
 
   /** Chaque succès arrive dans la pile, un peu après le précédent. */
