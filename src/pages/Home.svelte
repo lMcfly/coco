@@ -248,6 +248,7 @@
   }
   .road-area {
     min-height: 0;
+    position: relative;
   }
   .speech {
     display: flex;

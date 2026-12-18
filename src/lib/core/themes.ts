@@ -113,3 +113,14 @@ export function scheduleProblems(data: unknown): string[] {
   }
   return problems;
 }
+
+export type Season = 'winter' | 'spring' | 'summer' | 'autumn';
+
+/** Saison d'un mois (hémisphère nord) : décor de saison léger sur la route. */
+export function seasonOf(month: MonthKey): Season {
+  const m = Number(month.slice(5, 7));
+  if (m === 12 || m <= 2) return 'winter';
+  if (m <= 5) return 'spring';
+  if (m <= 8) return 'summer';
+  return 'autumn';
+}

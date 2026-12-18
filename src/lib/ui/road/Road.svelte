@@ -6,7 +6,11 @@
   import Chest from './Chest.svelte';
   import Coin from './Coin.svelte';
   import Decor from './Decor.svelte';
+  import Season from './Season.svelte';
+  import { seasonOf } from '../../core/themes';
+  import { monthOf } from '../../core/dates';
   import RoadPath from './RoadPath.svelte';
+  import RoadMarker from './RoadMarker.svelte';
   import { DUR, ms } from '../motion';
 
   /**
@@ -95,6 +99,11 @@
   const markerPoint = $derived.by(() => {
     const i = coins.findIndex((c) => c.date === markerDate);
     return i >= 0 ? points[i] : undefined;
+  });
+  // Pièce du jour gagnée : Coco part de la pièce d'hier et marche jusqu'à celle du jour.
+  const walkFrom = $derived.by(() => {
+    const i = coins.findIndex((c) => c.date === markerDate);
+    return celebrate && celebrate === markerDate && i > 0 ? points[i - 1] : undefined;
   });
   /** Coco se pose à côté de sa pièce, du côté où il y a le plus de place. */
   const markerOnLeft = $derived((markerPoint?.x ?? 0) > width / 2);
@@ -186,17 +195,13 @@
     </ol>
 
     {#if markerPoint && marker}
-      <div
-        class="marker"
-        class:left={markerOnLeft}
-        style:left="{markerPoint.x}px"
-        style:top="{markerPoint.y}px"
-      >
+      <RoadMarker point={markerPoint} from={walkFrom} left={markerOnLeft}>
         {@render marker()}
-      </div>
+      </RoadMarker>
     {/if}
   </div>
 </div>
+{#if coins[0]}<Season season={seasonOf(monthOf(coins[0].date))} />{/if}
 
 <style>
   .road {
@@ -266,14 +271,5 @@
   .spot {
     position: absolute;
     translate: -50% -50%;
-  }
-  .marker {
-    position: absolute;
-    translate: 30px -60%;
-    pointer-events: none;
-    z-index: 2;
-  }
-  .marker.left {
-    translate: calc(-100% - 30px) -60%;
   }
 </style>

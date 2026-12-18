@@ -19,7 +19,7 @@
   import RestoreSheet from '../lib/ui/settings/RestoreSheet.svelte';
   import RescueCopies from '../lib/ui/settings/RescueCopies.svelte';
   import { listRescueCopies } from '../lib/storage/rescue';
-  import { setSoundsEnabled, soundsEnabled } from '../lib/ui/sound/sound';
+  import ComfortSettings from '../lib/ui/settings/ComfortSettings.svelte';
   import { screenInfo } from '../lib/ui/viewport';
   import IconUpdateSheet from '../lib/ui/settings/IconUpdateSheet.svelte';
 
@@ -67,11 +67,6 @@
   }
 
   let iconGuide = $state(false);
-  let sounds = $state(soundsEnabled());
-  function toggleSounds() {
-    sounds = !sounds;
-    setSoundsEnabled(sounds);
-  }
 
   function restored() {
     importOpen = false;
@@ -134,13 +129,7 @@
         </section>
       {/if}
 
-      <section>
-        <h2>Sons</h2>
-        <Button variant="soft" onclick={toggleSounds}>
-          {sounds ? 'Couper' : 'Activer'} les sons
-        </Button>
-        <p class="soft">Petits sons doux pendant le quiz (suivent le volume du téléphone).</p>
-      </section>
+      <ComfortSettings />
 
       {#if hasRescue}
         <section>

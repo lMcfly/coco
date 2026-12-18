@@ -138,6 +138,9 @@ Une étape = idéalement une session.
 - Stockage v3 : `picks` (réponses du jour) et `bonus` par jour (migration 2→3 sans conversion).
 - Menu (bouton en haut à droite de la route) : Révision (5 dernières erreurs, hors route), Mon carnet (questions + photos + explications par mois), Statistiques (taux, séries, mois, thèmes), Succès (11 médailles, toast à l'accueil), Mes routes, Réglages.
 - Bonus du dimanche : après le quiz, une question de la semaine (ratée de préférence) ; réussie → 💎 sur la pièce. core/learn, core/stats, core/achievements testés à 100 %.
+- Taille du texte (Normal / Grand / Très grand) dans Réglages : `--text-scale` sur les tokens `--fs-*`.
+- Décor de saison discret sur la route (neige, pétales, lucioles, feuilles ; `seasonOf`), coupé si mouvement réduit.
+- Coco marche de la pièce d'hier à celle du jour quand on gagne (RoadMarker).
 
 ## À faire plus tard
 

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { seasonOf } from '../src/lib/core/themes';
 import { ACHIEVEMENTS, newlyUnlocked, unlockedIds } from '../src/lib/core/achievements';
 import { isSunday, learnedItems, missedItems, pickBonus } from '../src/lib/core/learn';
 import { computeStats } from '../src/lib/core/stats';
@@ -124,5 +125,14 @@ describe('isSunday', () => {
   it('reconnaît le dimanche', () => {
     expect(isSunday('2026-12-20')).toBe(true);
     expect(isSunday('2026-12-19')).toBe(false);
+  });
+});
+
+describe('seasonOf', () => {
+  it('saisons de l’hémisphère nord', () => {
+    expect(['2026-12', '2027-01', '2027-02'].map(seasonOf)).toEqual(['winter', 'winter', 'winter']);
+    expect(['2027-03', '2027-05'].map(seasonOf)).toEqual(['spring', 'spring']);
+    expect(['2027-06', '2027-08'].map(seasonOf)).toEqual(['summer', 'summer']);
+    expect(['2027-09', '2027-11'].map(seasonOf)).toEqual(['autumn', 'autumn']);
   });
 });
