@@ -3,6 +3,7 @@
  * progression ne change pas). Toute valeur illisible revient à sa valeur par défaut.
  */
 import { z } from 'zod';
+import { SKIN_IDS } from '../core/skins';
 import type { KeyValueStorage } from './progress';
 
 export const PREFS_KEY = 'coco:prefs';
@@ -17,6 +18,8 @@ const prefsSchema = z.object({
   achievements: z.array(z.string()).catch([]),
   /** Taille du texte (Réglages). */
   text: z.enum(['normal', 'large', 'xlarge']).catch('normal'),
+  /** Ambiance de couleur choisie (débloquée par les succès). */
+  skin: z.enum(SKIN_IDS).catch('theme'),
   /** Cartes de classement des amis (lues dans leurs messages de défi). */
   friends: z
     .array(
@@ -27,6 +30,7 @@ const prefsSchema = z.object({
         coins: z.number(),
         streak: z.number(),
         at: z.string(),
+        week: z.number().catch(0),
       }),
     )
     .catch([]),
@@ -34,7 +38,14 @@ const prefsSchema = z.object({
 
 export type Prefs = z.infer<typeof prefsSchema>;
 
-const DEFAULTS: Prefs = { sounds: true, icon: 0, achievements: [], text: 'normal', friends: [] };
+const DEFAULTS: Prefs = {
+  sounds: true,
+  icon: 0,
+  achievements: [],
+  text: 'normal',
+  skin: 'theme',
+  friends: [],
+};
 
 export function loadPrefs(storage: KeyValueStorage): Prefs {
   try {

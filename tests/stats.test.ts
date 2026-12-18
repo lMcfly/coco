@@ -53,6 +53,7 @@ describe('succès', () => {
   it('débloqués et nouveaux', () => {
     const s = computeStats(records, schedule, '2026-12-05');
     const ids = unlockedIds(s, { chests: 4 });
+    expect(unlockedIds(s, { chests: 0, champion: 1 })).toContain('champion');
     expect(ids).toEqual(expect.arrayContaining(['first', 'perfect-1', 'chests-4', 'repair']));
     expect(ids).not.toContain('streak-7');
     expect(newlyUnlocked(ids, ['first'])).not.toContain('first');

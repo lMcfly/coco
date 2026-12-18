@@ -2,6 +2,8 @@
 import { app } from '../../app/app.svelte';
 import { newlyUnlocked, unlockedIds } from '../../core/achievements';
 import { computeStats } from '../../core/stats';
+import { championMonths } from '../../core/ranking';
+import { loadFriends } from './friends';
 import { loadPrefs, updatePrefs } from '../../storage/prefs';
 
 export function currentStats() {
@@ -9,7 +11,9 @@ export function currentStats() {
 }
 
 export function extraOf() {
-  return { chests: app.progress.chestsSeen.length };
+  const name = app.progress.player?.name ?? '';
+  const champion = championMonths(name, app.progress.days, loadFriends(), app.today).length;
+  return { chests: app.progress.chestsSeen.length, champion };
 }
 
 /** Succès débloqués pas encore fêtés (et désormais marqués comme fêtés). */

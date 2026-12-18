@@ -19,6 +19,7 @@
   import CoinTrack from '../lib/ui/quiz/CoinTrack.svelte';
   import ShareScore from '../lib/ui/share/ShareScore.svelte';
   import ReviewSheet from '../lib/ui/quiz/ReviewSheet.svelte';
+  import Overtake from '../lib/ui/share/Overtake.svelte';
 
   let {
     date,
@@ -129,6 +130,8 @@
         </p>
       </div>
     {/if}
+
+    {#if revealed && !repair}<Overtake {date} />{/if}
 
     <div class="actions">
       <Button size="lg" onclick={backToRoad}>Retour à la route</Button>

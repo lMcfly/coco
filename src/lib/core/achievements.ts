@@ -12,6 +12,8 @@ export interface Achievement {
 
 export interface AchievementExtra {
   chests: number;
+  /** Mois terminés en tête du classement entre amis. */
+  champion?: number;
 }
 
 const ratio = (value: number, goal: number) => Math.min(value / goal, 1);
@@ -94,6 +96,13 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
     title: 'Centenaire',
     hint: '100 quiz joués',
     progress: (s) => ratio(s.days, 100),
+  },
+  {
+    id: 'champion',
+    icon: '👑',
+    title: 'Champion du mois',
+    hint: 'Finis un mois en tête du classement',
+    progress: (_s, e) => ratio(e.champion ?? 0, 1),
   },
 ];
 

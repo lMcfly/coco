@@ -1,7 +1,8 @@
 <script lang="ts">
   // Classement du mois entre amis : chacun colle le message de défi de l'autre (sans serveur).
   import { app } from '../lib/app/app.svelte';
-  import { rankCardOf, ranking } from '../lib/core/ranking';
+  import { championOf, rankCardOf, ranking, scoreOf, type RankPeriod } from '../lib/core/ranking';
+  import { addMonths, monthOf } from '../lib/core/dates';
   import Button from '../lib/ui/common/Button.svelte';
   import PageHeader from '../lib/ui/common/PageHeader.svelte';
   import Coco from '../lib/ui/coco/Coco.svelte';
@@ -13,8 +14,12 @@
   let pasting = $state(false);
   let typed = $state('');
 
-  const me = $derived(rankCardOf(app.progress.player?.name ?? 'Moi', app.progress.days, app.today));
-  const rows = $derived(ranking(me, friends));
+  let period = $state<RankPeriod>('week');
+  const name = $derived(app.progress.player?.name ?? 'Moi');
+  const me = $derived(rankCardOf(name, app.progress.days, app.today));
+  const rows = $derived(ranking(me, friends, period));
+  const lastMonth = $derived(addMonths(monthOf(app.today), -1));
+  const champion = $derived(championOf(lastMonth, name, app.progress.days, friends));
   const MEDALS = ['🥇', '🥈', '🥉'];
 
   function add(text: string) {
@@ -48,9 +53,22 @@
   <PageHeader title="Classement" onback={() => app.go({ name: 'home' })} />
   <div class="scroll">
     <main>
-      <p class="month">{monthLabel(me.month)}</p>
+      {#if champion}
+        <p class="champ">
+          👑 Champion de {monthLabel(lastMonth, false)} :
+          <strong>{champion.me ? `toi, ${name} !` : champion.card.name}</strong>
+        </p>
+      {/if}
+      <div class="tabs" role="tablist" aria-label="Période">
+        <button role="tab" aria-selected={period === 'week'} onclick={() => (period = 'week')}>
+          Cette semaine
+        </button>
+        <button role="tab" aria-selected={period === 'month'} onclick={() => (period = 'month')}>
+          {monthLabel(me.month, false)}
+        </button>
+      </div>
       <ol>
-        {#each rows as row, i (row.card.name + row.me)}
+        {#each rows as row, i (period + row.card.name + row.me)}
           <li class:me={row.me} style:animation-delay="{i * 60}ms">
             <span class="rank" aria-label="Rang {row.rank}">
               {MEDALS[row.rank - 1] ?? row.rank}
@@ -59,7 +77,7 @@
               <strong>{row.me ? `${row.card.name} (toi)` : row.card.name}</strong>
               <small>🪙 {row.card.coins} · 🔥 {row.card.streak}</small>
             </span>
-            <span class="pts"><strong>{row.card.points}</strong> pts</span>
+            <span class="pts"><strong>{scoreOf(row.card, period)}</strong> pts</span>
             {#if !row.me}
               <button
                 class="del"
@@ -83,7 +101,10 @@
         </div>
       {/if}
 
-      <p class="rule">1 bonne réponse = 1 point. À égalité, les pièces dorées départagent.</p>
+      <p class="rule">
+        1 bonne réponse = 1 point. À égalité, les pièces dorées départagent. Le premier du mois
+        devient champion 👑.
+      </p>
 
       {#if pasting}
         <textarea
@@ -114,10 +135,36 @@
     max-width: 560px;
     margin: 0 auto;
   }
-  .month {
+  .champ {
     margin: 0;
+    padding: var(--sp-3);
+    border-radius: var(--radius-md);
+    background: color-mix(in srgb, var(--coin-gold) 22%, var(--c-surface));
+    text-align: center;
+    animation: rise var(--dur-slow) var(--ease-out) both;
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    padding: 4px;
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--c-text) 7%, transparent);
+  }
+  .tabs button {
+    min-height: 44px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: none;
     color: var(--c-text-soft);
-    text-transform: capitalize;
+    font: inherit;
+    font-weight: var(--fw-bold);
+    transition: background var(--dur-fast);
+  }
+  .tabs button[aria-selected='true'] {
+    background: var(--c-surface);
+    color: var(--c-text);
+    box-shadow: var(--shadow-sm);
   }
   ol {
     list-style: none;

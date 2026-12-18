@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { fromBase64Url, toBase64Url } from '../src/lib/core/b64';
 import {
+  championMonths,
+  championOf,
   encodeRank,
+  mondayOf,
+  overtaken,
   findRank,
   rankCardOf,
   ranking,
@@ -17,6 +21,7 @@ const card = (name: string, points: number, coins = 0, day = '2026-12-18'): Rank
   coins,
   streak: 1,
   at: day,
+  week: points,
 });
 
 describe('rankCardOf', () => {
@@ -34,6 +39,7 @@ describe('rankCardOf', () => {
       coins: 2,
       streak: 1,
       at: '2026-12-18',
+      week: 8,
     });
   });
 });
@@ -58,6 +64,9 @@ describe('encodeRank / findRank', () => {
     expect(bad(['a', '2026-12', -1, 1, 1, '2026-12-18'])).toBeNull();
     expect(bad(['a', '2026-12', 1, 1.5, 1, '2026-12-18'])).toBeNull();
     expect(bad(['a', '2026-12', 1, 1, 99999, '2026-12-18'])).toBeNull();
+    expect(bad(['a', '2026-12', 1, 1, 1, '2026-12-18', 1, 2])).toBeNull();
+    expect(bad(['a', '2026-12', 1, 1, 1, '2026-12-18', -2])).toBeNull();
+    expect(bad(['a', '2026-12', 1, 1, 1, '2026-12-18'])?.week).toBe(0);
   });
   it('b64 garde l’UTF-8', () => {
     expect(fromBase64Url(toBase64Url('é🪙'))).toBe('é🪙');
@@ -70,8 +79,10 @@ describe('upsertFriend', () => {
     f = upsertFriend(f, card('max', 20, 2, '2026-12-12'));
     expect(f).toEqual([card('max', 20, 2, '2026-12-12')]);
     expect(upsertFriend(f, card('Max', 5, 0, '2026-12-01'))).toEqual(f);
-    for (const n of ['a', 'b', 'c', 'd', 'e']) f = upsertFriend(f, card(n, 1));
-    expect(f).toHaveLength(5);
+    for (let n = 0; n < 15; n++) f = upsertFriend(f, card(`a${n}`, 1));
+    expect(f).toHaveLength(12);
+    const nov = { ...card('Max', 3), month: '2026-11', at: '2026-11-30' };
+    expect(upsertFriend([card('Max', 9)], nov)).toHaveLength(2);
   });
 });
 
@@ -89,5 +100,55 @@ describe('ranking', () => {
       ['Moi', 2, true],
       ['B', 2, false],
     ]);
+  });
+});
+
+describe('semaine et champion', () => {
+  it('lundi de la semaine', () => {
+    expect(mondayOf('2026-12-18')).toBe('2026-12-14');
+    expect(mondayOf('2026-12-14')).toBe('2026-12-14');
+    expect(mondayOf('2026-12-20')).toBe('2026-12-14');
+  });
+  it('classement de la semaine : même semaine seulement, points de la semaine', () => {
+    const me = { ...card('Moi', 50), week: 6 };
+    const rows = ranking(
+      me,
+      [
+        { ...card('A', 10), week: 9 },
+        { ...card('B', 99, 0, '2026-12-11'), week: 20 },
+      ],
+      'week',
+    );
+    expect(rows.map((r) => r.card.name)).toEqual(['A', 'Moi']);
+  });
+  it('champion d’un mois passé', () => {
+    const records = { '2026-11-10': { score: 5, playedAt: at } };
+    const nov = (name: string, points: number) => ({
+      ...card(name, points, 0, '2026-11-28'),
+      month: '2026-11',
+    });
+    expect(championOf('2026-11', 'Lou', records, [nov('Max', 3)])?.me).toBe(true);
+    expect(championOf('2026-11', 'Lou', records, [])).toBeNull();
+    expect(championOf('2026-11', 'Lou', records, [nov('Max', 9)])?.card.name).toBe('Max');
+    const friends = [nov('Max', 3), card('Max', 99)];
+    expect(championMonths('Lou', records, friends, '2026-12-18')).toEqual(['2026-11']);
+    expect(championMonths('Lou', records, [nov('Max', 9)], '2026-12-18')).toEqual([]);
+  });
+});
+
+describe('overtaken', () => {
+  it('liste les amis dépassés', () => {
+    const friends = [card('A', 40), card('B', 33), card('C', 10)];
+    const before = ranking(card('Moi', 30), friends);
+    const after = ranking(card('Moi', 35), friends);
+    expect(overtaken(before, after)).toEqual(['B']);
+    expect(overtaken(after, after)).toEqual([]);
+    expect(overtaken([], [])).toEqual([]);
+    expect(
+      overtaken(
+        before,
+        after.filter((r) => r.me),
+      ),
+    ).toEqual([]);
   });
 });
