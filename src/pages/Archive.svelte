@@ -17,7 +17,7 @@
 </script>
 
 <div class="page">
-  <PageHeader title="Mes routes" onback={() => app.go({ name: 'settings' })} />
+  <PageHeader title="Mes routes" onback={() => app.go({ name: 'home' })} />
   <div class="scroll">
     <main>
       {#if months.length === 0}

@@ -5,7 +5,7 @@
 </script>
 
 <header>
-  <Button variant="ghost" label="Retour" onclick={onback}>
+  <Button variant="ghost" label="Retour" back onclick={onback}>
     <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
       <path
         d="M15 5l-7 7 7 7"

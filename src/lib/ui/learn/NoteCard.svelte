@@ -1,5 +1,8 @@
 <script lang="ts">
-  // Fiche du carnet : photo (chargée quand la fiche arrive à l'écran), question, réponse, savoir.
+  // Fiche du carnet, compacte : photo (chargée à l'arrivée à l'écran), question, réponse ;
+  // l'explication s'ouvre au toucher (moins de défilement).
+  import { slide } from 'svelte/transition';
+  import { DUR, ms } from '../motion';
   import { onMount } from 'svelte';
   import type { LearnItem } from '../../core/learn';
   import { thumbAt } from '../../core/illustration';
@@ -10,6 +13,7 @@
 
   let el: HTMLElement;
   let src = $state<string | null>(null);
+  let open = $state(false);
 
   onMount(() => {
     const q = item.question;
@@ -28,26 +32,28 @@
   });
 </script>
 
-<article bind:this={el} class:missed={item.ok === false}>
-  <div class="photo">
-    {#if src}<img {src} alt="" loading="lazy" decoding="async" />{/if}
-  </div>
-  <div class="text">
-    <p class="q">{item.question.question}</p>
-    <p class="a">
-      ✓ {item.question.choices[item.question.answer]}
-      {#if item.ok === false}<span class="tag">à revoir</span>{/if}
-    </p>
-    <p class="e">{item.question.explanation}</p>
-  </div>
+<article bind:this={el} class:missed={item.ok === false} class:open>
+  <button class="head" aria-expanded={open} onclick={() => (open = !open)}>
+    <span class="photo">
+      {#if src}<img {src} alt="" loading="lazy" decoding="async" />{/if}
+    </span>
+    <span class="text">
+      <span class="q">{item.question.question}</span>
+      <span class="a">
+        ✓ {item.question.choices[item.question.answer]}
+        {#if item.ok === false}<span class="tag">à revoir</span>{/if}
+      </span>
+    </span>
+    <span class="chev" aria-hidden="true">›</span>
+  </button>
+  {#if open}
+    <p class="e" transition:slide={{ duration: ms(DUR.base) }}>{item.question.explanation}</p>
+  {/if}
 </article>
 
 <style>
   article {
-    display: grid;
-    grid-template-columns: 84px 1fr;
-    gap: var(--sp-3);
-    padding: var(--sp-3);
+    padding: var(--sp-2) var(--sp-3);
     border-radius: var(--radius-md);
     background: var(--c-surface);
     box-shadow: var(--shadow-sm);
@@ -56,9 +62,35 @@
   article.missed {
     border-left-color: var(--c-error);
   }
+  .head {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 52px 1fr auto;
+    align-items: center;
+    gap: var(--sp-3);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+  }
+  .text {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+  .chev {
+    color: var(--c-text-soft);
+    font-size: 1.4rem;
+    transition: rotate var(--dur-base) var(--ease-out);
+  }
+  .open .chev {
+    rotate: 90deg;
+  }
   .photo {
-    width: 84px;
-    height: 84px;
+    width: 52px;
+    height: 52px;
     border-radius: var(--radius-sm, 10px);
     overflow: hidden;
     background: color-mix(in srgb, var(--c-text) 6%, transparent);
@@ -82,7 +114,6 @@
     font-size: var(--fs-sm);
   }
   .a {
-    margin-top: var(--sp-1);
     font-weight: var(--fw-bold);
     color: var(--c-accent);
   }
@@ -96,7 +127,7 @@
     vertical-align: middle;
   }
   .e {
-    margin-top: var(--sp-1);
+    margin: var(--sp-2) 0 var(--sp-1);
     font-size: var(--fs-sm);
     color: var(--c-text-soft);
   }

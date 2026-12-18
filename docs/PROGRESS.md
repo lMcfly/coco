@@ -64,6 +64,7 @@ Une étape = idéalement une session.
 -
 
 ## Fait
+- 2026-12-18 — Menu redessiné (en-tête + liste avec infos), route qui ne saute plus au retour, glisser depuis le bord gauche pour revenir, écrans plus compacts (succès 3 colonnes, carnet repliable, Réglages en onglets).
 - 2026-12-18 — Audit Lighthouse (perf 99, a11y 92 = seul le zoom bloqué volontaire, bonnes pratiques 100, SEO 100) + axe sur tous les écrans : feuilles nommées et focus piégé/restauré, chiffres des pièces lus une fois, contraste « à revoir », zones défilantes au clavier, repère <main> sur la route. Série en danger le soir (19 h), bilan de la semaine le lundi.
 - 2026-12-18 — Feuilles du bas à fermer d'un geste, Coco qui voyage entre les écrans, « Installer Coco » sur Android, messages réseau coupé / revenu.
 - 2026-12-18 — Transitions fluides entre écrans (View Transitions, Safari 18+/Chrome) et notifications empilées (succès, copie, partage, classement, sauvegarde).

@@ -28,6 +28,12 @@
   const player = $derived(app.progress.player);
   let name = $state(app.progress.player?.name ?? '');
   let importOpen = $state(false);
+  const TABS = [
+    { id: 'profil', label: 'Profil' },
+    { id: 'apparence', label: 'Apparence' },
+    { id: 'sauvegarde', label: 'Sauvegarde' },
+  ] as const;
+  let tab = $state<(typeof TABS)[number]['id']>('profil');
   let resetOpen = $state(false);
   const hasRescue = listRescueCopies(localStorage).length > 0;
 
@@ -81,99 +87,104 @@
   <PageHeader title="Réglages" onback={() => app.go({ name: 'home' })} />
   <div class="scroll">
     <main>
-      <section>
-        <h2>Toi</h2>
-        <label for="name">Prénom</label>
-        <input
-          id="name"
-          bind:value={name}
-          maxlength={NAME_MAX_LENGTH}
-          oninput={saveName}
-          onblur={saveName}
-          enterkeyhint="done"
-        />
-        <p class="label">Niveau d’anglais</p>
-        <div class="segmented" role="radiogroup" aria-label="Niveau d’anglais">
-          {#each ENGLISH_LEVELS as level (level)}
-            <button
-              role="radio"
-              aria-checked={player?.englishLevel === level}
-              onclick={() => setLevel(level)}
-            >
-              {ENGLISH_LEVEL_NAMES[level]}
-            </button>
-          {/each}
-        </div>
-      </section>
+      <div class="segmented tabs" role="tablist" aria-label="Rubriques">
+        {#each TABS as t (t.id)}
+          <button role="tab" aria-selected={tab === t.id} onclick={() => (tab = t.id)}>
+            {t.label}
+          </button>
+        {/each}
+      </div>
 
-      {#if install.available}
+      {#if tab === 'profil'}
         <section>
-          <h2>Installer Coco</h2>
-          <Button onclick={() => install.prompt()}>📲 Mettre Coco sur l’écran d’accueil</Button>
+          <h2>Toi</h2>
+          <label for="name">Prénom</label>
+          <input
+            id="name"
+            bind:value={name}
+            maxlength={NAME_MAX_LENGTH}
+            oninput={saveName}
+            onblur={saveName}
+            enterkeyhint="done"
+          />
+          <p class="label">Niveau d’anglais</p>
+          <div class="segmented" role="radiogroup" aria-label="Niveau d’anglais">
+            {#each ENGLISH_LEVELS as level (level)}
+              <button
+                role="radio"
+                aria-checked={player?.englishLevel === level}
+                onclick={() => setLevel(level)}
+              >
+                {ENGLISH_LEVEL_NAMES[level]}
+              </button>
+            {/each}
+          </div>
         </section>
-      {/if}
 
-      <section>
-        <h2>Notifications</h2>
-        {#if isIos() && !isInstalled()}
-          <IosInstallTip />
-        {:else if canNotify()}
-          <Button variant="soft" onclick={toggleNotifications}>
-            {app.progress.settings.notifications ? 'Désactiver' : 'Activer'} les notifications
-          </Button>
-          {#if app.progress.settings.notifications}<PushCode />{/if}
-        {:else}
-          <p class="soft">Ce navigateur ne gère pas les notifications.</p>
+        {#if install.available}
+          <section>
+            <h2>Installer Coco</h2>
+            <Button onclick={() => install.prompt()}>📲 Mettre Coco sur l’écran d’accueil</Button>
+          </section>
         {/if}
-      </section>
 
-      {#if isIos() && isInstalled()}
         <section>
-          <h2>Icône de l’app</h2>
-          <Button variant="soft" onclick={() => (iconGuide = true)}>
-            Mettre la nouvelle icône
+          <h2>Notifications</h2>
+          {#if isIos() && !isInstalled()}
+            <IosInstallTip />
+          {:else if canNotify()}
+            <Button variant="soft" onclick={toggleNotifications}>
+              {app.progress.settings.notifications ? 'Désactiver' : 'Activer'} les notifications
+            </Button>
+            {#if app.progress.settings.notifications}<PushCode />{/if}
+          {:else}
+            <p class="soft">Ce navigateur ne gère pas les notifications.</p>
+          {/if}
+        </section>
+
+        {#if isIos() && isInstalled()}
+          <section>
+            <h2>Icône de l’app</h2>
+            <Button variant="soft" onclick={() => (iconGuide = true)}>
+              Mettre la nouvelle icône
+            </Button>
+          </section>
+        {/if}
+      {:else if tab === 'apparence'}
+        <ComfortSettings />
+      {:else}
+        {#if hasRescue}
+          <section>
+            <h2>Copies de secours</h2>
+            <RescueCopies ondone={() => (name = app.progress.player?.name ?? name)} />
+          </section>
+        {/if}
+
+        <section>
+          <h2>Sauvegarder ma progression</h2>
+          <p class="soft">
+            Ta progression vit sur ce téléphone. Sauvegarde-la pour la retrouver sur un autre.
+          </p>
+          <Button variant="soft" onclick={copyCode}>Copier mon code de sauvegarde</Button>
+          <Button variant="soft" onclick={downloadFile}>Télécharger un fichier</Button>
+          <Button variant="ghost" onclick={() => (importOpen = true)}>
+            Restaurer une sauvegarde
           </Button>
         </section>
-      {/if}
 
-      <ComfortSettings />
-
-      {#if hasRescue}
         <section>
-          <h2>Copies de secours</h2>
-          <RescueCopies ondone={() => (name = app.progress.player?.name ?? name)} />
+          <h2>Supprimer ma progression</h2>
+          <p class="soft">
+            Efface tout sur ce téléphone (pièces, séries, coffres, copies de secours).
+          </p>
+          <Button variant="ghost" onclick={() => (resetOpen = true)}>
+            Supprimer ma progression
+          </Button>
         </section>
+
+        <p class="soft small">Coco · fait maison, sans pub ni compte.</p>
+        <p class="soft small diag">{screenInfo()}</p>
       {/if}
-
-      <section>
-        <h2>Sauvegarder ma progression</h2>
-        <p class="soft">
-          Ta progression vit sur ce téléphone. Sauvegarde-la pour la retrouver sur un autre.
-        </p>
-        <Button variant="soft" onclick={copyCode}>Copier mon code de sauvegarde</Button>
-        <Button variant="soft" onclick={downloadFile}>Télécharger un fichier</Button>
-        <Button variant="ghost" onclick={() => (importOpen = true)}>
-          Restaurer une sauvegarde
-        </Button>
-      </section>
-
-      <section>
-        <h2>Mes routes</h2>
-        <Button variant="soft" onclick={() => app.go({ name: 'archive' })}>
-          Voir mes anciens mois
-        </Button>
-      </section>
-
-      <section>
-        <h2>Supprimer ma progression</h2>
-        <p class="soft">
-          Efface tout sur ce téléphone (pièces, séries, coffres, copies de secours).
-        </p>
-        <Button variant="ghost" onclick={() => (resetOpen = true)}>Supprimer ma progression</Button>
-      </section>
-
-      <p class="soft small">Coco · fait maison, sans pub ni compte.</p>
-      <p class="soft small diag">{screenInfo()}</p>
     </main>
   </div>
 </div>
@@ -260,6 +271,15 @@
     font-size: var(--fs-sm);
     transition: background var(--dur-base);
   }
+  .tabs {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+  .tabs button {
+    min-height: 40px;
+  }
+  .tabs button[aria-selected='true'],
   .segmented button[aria-checked='true'] {
     background: var(--c-accent);
     color: var(--c-accent-text);

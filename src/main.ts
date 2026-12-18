@@ -8,6 +8,7 @@ import { syncPush } from './lib/ui/notifications';
 import { app } from './lib/app/app.svelte';
 import { install } from './lib/ui/install.svelte';
 import { watchNetwork } from './lib/ui/network';
+import { initSwipeBack } from './lib/ui/swipe-back';
 
 const target = document.getElementById('app');
 if (!target) throw new Error('Élément #app introuvable');
@@ -17,6 +18,7 @@ initTextSize();
 setupPwa();
 install.init();
 watchNetwork();
+initSwipeBack();
 
 const root = mount(App, { target });
 syncPush(app.progress.settings.notifications);

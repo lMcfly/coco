@@ -57,14 +57,15 @@
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--sp-3);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-2);
   }
   li {
     display: grid;
     justify-items: center;
-    gap: var(--sp-2);
-    padding: var(--sp-3);
+    align-content: start;
+    gap: var(--sp-1);
+    padding: var(--sp-2) var(--sp-1);
     border-radius: var(--radius-md);
     background: var(--c-surface);
     box-shadow: var(--shadow-sm);
@@ -72,12 +73,12 @@
     animation: rise var(--dur-slow) var(--ease-out) both;
   }
   .medal {
-    width: 64px;
-    height: 64px;
+    width: 48px;
+    height: 48px;
     display: grid;
     place-items: center;
     border-radius: 50%;
-    font-size: 2rem;
+    font-size: 1.5rem;
     background: color-mix(in srgb, var(--c-text) 8%, transparent);
     filter: grayscale(1);
     opacity: 0.45;
@@ -95,8 +96,14 @@
     gap: 2px;
     width: 100%;
   }
+  .text strong {
+    font-size: var(--fs-sm);
+    line-height: 1.15;
+  }
   small {
     color: var(--c-text-soft);
+    font-size: var(--fs-xs);
+    line-height: 1.2;
   }
   .track {
     margin-top: var(--sp-1);

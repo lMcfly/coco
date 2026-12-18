@@ -9,6 +9,7 @@
     onclick,
     children,
     label,
+    back = false,
   }: {
     variant?: 'primary' | 'ghost' | 'soft';
     size?: 'md' | 'lg';
@@ -16,6 +17,8 @@
     onclick?: () => void;
     children: Snippet;
     label?: string;
+    /** Bouton « Retour » de l'écran (cible du glissement depuis le bord gauche). */
+    back?: boolean;
   } = $props();
 
   function press() {
@@ -24,7 +27,13 @@
   }
 </script>
 
-<button class="{variant} {size}" {disabled} onclick={press} aria-label={label}>
+<button
+  class="{variant} {size}"
+  {disabled}
+  onclick={press}
+  aria-label={label}
+  data-back={back ? '' : undefined}
+>
   {@render children()}
 </button>
 

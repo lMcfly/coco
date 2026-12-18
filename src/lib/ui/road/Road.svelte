@@ -1,3 +1,8 @@
+<script module lang="ts">
+  /** Position de la route par mois, le temps de la visite (retour sans saut). */
+  const remembered = new Map<string, number>();
+</script>
+
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import type { Chest as ChestData } from '../../core/chests';
@@ -123,13 +128,17 @@
   }
 
   // À l'arrivée sur la route : on part un peu plus bas et on remonte en douceur
-  // jusqu'à la pièce du jour (instantané si mouvement réduit). Une seule fois.
+  // jusqu'à la pièce du jour (instantané si mouvement réduit). En revenant d'un autre
+  // écran, la route reprend exactement là où on l'avait laissée (pas de saut).
   let arrived = false;
+  const roadKey = $derived(coins[0]?.date.slice(0, 7) ?? '');
   $effect(() => {
     const el = scroller;
     const target = markerPoint ?? points[0];
     if (!el || !target || arrived) return;
     arrived = true;
+    const saved = remembered.get(roadKey);
+    if (saved !== undefined && !celebrate) return el.scrollTo({ top: saved, behavior: 'instant' });
     const top = target.y - el.clientHeight * 0.55;
     const glide = ms(DUR.slow) > 0;
     el.scrollTo({ top: glide ? top + 320 : top, behavior: 'instant' });
@@ -139,7 +148,10 @@
   let frame = 0;
   function onScroll() {
     cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(() => (scroll = scroller?.scrollTop ?? 0));
+    frame = requestAnimationFrame(() => {
+      scroll = scroller?.scrollTop ?? 0;
+      if (arrived) remembered.set(roadKey, scroll);
+    });
   }
 </script>
 
