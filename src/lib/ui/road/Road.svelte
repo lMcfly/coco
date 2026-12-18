@@ -25,6 +25,7 @@
     marker,
     daysLeft,
     gems,
+    shinies,
     onCoin,
     celebrate = null,
     openingChest = null,
@@ -36,6 +37,7 @@
     marker?: Snippet;
     daysLeft?: (coin: CoinData) => number | null;
     gems?: (coin: CoinData) => boolean;
+    shinies?: (coin: CoinData) => boolean;
     onCoin?: (coin: CoinData) => void;
     /** Pièce qui vient d'être gagnée : pirouette + éclats. */
     celebrate?: string | null;
@@ -187,6 +189,7 @@
             {coin}
             daysLeft={daysLeft?.(coin) ?? null}
             gem={gems?.(coin) ?? false}
+            shiny={shinies?.(coin) ?? false}
             onclick={onCoin}
             celebrate={coin.date === celebrate}
           />

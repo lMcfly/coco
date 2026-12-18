@@ -5,6 +5,7 @@
   import Burst from './Burst.svelte';
   import { coinLabel, metalOf, PALETTE } from './coin-look';
   import Pedestal from './Pedestal.svelte';
+  import Sparkles from './Sparkles.svelte';
 
   let {
     coin,
@@ -13,6 +14,7 @@
     celebrate = false,
     bare = false,
     gem = false,
+    shiny = false,
   }: {
     coin: Coin;
     daysLeft?: number | null;
@@ -22,6 +24,8 @@
     bare?: boolean;
     /** Bonus du dimanche réussi : éclat de diamant. */
     gem?: boolean;
+    /** Sans-faute (5/5) : pièce rare qui scintille. */
+    shiny?: boolean;
   } = $props();
 
   const uid = $props.id();
@@ -45,7 +49,7 @@
   class:tappable
   class:celebrate
   class:bare
-  aria-label={label}
+  aria-label={shiny ? `${label}, sans-faute` : label}
   aria-disabled={!tappable}
   onclick={press}
 >
@@ -96,6 +100,7 @@
     </g>
   </svg>
   {#if celebrate}<Burst />{/if}
+  {#if shiny}<Sparkles />{/if}
   {#if gem}<span class="gem" aria-label="Bonus réussi">💎</span>{/if}
   {#if coin.repairable && daysLeft !== null}
     <span class="badge">🔧 {daysLeft === 0 ? 'dernier jour' : `${daysLeft + 1} j`}</span>
@@ -105,6 +110,7 @@
 <style>
   .coin {
     position: relative;
+    isolation: isolate;
     width: 78px;
     height: 88px;
     padding: 0;

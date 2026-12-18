@@ -176,6 +176,7 @@
       markerDate={app.today}
       daysLeft={(c) => repairDaysLeft(c.date, app.today, app.progress.days[c.date])}
       gems={(c) => app.progress.days[c.date]?.bonus === true}
+      shinies={(c) => app.progress.days[c.date]?.score === 5}
       {onCoin}
       celebrate={party}
       {openingChest}
