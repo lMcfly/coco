@@ -53,7 +53,7 @@
       <small>{score > best && best > 0 ? 'record battu !' : `record ${best}`}</small>
     </span>
   </header>
-  <div class="scroll body">
+  <div class="scroll body thumb">
     {#if current}
       <div class="peek" aria-hidden="true">
         <span class="vt-coco"><Coco emotion="thinking" theme={app.theme} size={64} /></span>
@@ -124,7 +124,6 @@
   }
   .body {
     position: relative;
-    padding: var(--sp-3) var(--sp-4) var(--sp-5);
   }
   .peek {
     display: grid;

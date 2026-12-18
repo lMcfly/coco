@@ -144,12 +144,7 @@
     {/if}
   </header>
 
-  <svg class="ground" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
-    <path class="g1" d="M0 120 V60 Q90 20 190 50 T400 40 V120 Z" />
-    <path class="g2" d="M0 120 V86 Q120 56 240 80 T400 74 V120 Z" />
-  </svg>
-
-  <div class="scroll body">
+  <div class="scroll body thumb">
     {#if error}
       <div class="center">
         <Coco emotion="sad" theme={app.theme} size={120} />
@@ -213,21 +208,13 @@
     display: grid;
     grid-template-rows: auto 1fr;
   }
-  .ground {
-    position: absolute;
-    inset: auto 0 0;
-    width: 100%;
-    height: 22%;
-    pointer-events: none;
-  }
-  .g1 {
-    fill: color-mix(in srgb, var(--c-decor) 14%, var(--c-bg));
-  }
-  .g2 {
-    fill: color-mix(in srgb, var(--c-decor) 24%, var(--c-bg));
-  }
   .body {
     position: relative;
+    background: radial-gradient(
+      140% 50% at 50% 110%,
+      color-mix(in srgb, var(--c-decor) 18%, transparent),
+      transparent 70%
+    );
   }
   .combo {
     min-width: 56px;
@@ -257,9 +244,6 @@
     align-items: center;
     gap: var(--sp-2);
     padding: var(--sp-2) var(--sp-4) var(--sp-2) var(--sp-1);
-  }
-  .body {
-    padding: var(--sp-3) var(--sp-4) var(--sp-5);
   }
   .center {
     height: 100%;

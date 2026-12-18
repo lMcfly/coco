@@ -220,3 +220,19 @@ html[data-nav='back']::view-transition-new(root) {
 .scroll:focus:not(:focus-visible) {
   outline: none;
 }
+
+/*
+ * Écrans de questions : contenu calé en bas (réponses sous le pouce), le haut reste
+ * joignable en défilant (marge auto, pas de justify-content qui couperait le haut).
+ */
+.thumb {
+  display: flex;
+  flex-direction: column;
+  padding: var(--sp-3) var(--sp-4) calc(max(var(--safe-b), 24px) + var(--sp-2));
+}
+.thumb > :first-child {
+  margin-top: auto;
+}
+.thumb::after {
+  display: none;
+}

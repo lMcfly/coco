@@ -72,7 +72,7 @@
       />
     {/if}
   </header>
-  <div class="scroll body">
+  <div class="scroll body thumb">
     {#if current}
       <div class="peek" aria-hidden="true">
         <Coco emotion="thinking" theme={app.theme} size={64} />
@@ -115,7 +115,6 @@
   }
   .body {
     position: relative;
-    padding: var(--sp-3) var(--sp-4) var(--sp-5);
   }
   .peek {
     display: grid;
