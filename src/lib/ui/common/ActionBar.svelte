@@ -34,7 +34,7 @@
     grid-template-columns: 56px minmax(0, 1fr);
     align-items: center;
     gap: var(--sp-2);
-    padding: var(--sp-2) var(--sp-3) calc(var(--sp-3) + var(--safe-b));
+    padding: var(--sp-2) var(--sp-4) calc(max(var(--safe-b), 12px) + var(--sp-4));
     background: linear-gradient(transparent, var(--c-bg) 30%);
     margin-top: calc(-1 * var(--sp-4));
     position: relative;

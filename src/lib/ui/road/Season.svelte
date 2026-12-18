@@ -64,9 +64,14 @@
     width: 100%;
     height: 100%;
   }
+  /* Neige fine et inégale : des flocons, pas des pastilles. */
+  .winter .p {
+    width: calc(6px * var(--s));
+    height: calc(6px * var(--s));
+  }
   .winter svg {
-    fill: rgb(255 255 255 / 0.85);
-    filter: drop-shadow(0 0 2px rgb(255 255 255 / 0.6));
+    fill: #fff;
+    opacity: calc(var(--s) * 0.6);
   }
   .spring svg {
     fill: #f8b4c8;

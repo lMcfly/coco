@@ -97,9 +97,9 @@
       transparent 62%
     ),
     radial-gradient(
-      90% 45% at 110% 105%,
-      color-mix(in srgb, var(--c-accent) 16%, transparent),
-      transparent 60%
+      140% 60% at 50% 115%,
+      color-mix(in srgb, var(--c-decor) 14%, transparent),
+      transparent 70%
     ),
     linear-gradient(180deg, color-mix(in srgb, var(--c-bg) 92%, #fff), var(--c-bg));
 

@@ -159,7 +159,7 @@
 
 <div class="scroll road" bind:this={scroller} bind:clientWidth={width} onscroll={onScroll}>
   <div class="track" style:height="{height}px">
-    {#if theme}<Decor {theme} {height} {scroll} spots={decorSpots} />{/if}
+    {#if theme}<Decor {theme} spots={decorSpots} />{/if}
 
     <RoadPath d={roadPath} lit={litPath} {sparks} {width} {height} />
 
