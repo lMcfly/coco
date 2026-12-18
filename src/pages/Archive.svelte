@@ -3,6 +3,7 @@
   import { archivedMonths } from '../lib/core/archive';
   import { buildRoad, monthScore } from '../lib/core/road';
   import { THEME_NAMES } from '../lib/core/themes';
+  import ActionBar from '../lib/ui/common/ActionBar.svelte';
   import PageHeader from '../lib/ui/common/PageHeader.svelte';
   import Coco from '../lib/ui/coco/Coco.svelte';
   import { monthLabel } from '../lib/ui/format';
@@ -17,7 +18,7 @@
 </script>
 
 <div class="page">
-  <PageHeader title="Mes routes" onback={() => app.go({ name: 'home' })} />
+  <PageHeader title="Mes routes" />
   <div class="scroll">
     <main>
       {#if months.length === 0}
@@ -40,13 +41,14 @@
       {/if}
     </main>
   </div>
+  <ActionBar onback={() => app.go({ name: 'home' })} />
 </div>
 
 <style>
   .page {
     height: 100%;
     display: grid;
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto 1fr auto;
   }
   main {
     padding: 0 var(--sp-4) var(--sp-6);

@@ -7,6 +7,7 @@
   import { exportBackupCode, exportBackupJson } from '../lib/storage/backup';
   import { NAME_MAX_LENGTH, setNotifications, setPlayer } from '../lib/storage/progress';
   import Button from '../lib/ui/common/Button.svelte';
+  import ActionBar from '../lib/ui/common/ActionBar.svelte';
   import PageHeader from '../lib/ui/common/PageHeader.svelte';
   import {
     askPermission,
@@ -30,7 +31,7 @@
   let importOpen = $state(false);
   const TABS = [
     { id: 'profil', label: 'Profil' },
-    { id: 'apparence', label: 'Apparence' },
+    { id: 'apparence', label: 'Style' },
     { id: 'sauvegarde', label: 'Sauvegarde' },
   ] as const;
   let tab = $state<(typeof TABS)[number]['id']>('profil');
@@ -84,17 +85,9 @@
 </script>
 
 <div class="page">
-  <PageHeader title="Réglages" onback={() => app.go({ name: 'home' })} />
+  <PageHeader title="Réglages" />
   <div class="scroll">
     <main>
-      <div class="segmented tabs" role="tablist" aria-label="Rubriques">
-        {#each TABS as t (t.id)}
-          <button role="tab" aria-selected={tab === t.id} onclick={() => (tab = t.id)}>
-            {t.label}
-          </button>
-        {/each}
-      </div>
-
       {#if tab === 'profil'}
         <section>
           <h2>Toi</h2>
@@ -187,6 +180,15 @@
       {/if}
     </main>
   </div>
+  <ActionBar onback={() => app.go({ name: 'home' })}>
+    <div class="segmented tabs" role="tablist" aria-label="Rubriques">
+      {#each TABS as t (t.id)}
+        <button role="tab" aria-selected={tab === t.id} onclick={() => (tab = t.id)}>
+          {t.label}
+        </button>
+      {/each}
+    </div>
+  </ActionBar>
 </div>
 
 {#if importOpen}
@@ -217,7 +219,7 @@
   .page {
     height: 100%;
     display: grid;
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto 1fr auto;
   }
   main {
     display: grid;
@@ -272,12 +274,12 @@
     transition: background var(--dur-base);
   }
   .tabs {
-    position: sticky;
-    top: 0;
-    z-index: 2;
+    background: var(--c-surface);
+    box-shadow: 0 0 0 1px var(--c-hairline);
   }
   .tabs button {
-    min-height: 40px;
+    min-height: 48px;
+    padding-inline: 2px;
   }
   .tabs button[aria-selected='true'],
   .segmented button[aria-checked='true'] {

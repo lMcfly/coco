@@ -5,6 +5,7 @@
   import { championOf, rankCardOf, ranking, scoreOf, type RankPeriod } from '../lib/core/ranking';
   import { addMonths, monthOf } from '../lib/core/dates';
   import Button from '../lib/ui/common/Button.svelte';
+  import ActionBar from '../lib/ui/common/ActionBar.svelte';
   import PageHeader from '../lib/ui/common/PageHeader.svelte';
   import Coco from '../lib/ui/coco/Coco.svelte';
   import { monthLabel } from '../lib/ui/format';
@@ -49,7 +50,7 @@
 </script>
 
 <div class="page">
-  <PageHeader title="Classement" onback={() => app.go({ name: 'home' })} />
+  <PageHeader title="Classement" />
   <div class="scroll">
     <main>
       {#if champion}
@@ -111,19 +112,23 @@
           rows="3"
           placeholder="Colle ici le message de défi de ton ami"
           aria-label="Message de défi"></textarea>
-        <Button onclick={() => add(typed)} disabled={!typed.trim()}>Ajouter</Button>
-      {:else}
-        <Button onclick={paste}>Coller le défi d’un ami</Button>
       {/if}
     </main>
   </div>
+  <ActionBar onback={() => app.go({ name: 'home' })}>
+    {#if pasting}
+      <Button size="lg" onclick={() => add(typed)} disabled={!typed.trim()}>Ajouter</Button>
+    {:else}
+      <Button size="lg" onclick={paste}>📋 Coller un défi</Button>
+    {/if}
+  </ActionBar>
 </div>
 
 <style>
   .page {
     height: 100%;
     display: grid;
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto 1fr auto;
   }
   main {
     display: grid;

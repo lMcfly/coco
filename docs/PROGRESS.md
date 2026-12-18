@@ -64,6 +64,7 @@ Une étape = idéalement une session.
 -
 
 ## Fait
+- 2026-12-18 — Ergonomie au pouce : menu en bas à gauche, survie accessible depuis l'accueil, barre d'actions en bas sur toutes les pages (retour + action), onglets des Réglages en bas, interface sans flou.
 - 2026-12-18 — Mode survie (ex-Révision) : une vie, questions sans fin tirées des anciens quiz, une partie par jour, record + succès « Survivant ». Raccourci d'icône « Survie ».
 - 2026-12-18 — Carnet retiré (retour utilisateur) : les questions ratées s'affichent en fiches dans Révision.
 - 2026-12-18 — Menu redessiné (en-tête + liste avec infos), route qui ne saute plus au retour, glisser depuis le bord gauche pour revenir, écrans plus compacts (succès 3 colonnes, carnet repliable, Réglages en onglets).

@@ -9,6 +9,7 @@
   import { recordBonus } from '../lib/storage/progress';
   import Button from '../lib/ui/common/Button.svelte';
   import Confetti from '../lib/ui/common/Confetti.svelte';
+  import ActionBar from '../lib/ui/common/ActionBar.svelte';
   import PageHeader from '../lib/ui/common/PageHeader.svelte';
   import Coco from '../lib/ui/coco/Coco.svelte';
   import { lastPlayed, loadPlayedDays } from '../lib/ui/learn/played';
@@ -40,14 +41,13 @@
 {:else}
   {#if result}<Confetti />{/if}
   <div class="page">
-    <PageHeader title="Bonus du dimanche" onback={home} />
+    <PageHeader title="Bonus du dimanche" />
     <main>
       {#if question === undefined}
         <Coco emotion="thinking" theme={app.theme} size={110} />
       {:else if question === null}
         <Coco emotion="sad" theme={app.theme} size={120} />
         <p>Pas assez de quiz cette semaine pour un bonus. Rendez-vous dimanche prochain !</p>
-        <Button variant="ghost" onclick={home}>Retour à la route</Button>
       {:else}
         <div class="gem" class:won={result}>💎</div>
         <Coco emotion={result ? 'very-happy' : 'sad'} theme={app.theme} size={120} />
@@ -57,9 +57,11 @@
             ? 'Un éclat de diamant brille sur ta pièce du jour.'
             : 'Pas d’éclat cette semaine… mais maintenant tu connais la réponse !'}
         </p>
-        <Button size="lg" onclick={home}>Retour à la route</Button>
       {/if}
     </main>
+    <ActionBar onback={home}>
+      {#if question}<Button size="lg" onclick={home}>Retour à la route</Button>{/if}
+    </ActionBar>
   </div>
 {/if}
 
@@ -67,7 +69,7 @@
   .page {
     height: 100%;
     display: grid;
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto 1fr auto;
   }
   main {
     display: grid;

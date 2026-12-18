@@ -2,6 +2,7 @@
   // Succès : médailles débloquées (brillantes) et à venir (avec l'avancement).
   import { app } from '../lib/app/app.svelte';
   import { ACHIEVEMENTS } from '../lib/core/achievements';
+  import ActionBar from '../lib/ui/common/ActionBar.svelte';
   import PageHeader from '../lib/ui/common/PageHeader.svelte';
   import { currentStats, extraOf } from '../lib/ui/learn/achievements';
 
@@ -14,7 +15,7 @@
 </script>
 
 <div class="page">
-  <PageHeader title="Succès" onback={() => app.go({ name: 'home' })} />
+  <PageHeader title="Succès" />
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div class="scroll" tabindex="0">
     <main>
@@ -35,13 +36,14 @@
       </ul>
     </main>
   </div>
+  <ActionBar onback={() => app.go({ name: 'home' })} />
 </div>
 
 <style>
   .page {
     height: 100%;
     display: grid;
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto 1fr auto;
   }
   main {
     padding: var(--sp-2) var(--sp-4) var(--sp-5);

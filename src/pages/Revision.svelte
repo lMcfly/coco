@@ -15,6 +15,7 @@
   import { loadPrefs, updatePrefs } from '../lib/storage/prefs';
   import Button from '../lib/ui/common/Button.svelte';
   import Confetti from '../lib/ui/common/Confetti.svelte';
+  import ActionBar from '../lib/ui/common/ActionBar.svelte';
   import PageHeader from '../lib/ui/common/PageHeader.svelte';
   import Coco from '../lib/ui/coco/Coco.svelte';
   import NoteCard from '../lib/ui/learn/NoteCard.svelte';
@@ -66,7 +67,7 @@
 {:else}
   {#if result?.newBest}<Confetti />{/if}
   <div class="page">
-    <PageHeader title="Survie" onback={home} />
+    <PageHeader title="Survie" />
     <div class="scroll">
       <main>
         {#if pool === null}
@@ -80,7 +81,6 @@
               : `bonne${result.score > 1 ? 's' : ''} réponse${result.score > 1 ? 's' : ''} d’affilée`}
           </h2>
           <p class="soft">Record : {record.best} · Prochaine partie dans {wait}</p>
-          <Button size="lg" onclick={home}>Retour à la route</Button>
         {:else if pool.length < SURVIVAL_MIN}
           <Coco emotion="thinking" theme={app.theme} size={120} />
           <h2>Bientôt débloqué</h2>
@@ -95,10 +95,7 @@
             jour.
           </p>
           <p class="best">🏆 Record : <strong>{record.best}</strong></p>
-          {#if canPlay}
-            <Button size="lg" onclick={start}>❤️ Jouer</Button>
-          {:else}
-            <Button size="lg" variant="soft" disabled>Revanche dans {wait}</Button>
+          {#if !canPlay}
             <p class="soft">Aujourd’hui : {record.lastScore} d’affilée.</p>
           {/if}
         {/if}
@@ -111,6 +108,17 @@
         {/if}
       </main>
     </div>
+    <ActionBar onback={home}>
+      {#if result}
+        <Button size="lg" onclick={home}>Retour à la route</Button>
+      {:else if pool && pool.length >= SURVIVAL_MIN}
+        {#if canPlay}
+          <Button size="lg" onclick={start}>❤️ Jouer</Button>
+        {:else}
+          <Button size="lg" variant="soft" disabled>Revanche dans {wait}</Button>
+        {/if}
+      {/if}
+    </ActionBar>
   </div>
 {/if}
 
@@ -118,7 +126,7 @@
   .page {
     height: 100%;
     display: grid;
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto 1fr auto;
   }
   main {
     min-height: 100%;

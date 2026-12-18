@@ -130,3 +130,8 @@
 
 ### 2026-12-18 — Mode survie (idée utilisateur) à la place de la révision
 - Questions déjà jouées (120 derniers jours), mélangées de façon stable pour le jour, sans fin ; une seule vie ; une partie par jour, comptée dès le début (quitter = fin). Record dans `coco:prefs.survival` (pas dans la progression : rien à migrer). Succès « Survivant » à 10 d'affilée. Les dernières erreurs restent visibles en fiches sous le bouton.
+
+### 2026-12-18 — Tout à portée de pouce, sans flou
+- **Accueil** : barre du bas `[Menu] [action du jour] [❤️ Survie]`. Le menu quitte le haut droit pour le bas gauche. Quand le quiz est fait (et sans bonus), l'action du jour devient « ❤️ Mode survie » si la partie du jour est encore jouable.
+- **Pages** : `ActionBar` en bas (retour rond à gauche, à la même place que le menu, puis l'action principale) ; le haut ne garde que le titre. Les onglets des Réglages sont dans la barre. Quitter un quiz reste en haut, exprès, pour éviter les sorties accidentelles.
+- **Flou** : plus de `backdrop-filter` sur l'interface (en-tête et barres en fond plein ou en dégradé net). Restent seulement les flous décoratifs : fond photo de la réponse, halo des pièces.

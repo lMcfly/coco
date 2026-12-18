@@ -8,6 +8,7 @@
   import { isWinningScore, type ReviewItem } from '../lib/core/quiz';
   import { markChestSeen } from '../lib/storage/progress';
   import Bubble from '../lib/ui/common/Bubble.svelte';
+  import ActionBar from '../lib/ui/common/ActionBar.svelte';
   import Button from '../lib/ui/common/Button.svelte';
   import Confetti from '../lib/ui/common/Confetti.svelte';
   import Coco from '../lib/ui/coco/Coco.svelte';
@@ -97,55 +98,64 @@
 
 {#if revealed && (perfect || chest || repaired)}<Confetti />{/if}
 
-<div class="scroll">
-  <main>
-    <p class="score" in:scale={{ start: 0.5, duration: ms(DUR.slow) }}>
-      <strong>{shown}</strong><span>/{total}</span>
-      <small>bonnes réponses</small>
-    </p>
+<div class="page">
+  <div class="scroll">
+    <main>
+      <p class="score" in:scale={{ start: 0.5, duration: ms(DUR.slow) }}>
+        <strong>{shown}</strong><span>/{total}</span>
+        <small>bonnes réponses</small>
+      </p>
 
-    <div class="stage" class:won={revealed && won}>
-      <div class="coin" class:drop={revealed && !won}>
-        <Coin
-          coin={revealed ? finalCoin : { ...finalCoin, status: 'today', repaired: false }}
-          celebrate={revealed && won}
-        />
+      <div class="stage" class:won={revealed && won}>
+        <div class="coin" class:drop={revealed && !won}>
+          <Coin
+            coin={revealed ? finalCoin : { ...finalCoin, status: 'today', repaired: false }}
+            celebrate={revealed && won}
+          />
+        </div>
+        <span class="vt-coco"><Coco {emotion} theme={app.theme} size={140} /></span>
       </div>
-      <span class="vt-coco"><Coco {emotion} theme={app.theme} size={140} /></span>
-    </div>
 
-    {#if answers.length}<CoinTrack results={answers} size={26} stagger />{/if}
+      {#if answers.length}<CoinTrack results={answers} size={26} stagger />{/if}
 
-    <Bubble text={phrase} />
+      <Bubble text={phrase} />
 
-    {#if repair && !repaired}
-      <p class="soft">Tu peux retenter la réparation tant que le délai n’est pas passé.</p>
-    {/if}
-
-    {#if chest}
-      <div class="chest" in:scale={{ start: 0.4, delay: ms(900), duration: ms(DUR.slow) }}>
-        <Chest {chest} />
-        <p>
-          <strong>{pickPhrase('chest', chest.id)}</strong><br />Coffre de la semaine {chest.week} ouvert.
-        </p>
-      </div>
-    {/if}
-
-    {#if revealed && !repair}<Overtake {date} />{/if}
-
-    <div class="actions">
-      <Button size="lg" onclick={backToRoad}>Retour à la route</Button>
-      {#if review.length}
-        <Button variant="ghost" onclick={() => (reviewing = true)}>Revoir mes réponses</Button>
+      {#if repair && !repaired}
+        <p class="soft">Tu peux retenter la réparation tant que le délai n’est pas passé.</p>
       {/if}
-      {#if answers.length}<ShareScore {date} {score} {total} {answers} />{/if}
-    </div>
-  </main>
+
+      {#if chest}
+        <div class="chest" in:scale={{ start: 0.4, delay: ms(900), duration: ms(DUR.slow) }}>
+          <Chest {chest} />
+          <p>
+            <strong>{pickPhrase('chest', chest.id)}</strong><br />Coffre de la semaine {chest.week} ouvert.
+          </p>
+        </div>
+      {/if}
+
+      {#if revealed && !repair}<Overtake {date} />{/if}
+
+      <div class="actions">
+        {#if review.length}
+          <Button variant="ghost" onclick={() => (reviewing = true)}>Revoir mes réponses</Button>
+        {/if}
+        {#if answers.length}<ShareScore {date} {score} {total} {answers} />{/if}
+      </div>
+    </main>
+  </div>
+  <ActionBar onback={backToRoad}>
+    <Button size="lg" onclick={backToRoad}>Retour à la route</Button>
+  </ActionBar>
 </div>
 
 {#if reviewing}<ReviewSheet items={review} onclose={() => (reviewing = false)} />{/if}
 
 <style>
+  .page {
+    height: 100%;
+    display: grid;
+    grid-template-rows: 1fr auto;
+  }
   .actions {
     display: grid;
     gap: var(--sp-2);

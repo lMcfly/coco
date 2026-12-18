@@ -11,12 +11,7 @@
 </script>
 
 <div class="joker">
-  <button
-    class:used
-    disabled={used}
-    onclick={use}
-    aria-label="Joker 50/50 : retirer deux mauvaises réponses"
-  >
+  <button class:used disabled={used} onclick={use}>
     <span class="card" aria-hidden="true">🃏</span>
     {#if used}
       Deux réponses en moins !
