@@ -16,6 +16,9 @@
   import Stats from './pages/Stats.svelte';
   import Achievements from './pages/Achievements.svelte';
   import Ranking from './pages/Ranking.svelte';
+  import { initSkin } from './lib/ui/skin';
+  import { unlockedIds } from './lib/core/achievements';
+  import { currentStats, extraOf } from './lib/ui/learn/achievements';
   import Bonus from './pages/Bonus.svelte';
 
   // Page de démo interne : jamais incluse dans le build de production.
@@ -33,9 +36,8 @@
     if (DevPage) return;
     if (app.theme) document.documentElement.dataset.theme = app.theme;
     else delete document.documentElement.dataset.theme;
-    // Android : la barre du navigateur prend la couleur du fond du thème.
-    const bg = getComputedStyle(document.documentElement).getPropertyValue('--c-bg').trim();
-    if (bg) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg);
+    // Ambiance choisie (si débloquée) ; met aussi la barre Android à la couleur du fond.
+    initSkin(app.progress.player ? unlockedIds(currentStats(), extraOf()).length : 0);
   });
 
   const screenKey = $derived(JSON.stringify(app.screen));

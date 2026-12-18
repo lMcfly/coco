@@ -40,6 +40,14 @@ describe('tokens.css', () => {
     }
   });
 
+  it.each(['ocean', 'corail', 'menthe', 'nuit', 'or'])('ambiance %s : contrastes', (skin) => {
+    const p = { ...base, ...vars(blockOf(`:root[data-skin='${skin}']`)) };
+    for (const [fg, bg, min] of PAIRS) {
+      const ratio = contrastRatio(p[fg]!, p[bg]!);
+      expect(ratio, `${skin} ${fg} sur ${bg} = ${ratio.toFixed(2)}`).toBeGreaterThanOrEqual(min);
+    }
+  });
+
   it('retours de réponse lisibles sur leur fond', () => {
     expect(contrastRatio(base['c-success']!, base['c-success-bg']!)).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio(base['c-error']!, base['c-error-bg']!)).toBeGreaterThanOrEqual(4.5);

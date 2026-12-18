@@ -195,3 +195,75 @@
     --dur-slow: 1ms;
   }
 }
+
+/*
+ * Ambiances débloquées par les succès (Réglages) : `data-skin` sur <html>, priorité sur
+ * le thème du mois (:root + attribut). Mêmes règles de contraste (tests/tokens.test.ts).
+ */
+:root[data-skin='ocean'] {
+  --c-bg: #eaf6fb;
+  --c-surface: #ffffff;
+  --c-text: #0c2a3a;
+  --c-text-soft: #3d5868;
+  --c-accent: #0067a3;
+  --c-accent-text: #ffffff;
+  --c-decor: #18b6c9;
+  --c-decor-soft: #cfeaf3;
+}
+
+:root[data-skin='corail'] {
+  --c-bg: #fff2ee;
+  --c-surface: #ffffff;
+  --c-text: #3a1a12;
+  --c-text-soft: #6b4639;
+  --c-accent: #b8452a;
+  --c-accent-text: #ffffff;
+  --c-decor: #ff8a65;
+  --c-decor-soft: #ffdcd0;
+}
+
+:root[data-skin='menthe'] {
+  --c-bg: #effaf4;
+  --c-surface: #ffffff;
+  --c-text: #10301f;
+  --c-text-soft: #3f5d4c;
+  --c-accent: #157a47;
+  --c-accent-text: #ffffff;
+  --c-decor: #46c28a;
+  --c-decor-soft: #d2f0e0;
+}
+
+:root[data-skin='nuit'],
+:root[data-skin='or'] {
+  --c-status: var(--c-bg);
+  --c-overlay: rgb(5 2 15 / 60%);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 30%), 0 2px 6px rgb(0 0 0 / 25%);
+  --shadow-md: 0 4px 14px rgb(0 0 0 / 35%);
+  --shadow-lg: 0 10px 30px rgb(0 0 0 / 45%);
+  --shadow-press: 0 2px 0 rgb(0 0 0 / 40%);
+  --c-sheen: rgb(255 255 255 / 10%);
+
+  color-scheme: dark;
+}
+
+:root[data-skin='nuit'] {
+  --c-bg: #10162b;
+  --c-surface: #1c2440;
+  --c-text: #eef2ff;
+  --c-text-soft: #b4bfdf;
+  --c-accent: #7cc4ff;
+  --c-accent-text: #10162b;
+  --c-decor: #ffd166;
+  --c-decor-soft: #27314f;
+}
+
+:root[data-skin='or'] {
+  --c-bg: #1a140a;
+  --c-surface: #2a2112;
+  --c-text: #fff6e0;
+  --c-text-soft: #d9c69c;
+  --c-accent: #f5c542;
+  --c-accent-text: #1a140a;
+  --c-decor: #f5c542;
+  --c-decor-soft: #3a2e18;
+}
