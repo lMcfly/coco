@@ -143,7 +143,7 @@
       </div>
     </main>
   </div>
-  <ActionBar onback={backToRoad}>
+  <ActionBar>
     <Button size="lg" onclick={backToRoad}>Retour à la route</Button>
   </ActionBar>
 </div>

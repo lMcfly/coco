@@ -145,3 +145,6 @@
 - **Musique** : l'utilisateur a proposé les notes d'un thème de jeu existant ; refusé (œuvre protégée, règle « rien de copié »). Boucle arcade **originale** à la place (`DREAD_LOOP`, ré mineur, carrés, 160 bpm, basse ré → si♭ → la → sol♯, triton final), jouée seulement si les sons sont activés.
 - **Visuel** : pièce ternie et fendue, orbites qui coulent, œil rouge, sourire cousu, grain d'écran, lignes CRT, lettres « corrompues » pendant l'écriture ; Coco s'approche lentement, puis se jette en avant sur la dernière phrase (les deux yeux s'allument).
 - **Bords** : toute barre du bas (accueil, pages, feuilles, « Suivant » après une réponse) garde `max(zone sûre, 24px)` sous elle ; « Suivant » n'en avait aucune et mordait sur la barre de geste. Écrans de questions calés en bas (`.thumb`) pour avoir les réponses sous le pouce.
+
+### 2026-12-18 — Retour en haut à gauche (retour utilisateur : « boutons mal mis »)
+- Le retour rond en bas des pages est annulé : retour en haut à gauche (convention iPhone) + glissement depuis le bord. En bas des pages : seulement l'action principale, en pleine largeur (`ActionBar`, masquée si vide). Onglets des Réglages de nouveau en haut (collants). Accueil inchangé dans l'esprit (menu bas gauche demandé), boutons alignés à 60 px.

@@ -41,7 +41,7 @@
 {:else}
   {#if result}<Confetti />{/if}
   <div class="page">
-    <PageHeader title="Bonus du dimanche" />
+    <PageHeader title="Bonus du dimanche" onback={home} />
     <main>
       {#if question === undefined}
         <Coco emotion="thinking" theme={app.theme} size={110} />
@@ -59,7 +59,7 @@
         </p>
       {/if}
     </main>
-    <ActionBar onback={home}>
+    <ActionBar>
       {#if question}<Button size="lg" onclick={home}>Retour à la route</Button>{/if}
     </ActionBar>
   </div>

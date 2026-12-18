@@ -67,7 +67,7 @@
 {:else}
   {#if result?.newBest}<Confetti />{/if}
   <div class="page">
-    <PageHeader title="Survie" />
+    <PageHeader title="Survie" onback={home} />
     <div class="scroll">
       <main>
         {#if pool === null}
@@ -108,7 +108,7 @@
         {/if}
       </main>
     </div>
-    <ActionBar onback={home}>
+    <ActionBar>
       {#if result}
         <Button size="lg" onclick={home}>Retour à la route</Button>
       {:else if pool && pool.length >= SURVIVAL_MIN}

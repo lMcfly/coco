@@ -50,7 +50,7 @@
 </script>
 
 <div class="page">
-  <PageHeader title="Classement" />
+  <PageHeader title="Classement" onback={() => app.go({ name: 'home' })} />
   <div class="scroll">
     <main>
       {#if champion}
@@ -115,7 +115,7 @@
       {/if}
     </main>
   </div>
-  <ActionBar onback={() => app.go({ name: 'home' })}>
+  <ActionBar>
     {#if pasting}
       <Button size="lg" onclick={() => add(typed)} disabled={!typed.trim()}>Ajouter</Button>
     {:else}

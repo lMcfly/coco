@@ -97,7 +97,7 @@
   }
   .bar {
     display: grid;
-    grid-template-columns: 56px 1fr 56px;
+    grid-template-columns: 60px 1fr 60px;
     align-items: center;
     gap: var(--sp-2);
   }
@@ -109,15 +109,16 @@
     white-space: nowrap;
   }
   .round {
-    width: 56px;
-    height: 56px;
+    width: 60px;
+    height: 60px;
+    line-height: 1;
     display: grid;
     place-items: center;
     border: 0;
     border-radius: 50%;
     background: var(--c-surface);
     color: var(--c-text);
-    font-size: 1.4rem;
+    font-size: 1.5rem;
     box-shadow:
       inset 0 1px 0 var(--c-sheen),
       0 0 0 1px var(--c-hairline),

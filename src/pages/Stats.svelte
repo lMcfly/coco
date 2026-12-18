@@ -3,7 +3,6 @@
   import { app } from '../lib/app/app.svelte';
   import { computeStats } from '../lib/core/stats';
   import { THEME_NAMES } from '../lib/core/themes';
-  import ActionBar from '../lib/ui/common/ActionBar.svelte';
   import PageHeader from '../lib/ui/common/PageHeader.svelte';
   import Coco from '../lib/ui/coco/Coco.svelte';
   import { monthLabel } from '../lib/ui/format';
@@ -19,7 +18,7 @@
 </script>
 
 <div class="page">
-  <PageHeader title="Mes statistiques" />
+  <PageHeader title="Mes statistiques" onback={() => app.go({ name: 'home' })} />
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div class="scroll" tabindex="0">
     <main>
@@ -77,7 +76,6 @@
       {/if}
     </main>
   </div>
-  <ActionBar onback={() => app.go({ name: 'home' })} />
 </div>
 
 <style>
