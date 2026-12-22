@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-22",
+  "theme": "pop",
+  "sets": {
+    "default": [
+      {
+        "id": "2026-12-22-1",
+        "question": "Quel jeu a été élu « jeu de l'année » aux Game Awards, le 10 décembre 2026 ?",
+        "choices": ["Resident Evil Requiem", "Grand Theft Auto VI", "007 First Light", "Phantom Blade Zero"],
+        "answer": 1,
+        "explanation": "Le jeu de Rockstar a reçu huit prix, un record pour une seule cérémonie. On y retrouve Vice City, une ville inspirée de Miami.",
+        "fingerprint": "gta vi jeu annee game awards 2026",
+        "news": true,
+        "translation": null,
+        "wiki": "Miami Beach",
+        "photo": "File:Grand Theft Auto VI tram Melbourne.jpg | Ocean Drive Miami Beach"
+      },
+      {
+        "id": "2026-12-22-2",
+        "question": "Quel acteur, ancien Iron Man, joue le Docteur Fatalis dans « Avengers: Doomsday », sorti en décembre 2026 ?",
+        "choices": ["Chris Hemsworth", "Mark Ruffalo", "Benedict Cumberbatch", "Robert Downey Jr."],
+        "answer": 3,
+        "explanation": "Il avait incarné Tony Stark de 2008 à 2019. Il revient cette fois sous le masque du méchant, appelé Doctor Doom en version originale.",
+        "fingerprint": "robert downey jr docteur fatalis avengers doomsday",
+        "news": true,
+        "translation": null,
+        "wiki": "Robert Downey Jr.",
+        "photo": "File:Robert Downey Jr 2014 Comic Con (cropped).jpg"
+      },
+      {
+        "id": "2026-12-22-3",
+        "question": "Dans quelle ville anglaise se déroule principalement la série « Peaky Blinders » ?",
+        "choices": ["Birmingham", "Manchester", "Liverpool", "Sheffield"],
+        "answer": 0,
+        "explanation": "La série s'inspire d'un vrai gang de Birmingham, actif à la fin du XIXe siècle. La famille Shelby, elle, est inventée.",
+        "fingerprint": "peaky blinders serie birmingham",
+        "news": false,
+        "translation": null,
+        "wiki": "Birmingham",
+        "photo": "Birmingham canal"
+      },
+      {
+        "id": "2026-12-22-4",
+        "question": "Dans quel groupe Dave Grohl était-il batteur avant de fonder les Foo Fighters ?",
+        "choices": ["Pearl Jam", "Soundgarden", "Nirvana", "Alice in Chains"],
+        "answer": 2,
+        "explanation": "Après la mort de Kurt Cobain en 1994, il enregistre presque seul le premier album des Foo Fighters, puis passe au chant et à la guitare.",
+        "fingerprint": "dave grohl batteur de nirvana",
+        "news": false,
+        "translation": null,
+        "wiki": "Dave Grohl",
+        "photo": "Dave Grohl drums | Dave Grohl"
+      },
+      {
+        "id": "2026-12-22-5",
+        "question": "Le mot « wiki », comme dans Wikipédia, vient de l'hawaïen. Que signifie-t-il ?",
+        "choices": ["Partage", "Rapide", "Savoir", "Ensemble"],
+        "answer": 1,
+        "explanation": "Ward Cunningham, créateur du premier wiki en 1995, a pensé aux navettes « Wiki Wiki » de l'aéroport d'Honolulu.",
+        "fingerprint": "mot wiki signifie rapide en hawaien",
+        "news": false,
+        "translation": null,
+        "wiki": "Ward Cunningham",
+        "photo": "Wiki Wiki Shuttle"
+      }
+    ]
+  }
+}
