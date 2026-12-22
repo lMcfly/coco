@@ -12,8 +12,8 @@
         "fingerprint": "gta vi jeu annee game awards 2026",
         "news": true,
         "translation": null,
-        "wiki": "Miami Beach",
-        "photo": "File:Grand Theft Auto VI tram Melbourne.jpg | Ocean Drive Miami Beach"
+        "wiki": "Miami",
+        "photo": "File:Grand Theft Auto VI tram Melbourne.jpg"
       },
       {
         "id": "2026-12-22-2",
@@ -37,7 +37,7 @@
         "news": false,
         "translation": null,
         "wiki": "Birmingham",
-        "photo": "Birmingham canal"
+        "photo": "File:Worcester_and_Birmingham_Canal_in_Birmingham_-_geograph.org.uk_-_4692017.jpg"
       },
       {
         "id": "2026-12-22-4",
@@ -49,7 +49,7 @@
         "news": false,
         "translation": null,
         "wiki": "Dave Grohl",
-        "photo": "Dave Grohl drums | Dave Grohl"
+        "photo": "File:FoosDublin210819-2_(48620472807)_(cropped).jpg"
       },
       {
         "id": "2026-12-22-5",
@@ -61,7 +61,7 @@
         "news": false,
         "translation": null,
         "wiki": "Ward Cunningham",
-        "photo": "Wiki Wiki Shuttle"
+        "photo": "File:Wiki_Wiki_Shuttle_tour_sign.jpg"
       }
     ]
   }
