@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-23",
+  "theme": "pop",
+  "sets": {
+    "default": [
+      {
+        "id": "2026-12-23-1",
+        "question": "Quel chanteur est devenu n°1 au Royaume-Uni le 18 décembre 2026 avec « Step Into Christmas », sortie à l'origine en 1973 ?",
+        "choices": ["Paul McCartney", "Rod Stewart", "Elton John", "Cliff Richard"],
+        "answer": 2,
+        "explanation": "C'est une nouvelle version, en duo avec l'Irlandaise CMAT. Avec 53 ans d'attente, la chanson bat le record détenu jusque-là par Kate Bush.",
+        "fingerprint": "elton john step into christmas numero un 2026",
+        "news": true,
+        "translation": null,
+        "wiki": "Elton John",
+        "photo": "Elton John piano | Elton John concert | Elton John"
+      },
+      {
+        "id": "2026-12-23-2",
+        "question": "Quel roman de Frank Herbert est adapté dans « Dune : Troisième partie », sorti au cinéma en décembre 2026 ?",
+        "choices": ["Le Messie de Dune", "Les Enfants de Dune", "Les Hérétiques de Dune", "La Maison des mères"],
+        "answer": 0,
+        "explanation": "Publié en 1969, c'est le deuxième tome de la saga. Les deux premiers films de Denis Villeneuve se partageaient le premier roman, paru en 1965.",
+        "fingerprint": "dune troisieme partie adapte le messie de dune",
+        "news": true,
+        "translation": null,
+        "wiki": "Frank Herbert",
+        "photo": "Dune Messiah | Frank Herbert | Denis Villeneuve"
+      },
+      {
+        "id": "2026-12-23-3",
+        "question": "Dans la série « La Casa de papel », quel artiste a inspiré les masques des braqueurs ?",
+        "choices": ["Pablo Picasso", "Joan Miró", "Francisco de Goya", "Salvador Dalí"],
+        "answer": 3,
+        "explanation": "On reconnaît le peintre surréaliste à sa célèbre moustache en pointe. Les braqueurs portent aussi une combinaison rouge et des noms de villes.",
+        "fingerprint": "casa de papel masques salvador dali",
+        "news": false,
+        "translation": null,
+        "wiki": "Salvador Dalí",
+        "photo": "La casa de papel mask | Money Heist mask | Salvador Dali"
+      },
+      {
+        "id": "2026-12-23-4",
+        "question": "Dans quel jeu d'arcade de 1981 Mario est-il apparu pour la première fois ?",
+        "choices": ["Space Invaders", "Donkey Kong", "Frogger", "Galaga"],
+        "answer": 1,
+        "explanation": "Il s'appelait alors Jumpman et était charpentier. Ce jeu de Shigeru Miyamoto lui demandait déjà de sauter par-dessus des tonneaux.",
+        "fingerprint": "premiere apparition mario donkey kong 1981",
+        "news": false,
+        "translation": null,
+        "wiki": "Shigeru Miyamoto",
+        "photo": "Donkey Kong arcade | Donkey Kong cabinet"
+      },
+      {
+        "id": "2026-12-23-5",
+        "question": "Avant de désigner des images virales, le mot « mème » a été inventé en 1976 par un scientifique. Lequel ?",
+        "choices": ["Richard Dawkins", "Stephen Hawking", "Carl Sagan", "Noam Chomsky"],
+        "answer": 0,
+        "explanation": "Ce biologiste britannique le propose dans « Le Gène égoïste » : une idée qui se copie d'une personne à l'autre, un peu comme un gène.",
+        "fingerprint": "mot meme invente par richard dawkins",
+        "news": false,
+        "translation": null,
+        "wiki": "Richard Dawkins",
+        "photo": "Richard Dawkins"
+      }
+    ]
+  }
+}
