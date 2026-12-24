@@ -13,7 +13,7 @@
         "news": true,
         "translation": null,
         "wiki": "John Lithgow",
-        "photo": "John Lithgow"
+        "photo": "File:John Lithgow at Met Opera Opening in 2008.jpg | John Lithgow"
       },
       {
         "id": "2026-12-24-2",
@@ -25,7 +25,7 @@
         "news": true,
         "translation": null,
         "wiki": "Poisson-clown",
-        "photo": "Amphiprion ocellaris | clownfish anemone"
+        "photo": "File:Amphiprion ocellaris 314100281.jpg | clownfish anemone"
       },
       {
         "id": "2026-12-24-3",
@@ -37,7 +37,7 @@
         "news": false,
         "translation": null,
         "wiki": "Saas-Fee",
-        "photo": "Saas-Fee winter | Saas-Fee"
+        "photo": "File:Saas Fee Winter.jpg | Saas-Fee winter"
       },
       {
         "id": "2026-12-24-4",
@@ -49,7 +49,7 @@
         "news": false,
         "translation": null,
         "wiki": "Ophiocordyceps unilateralis",
-        "photo": "Ophiocordyceps unilateralis | Cordyceps"
+        "photo": "File:Ant infected by Ophiocordyceps unilateralis.png | Ophiocordyceps unilateralis"
       },
       {
         "id": "2026-12-24-5",
@@ -61,7 +61,7 @@
         "news": false,
         "translation": null,
         "wiki": "Larry Bird",
-        "photo": "Larry Bird"
+        "photo": "File:Larry Bird Lipofsky.jpg | File:Larrybird.jpg"
       }
     ]
   }
