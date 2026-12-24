@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-24",
+  "theme": "pop",
+  "sets": {
+    "default": [
+      {
+        "id": "2026-12-24-1",
+        "question": "Quel acteur joue Dumbledore dans la série « Harry Potter » de HBO, dont le lancement est fixé au 25 décembre 2026 ?",
+        "choices": ["Ian McKellen", "Jim Broadbent", "Anthony Hopkins", "John Lithgow"],
+        "answer": 3,
+        "explanation": "Cet Américain est aussi connu pour avoir joué Winston Churchill dans « The Crown ». Au cinéma, Dumbledore a été incarné par Richard Harris, puis Michael Gambon.",
+        "fingerprint": "john lithgow dumbledore serie harry potter hbo",
+        "news": true,
+        "translation": null,
+        "wiki": "John Lithgow",
+        "photo": "John Lithgow"
+      },
+      {
+        "id": "2026-12-24-2",
+        "question": "Quel film Pixar est entré en décembre 2026 au National Film Registry, la liste des films à préserver aux États-Unis ?",
+        "choices": ["Ratatouille", "Le Monde de Nemo", "Monstres et Cie", "Cars"],
+        "answer": 1,
+        "explanation": "Sorti en 2003, il rejoint 24 autres titres choisis cette année, dont « Avengers » et « Rain Man ». Son héros est un poisson-clown, qui vit à l'abri des anémones de mer.",
+        "fingerprint": "monde de nemo national film registry 2026",
+        "news": true,
+        "translation": null,
+        "wiki": "Poisson-clown",
+        "photo": "Amphiprion ocellaris | clownfish anemone"
+      },
+      {
+        "id": "2026-12-24-3",
+        "question": "Dans quel pays a été tourné le clip enneigé de « Last Christmas », du duo Wham!, sorti en 1984 ?",
+        "choices": ["La Suisse", "L'Autriche", "La Norvège", "Le Canada"],
+        "answer": 0,
+        "explanation": "George Michael et ses amis y passent Noël dans la station de Saas-Fee, dans les Alpes valaisannes.",
+        "fingerprint": "clip last christmas wham tourne en suisse",
+        "news": false,
+        "translation": null,
+        "wiki": "Saas-Fee",
+        "photo": "Saas-Fee winter | Saas-Fee"
+      },
+      {
+        "id": "2026-12-24-4",
+        "question": "Dans le jeu « The Last of Us », quel champignon bien réel a inspiré l'épidémie qui transforme les humains ?",
+        "choices": ["L'amanite", "Le pénicillium", "Le cordyceps", "La morille"],
+        "answer": 2,
+        "explanation": "Dans la nature, certains de ces champignons parasitent des fourmis et modifient leur comportement. Ils ne s'attaquent pas ainsi aux humains.",
+        "fingerprint": "the last of us champignon cordyceps",
+        "news": false,
+        "translation": null,
+        "wiki": "Ophiocordyceps unilateralis",
+        "photo": "Ophiocordyceps unilateralis | Cordyceps"
+      },
+      {
+        "id": "2026-12-24-5",
+        "question": "L'oiseau bleu de l'ancien logo de Twitter portait un prénom, en hommage à un basketteur. Lequel ?",
+        "choices": ["Larry Bird", "Magic Johnson", "Michael Jordan", "Dennis Rodman"],
+        "answer": 0,
+        "explanation": "L'oiseau s'appelait Larry, comme la légende des Boston Celtics, dont le nom signifie justement « oiseau ». Le logo a disparu en 2023, quand Twitter est devenu X.",
+        "fingerprint": "oiseau twitter nomme larry bird",
+        "news": false,
+        "translation": null,
+        "wiki": "Larry Bird",
+        "photo": "Larry Bird"
+      }
+    ]
+  }
+}
