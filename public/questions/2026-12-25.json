@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-25",
+  "theme": "pop",
+  "sets": {
+    "default": [
+      {
+        "id": "2026-12-25-1",
+        "question": "Quel cinéaste a réalisé le film sur le cascadeur Cliff Booth, joué par Brad Pitt et arrivé sur Netflix le 23 décembre 2026 ?",
+        "choices": ["Christopher Nolan", "Martin Scorsese", "David Fincher", "Ridley Scott"],
+        "answer": 2,
+        "explanation": "Quentin Tarantino a écrit le scénario, mais c'est David Fincher qui le met en scène. Il avait déjà dirigé Brad Pitt dans « Seven », « Fight Club » et « L'Étrange Histoire de Benjamin Button ».",
+        "fingerprint": "david fincher realise film cliff booth netflix",
+        "news": true,
+        "translation": null,
+        "wiki": "David Fincher",
+        "photo": "David Fincher"
+      },
+      {
+        "id": "2026-12-25-2",
+        "question": "« I Play Rocky », sorti en France le 23 décembre 2026, raconte la naissance de « Rocky ». Dans quelle ville vit ce boxeur de fiction ?",
+        "choices": ["Philadelphie", "Chicago", "Détroit", "Boston"],
+        "answer": 0,
+        "explanation": "Les marches que Rocky gravit en courant sont celles du musée d'Art de Philadelphie. Une statue du boxeur est devenue l'une des attractions de la ville.",
+        "fingerprint": "rocky balboa boxeur de philadelphie",
+        "news": true,
+        "translation": null,
+        "wiki": "Philadelphia Museum of Art",
+        "photo": "Rocky statue Philadelphia | Rocky Steps"
+      },
+      {
+        "id": "2026-12-25-3",
+        "question": "Quelle chanson l'astronaute Chris Hadfield a-t-il reprise à la guitare dans la Station spatiale internationale, dans un clip de 2013 ?",
+        "choices": ["Rocket Man", "Imagine", "Wonderwall", "Space Oddity"],
+        "answer": 3,
+        "explanation": "Ce titre de David Bowie, sorti en 1969, raconte le voyage du Major Tom. Hadfield en a adapté les paroles, pour que son astronaute, lui, rentre sur Terre.",
+        "fingerprint": "chris hadfield reprend space oddity dans iss",
+        "news": false,
+        "translation": null,
+        "wiki": "Chris Hadfield",
+        "photo": "Chris Hadfield guitar | Chris Hadfield"
+      },
+      {
+        "id": "2026-12-25-4",
+        "question": "Après l'incendie de quel monument Ubisoft a-t-il offert le jeu « Assassin's Creed Unity » sur PC, en avril 2019 ?",
+        "choices": ["Le palais du Louvre", "Notre-Dame de Paris", "Le château de Versailles", "La Sainte-Chapelle"],
+        "answer": 1,
+        "explanation": "Le jeu, situé pendant la Révolution française, contient une reconstitution détaillée de la cathédrale. Ubisoft a aussi donné 500 000 euros pour sa restauration.",
+        "fingerprint": "assassins creed unity offert incendie notre dame",
+        "news": false,
+        "translation": null,
+        "wiki": "Cathédrale Notre-Dame de Paris",
+        "photo": "File:Notre-Dame de Paris 2013-07-24.jpg | Notre-Dame de Paris"
+      },
+      {
+        "id": "2026-12-25-5",
+        "question": "De quelle race était Kabosu, la chienne japonaise devenue célèbre sur internet grâce au mème « Doge » ?",
+        "choices": ["Akita inu", "Spitz japonais", "Shiba inu", "Chow-chow"],
+        "answer": 2,
+        "explanation": "Sa photo au regard en coin, publiée en 2010 par sa maîtresse, a fait le tour du monde. Elle a même inspiré le logo d'une cryptomonnaie, le Dogecoin.",
+        "fingerprint": "meme doge kabosu race shiba inu",
+        "news": false,
+        "translation": null,
+        "wiki": "Shiba (chien)",
+        "photo": "File:Kabosu and Atsuko Sato 2023-11-02 (1) (cropped).jpg | Shiba Inu"
+      }
+    ]
+  }
+}
